@@ -1,0 +1,493 @@
+{
+ "title": "Kasse",
+ "tagline": "The AI-powered trade ecosystem.",
+ "description": "Everything for Kasse in one place: the marketing site, the trading app, the brand guidelines, the brochure and the product decks.",
+ "color": "#B80FB5",
+ "artifacts": [
+  {
+   "folder": "landing",
+   "title": "Kasse Landing Page",
+   "description": "Marketing site for the Kasse AI-powered trade ecosystem: products, value chains, the Agent Workplace marketplace and community.",
+   "tag": "Website",
+   "color": "#B80FB5",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Home",
+     "desc": "Hero, value chains, products, agents, Dots, brokers and integrations.",
+     "sections": [
+      [
+       "chains",
+       "Value chains"
+      ],
+      [
+       "solutions",
+       "Products"
+      ],
+      [
+       "dots",
+       "Kasse Dots"
+      ],
+      [
+       "dots-ai",
+       "Dots + AI"
+      ],
+      [
+       "brokers",
+       "Brokers"
+      ],
+      [
+       "integrations",
+       "Integrations"
+      ],
+      [
+       "community",
+       "Community"
+      ],
+      [
+       "guardrails",
+       "Guardrails"
+      ],
+      [
+       "start",
+       "Get started"
+      ]
+     ]
+    },
+    {
+     "file": "about.html",
+     "title": "About Kasse",
+     "desc": "The name, the mission and the team behind Kasse."
+    },
+    {
+     "file": "products.html",
+     "title": "Products",
+     "desc": "Overview of Kasse Cloud, Kasse Buz and Kasse Dots."
+    },
+    {
+     "file": "cloud.html",
+     "title": "Kasse Cloud",
+     "desc": "The AI trade ecosystem in your browser."
+    },
+    {
+     "file": "buz.html",
+     "title": "Kasse Buz",
+     "desc": "Desktop trade automation with Buz agents.",
+     "sections": [
+      [
+       "pricing",
+       "Pricing"
+      ],
+      [
+       "download",
+       "Download"
+      ]
+     ]
+    },
+    {
+     "file": "dots.html",
+     "title": "Kasse Dots",
+     "desc": "The patented visual automation builder.",
+     "sections": [
+      [
+       "how",
+       "How it works"
+      ],
+      [
+       "build-agent",
+       "Build an agent"
+      ]
+     ]
+    },
+    {
+     "file": "solutions.html",
+     "title": "Solutions",
+     "desc": "The three value chains that end in an executed trade."
+    },
+    {
+     "file": "signals-to-trade.html",
+     "title": "Signals → Trade",
+     "desc": "Machine and app signals become automatic orders."
+    },
+    {
+     "file": "advises-to-trade.html",
+     "title": "Advises → Trade",
+     "desc": "One advisor’s call, executed by every follower."
+    },
+    {
+     "file": "idea-to-trade.html",
+     "title": "Idea → Trade",
+     "desc": "Your own logic in Dots, run by an agent."
+    },
+    {
+     "file": "agent-workplace.html",
+     "title": "Agent Workplace",
+     "desc": "Browse and filter agents by type, asset, broker and country."
+    },
+    {
+     "file": "community.html",
+     "title": "Community",
+     "desc": "Traders, advisors and builders trading together.",
+     "sections": [
+      [
+       "events",
+       "Events"
+      ],
+      [
+       "join",
+       "Join"
+      ]
+     ]
+    },
+    {
+     "file": "resources.html",
+     "title": "Resources",
+     "desc": "Learning, guides, magazine, downloads and FAQ.",
+     "sections": [
+      [
+       "learn",
+       "Learn"
+      ],
+      [
+       "guides",
+       "Guides"
+      ],
+      [
+       "magazine",
+       "Magazine"
+      ],
+      [
+       "downloads",
+       "Downloads"
+      ],
+      [
+       "faq",
+       "FAQ"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "dashboard",
+   "title": "Kasse Dashboard",
+   "description": "The signed-in trading app: market day overview, trading terminal, diary, Kasse Dots strategy tools, back testing and setup. Interactive, with sample data.",
+   "tag": "App",
+   "color": "#0B6C99",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Market day",
+     "desc": "Pre-market, trading plan and post-market across India, US and UAE."
+    },
+    {
+     "file": "terminal.html",
+     "title": "Trading terminal",
+     "desc": "Live P&L, positions, sector heat map and every chain's bots."
+    },
+    {
+     "file": "diary.html",
+     "title": "Trading diary",
+     "desc": "Calendar, day entries and insights from your trades."
+    },
+    {
+     "file": "community.html",
+     "title": "Community",
+     "desc": "Discussions, shared Dot flows and advisors."
+    },
+    {
+     "file": "dot-builder.html",
+     "title": "Strategies & Dots",
+     "desc": "Build, validate, debug, back test and publish Dot flows."
+    },
+    {
+     "file": "configure-agent.html",
+     "title": "Configure agent",
+     "desc": "Bind a Dot to an agent, broker and risk limits."
+    },
+    {
+     "file": "monitor-agents.html",
+     "title": "Monitor agents",
+     "desc": "Status, health and logs for every running agent."
+    },
+    {
+     "file": "backtest.html",
+     "title": "Back testing",
+     "desc": "Replay a Dot on past prices with costs and slippage."
+    },
+    {
+     "file": "backtest-logs.html",
+     "title": "Back testing logs",
+     "desc": "Every past run, with side-by-side comparison."
+    },
+    {
+     "file": "connections.html",
+     "title": "Connection setup",
+     "desc": "Broker logins and session status."
+    },
+    {
+     "file": "infra.html",
+     "title": "Infra setup",
+     "desc": "Where your agents run and how they stay online."
+    },
+    {
+     "file": "signal-trap.html",
+     "title": "Signal Trap setup",
+     "desc": "Telegram sources, signal patterns and webhooks."
+    },
+    {
+     "file": "tool-setup.html",
+     "title": "Tool setup",
+     "desc": "Google Sheet and other tool connections."
+    },
+    {
+     "file": "ai-provider.html",
+     "title": "AI provider",
+     "desc": "Your own AI keys for Kasse Bot."
+    },
+    {
+     "file": "getting-started.html",
+     "title": "Getting started",
+     "desc": "Ten-step setup wizard for new traders."
+    },
+    {
+     "file": "profile.html",
+     "title": "My profile",
+     "desc": "Profile, subscriptions, documents and declarations."
+    }
+   ]
+  },
+  {
+   "folder": "brochure",
+   "title": "Kasse Brochure",
+   "tag": "Print",
+   "color": "#8A2F92",
+   "description": "Two-page A4 brochure: the Kasse ecosystem, its three value chains, products and how to get started.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Brochure (2 pages, A4)",
+     "desc": "Front and back pages, side by side for print.",
+     "sections": [
+      [
+       "main",
+       "Page 1 — Front"
+      ],
+      [
+       "page2",
+       "Page 2 — Back"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "value-chain-demo",
+   "title": "Kasse Value Chain Demo",
+   "tag": "Deck",
+   "color": "#5B1A8C",
+   "description": "Signal, Advice and Idea to Trade, told through Emma, James, Sarah and Daniel in 12 slides.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Value chain demo",
+     "desc": "12 slides with speaker-ready walkthroughs and sample data.",
+     "sections": [
+      [
+       "cover",
+       "Three ways to trade with Kasse"
+      ],
+      [
+       "pitch",
+       "Kasse in 30 seconds"
+      ],
+      [
+       "cast",
+       "Four traders. One agent."
+      ],
+      [
+       "chains",
+       "Every trade starts somewhere"
+      ],
+      [
+       "signal-story",
+       "Signal to Trade"
+      ],
+      [
+       "signal-demo",
+       "Emma’s alert, start to finish"
+      ],
+      [
+       "advice-story",
+       "Advice to Trade"
+      ],
+      [
+       "advice-demo",
+       "Advice, approved"
+      ],
+      [
+       "idea-story",
+       "Idea to Trade"
+      ],
+      [
+       "idea-demo",
+       "Daniel’s idea, now live"
+      ],
+      [
+       "positioning",
+       "One ecosystem. Three ways in."
+      ],
+      [
+       "close",
+       "Plan your trade. Trade your plan."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "buz-profile",
+   "title": "Kasse Buz Product Profile",
+   "tag": "Deck",
+   "color": "#0B6C99",
+   "description": "Kasse Buz, the trade automation framework: who it serves, capabilities, Buz agents, advice flows and roadmap.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Product profile",
+     "desc": "12 slides on the Kasse Buz desktop app.",
+     "sections": [
+      [
+       "cover",
+       "Trade automation framework."
+      ],
+      [
+       "lifecycle",
+       "One desktop app for the whole trade."
+      ],
+      [
+       "audience",
+       "Who can use Kasse Buz?"
+      ],
+      [
+       "capabilities",
+       "Eight capabilities. One app."
+      ],
+      [
+       "workforce",
+       "Four agents. One job each."
+      ],
+      [
+       "hierarchy",
+       "Two ways advice reaches Kasse Buz."
+      ],
+      [
+       "howitworks",
+       "How trade advice is created and shared."
+      ],
+      [
+       "signaltrade",
+       "How advice becomes a trade."
+      ],
+      [
+       "vendorflow",
+       "Built for Trade Advisors."
+      ],
+      [
+       "journey",
+       "Your journey in five steps."
+      ],
+      [
+       "roadmap",
+       "Where Kasse Buz goes next."
+      ],
+      [
+       "connect",
+       "Connect Kasse Buz to any source."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "brand",
+   "title": "Kasse Brand Guidelines",
+   "description": "How Kasse looks, sounds and behaves: logo, palette, typography, motifs, UI components, voice and compliance in 16 slides.",
+   "tag": "Brand",
+   "color": "#5B1A8C",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Brand guidelines",
+     "desc": "The full 16-slide guide on one scrolling page.",
+     "sections": [
+      [
+       "cover",
+       "Cover"
+      ],
+      [
+       "essence",
+       "Brand essence"
+      ],
+      [
+       "chains",
+       "Value chains"
+      ],
+      [
+       "products",
+       "Product family"
+      ],
+      [
+       "logo",
+       "Logo"
+      ],
+      [
+       "logo-rules",
+       "Logo rules"
+      ],
+      [
+       "palette",
+       "Brand palette"
+      ],
+      [
+       "palette-system",
+       "Supporting colours"
+      ],
+      [
+       "type",
+       "Typography"
+      ],
+      [
+       "type-scale",
+       "Type scale"
+      ],
+      [
+       "glass",
+       "Icons & glass"
+      ],
+      [
+       "components",
+       "UI components"
+      ],
+      [
+       "voice",
+       "Voice & tone"
+      ],
+      [
+       "naming",
+       "Naming"
+      ],
+      [
+       "compliance",
+       "Compliance"
+      ],
+      [
+       "close",
+       "Close"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

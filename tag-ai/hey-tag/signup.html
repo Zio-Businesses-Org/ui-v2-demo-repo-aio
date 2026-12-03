@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey TAG — Create account</title>
+<link rel="icon" type="image/png" href="assets/hey-tag-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B312E6;text-decoration:none}a:hover{color:#8A0DB3}
+input:focus,select:focus{outline:none;border-color:#B312E6 !important;box-shadow:0 0 0 4px rgba(179,18,230,0.15)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pet{background:none;border:0;padding:0;cursor:pointer;display:block;user-select:none;-webkit-user-select:none}
+.pet .bob{display:block;animation:petBob 2.6s ease-in-out infinite}
+.pet .tilt{display:block;transform-origin:50% 90%;animation:petTilt 7s ease-in-out infinite}
+.pet:hover .tilt,.pet:focus-visible .tilt{animation:petHop .55s ease-in-out infinite}
+.pet .shadow{animation:petShadow 2.6s ease-in-out infinite}
+.pet .heart{position:absolute;opacity:0;color:#FF3DAA;font-size:18px;pointer-events:none}
+.pet:hover .heart{animation:petHeart 1.6s ease-out infinite}
+.pet:hover .heart.h2{animation-delay:.5s}.pet:hover .heart.h3{animation-delay:1s}
+.pet .bubble{opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s,transform .25s;pointer-events:none}
+.pet:hover .bubble,.pet:focus-visible .bubble{opacity:1;transform:none}
+.pet .zz{position:absolute;font-family:'Caveat',cursive;font-weight:700;color:#7C2CFF;opacity:0;animation:petZz 4s ease-in-out infinite}
+.pet:hover .zz{display:none}
+.mbob{animation:petBob 2.6s ease-in-out infinite}
+@keyframes petBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes petTilt{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-9deg)}87%{transform:rotate(8deg)}92%{transform:rotate(-4deg)}96%{transform:rotate(2deg)}}
+@keyframes petHop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(7deg)}}
+@keyframes petShadow{0%,100%{transform:scaleX(1);opacity:.32}50%{transform:scaleX(.68);opacity:.16}}
+@keyframes petHeart{0%{opacity:0;transform:translateY(0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.15)}}
+@keyframes petZz{0%,55%{opacity:0;transform:translate(0,0)}70%{opacity:.9}100%{opacity:0;transform:translate(14px,-26px)}}
+</style>
+
+</head>
+<body>
+<div id="dc-root" data-main="Signup"></div>
+<template id="dc-tpl-Signup">
+
+<div style="width:1440px;font-family:'Plus Jakarta Sans',sans-serif;color:#160A26;background:#FBF8FF">
+<header style="background:rgba(251,248,255,0.9);backdrop-filter:blur(14px);border-bottom:1px solid #EEE6F7;font-family:'Plus Jakarta Sans',sans-serif">
+<div style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;color:#160A26"><img src="assets/hey-tag-mascot.png" alt="Hey TAG home" style="width:34px;height:44px;object-fit:contain"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em">Hey <span style="color:#B312E6">TAG</span></span></a>
+<nav aria-label="Main" style="display:flex;gap:28px;font-weight:600;font-size:15px;flex:1;flex-wrap:wrap"><a href="Main.dc.html" style="color:#5E5470;border-bottom:2px solid transparent;padding:4px 0">Home</a><a href="HowItWorks.dc.html" style="color:#5E5470;border-bottom:2px solid transparent;padding:4px 0">How it works</a><a href="Store.dc.html" style="color:#5E5470;border-bottom:2px solid transparent;padding:4px 0">Marketplace</a><a href="FAQ.dc.html" style="color:#5E5470;border-bottom:2px solid transparent;padding:4px 0">FAQ</a></nav>
+<div style="display:flex;gap:10px"><a href="Login.dc.html" style="height:44px;padding:0 18px;border-radius:12px;border:1px solid #E5DAF2;background:#fff;color:#160A26;font-weight:700;font-size:15px;display:flex;align-items:center">Log in</a><a href="Signup.dc.html" style="height:44px;padding:0 20px;border-radius:12px;background:linear-gradient(135deg,#B312E6,#7C2CFF);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center">Get started</a></div>
+</div>
+</header>
+
+<div style="height:900px;display:flex">
+
+<div style="width:520px;flex:none;position:relative;overflow:hidden;background:linear-gradient(170deg,#2A0B4A,#5B1390 55%,#B312E6);color:#fff;padding:48px;box-sizing:border-box;display:flex;flex-direction:column">
+
+<img src="assets/hey-tag-mascot.png" alt="TAG mascot" style="margin:60px auto 0;width:220px;height:285px;object-fit:contain;filter:drop-shadow(0 24px 36px rgba(0,0,0,0.4))">
+<p style="margin:-10px 0 0 300px;font-family:'Caveat',cursive;font-size:28px;color:#FFE36E;transform:rotate(-6deg)">Let's go!</p>
+<h1 style="font-family:Calibri,Carlito,'Segoe UI',sans-serif;font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-0.01em;margin:auto 0 0">Your first agent is<br>three steps away.</h1>
+<ul style="list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#EBD9F7">
+<li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE7F7" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Free starter credits on sign-up</li>
+<li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE7F7" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Connect WhatsApp, Google &amp; Slack in minutes</li>
+<li style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE7F7" stroke-width="2.6" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Cancel any agent, any time</li>
+</ul>
+</div>
+
+<div style="flex:1;padding:40px 72px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="max-width:720px;width:100%;margin:0 auto">
+<p style="margin:0 0 8px;font-size:14px;color:#5E5470">Already have an account? <a href="Login.dc.html" style="font-weight:700">Log in</a></p>
+<h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;letter-spacing:-0.03em;margin:0">Create your account</h2>
+<p style="margin:6px 0 28px;color:#5E5470">Three quick steps and you're in.</p>
+
+<ol style="list-style:none;padding:0;margin:0 0 32px;display:flex;align-items:center;gap:12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display:flex;align-items:center;gap:10px;flex:1">
+<span style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;background:{{s.bg}};color:{{s.fg}}">{{s.n}}</span>
+<span style="font-weight:700;font-size:14px;color:{{s.tc}}">{{s.label}}</span>
+<span style="flex:1;height:2px;border-radius:2px;background:{{s.line}}"></span>
+</li>
+</sc-for>
+</ol>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="2">
+<button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="text-align:left;padding:16px 18px;border-radius:16px;background:#fff;border:2px solid {{t.border}};font-family:inherit;cursor:pointer;display:flex;gap:14px;align-items:center;color:#160A26">
+<span style="width:22px;height:22px;border-radius:50%;border:2px solid {{t.border}};display:grid;place-items:center;flex:none"><span style="width:10px;height:10px;border-radius:50%;background:{{t.dot}}"></span></span>
+<span><b style="display:block;font-size:16px">{{t.label}}</b><span style="font-size:13px;color:#5E5470">{{t.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px">
+<div><label for="fn" style="font-weight:700;font-size:14px">First name</label><input id="fn" placeholder="Aisha" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 16px;font-family:inherit;font-size:15px"></div>
+<div><label for="ln" style="font-weight:700;font-size:14px">Last name</label><input id="ln" placeholder="Rahman" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 16px;font-family:inherit;font-size:15px"></div>
+<div><label for="se" style="font-weight:700;font-size:14px">Work email</label><input id="se" type="email" placeholder="name@company.com" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 16px;font-family:inherit;font-size:15px"></div>
+<div><label for="co" style="font-weight:700;font-size:14px">Country</label><select id="co" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 14px;font-family:inherit;font-size:15px;color:#160A26"><option>United Arab Emirates</option><option>India</option><option>Saudi Arabia</option></select></div>
+<div><label for="ph" style="font-weight:700;font-size:14px">Mobile number</label><div style="margin-top:8px;display:flex;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;overflow:hidden"><span style="padding:0 14px;display:flex;align-items:center;background:#FBF8FF;border-right:1.5px solid #E5DAF2;font-weight:700">+971</span><input id="ph" placeholder="50 123 4567" style="flex:1;border:0;padding:0 14px;font-family:inherit;font-size:15px;min-width:0"></div></div>
+<div><label for="wa" style="font-weight:700;font-size:14px">WhatsApp number <span style="color:#8A7F9A;font-weight:500">(optional)</span></label><input id="wa" placeholder="Same as mobile" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 16px;font-family:inherit;font-size:15px"></div>
+<sc-if value="{{isBiz}}" hint-placeholder-val="{{false}}">
+<div><label for="cn" style="font-weight:700;font-size:14px">Company name</label><input id="cn" placeholder="Momentum Ltd" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 16px;font-family:inherit;font-size:15px"></div>
+<div><label for="ts" style="font-weight:700;font-size:14px">Team size</label><select id="ts" style="margin-top:8px;width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff;padding:0 14px;font-family:inherit;font-size:15px;color:#160A26"><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+</sc-if>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:34px">
+<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#5E5470;font-weight:600"><input type="checkbox" style="width:20px;height:20px;accent-color:#B312E6">I agree to the <a href="#" style="font-weight:700">Terms</a> &amp; <a href="#" style="font-weight:700">Privacy</a></label>
+<a href="Dashboard.dc.html" style="height:54px;padding:0 28px;border-radius:16px;background:linear-gradient(135deg,#B312E6,#7C2CFF);color:#fff;font-weight:800;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -12px rgba(179,18,230,0.7)">Next: Account details <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</div>
+</div>
+<dc-import name="HeyTagDock" surface="public" start="min" hint-size="0px,0px"></dc-import>
+</div>
+</template>
+<script type="text/plain" id="dc-js-Signup">
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { type:'Business' }; }
+  renderVals() {
+    const cur = this.state.type;
+    const steps = ['Profile','Account','Review'].map((l,i) => ({ n: i+1, label:l, bg: i===0 ? 'linear-gradient(135deg,#B312E6,#7C2CFF)' : '#EEE6F7', fg: i===0 ? '#fff' : '#5E5470', tc: i===0 ? '#160A26' : '#5E5470', line: i===0 ? 'linear-gradient(90deg,#B312E6,#E5DAF2)' : (i===2 ? 'transparent' : '#EEE6F7') }));
+    const types = [['Personal','For you and your own tasks'],['Business','For teams, with admin & billing']].map(([l,sub]) => ({ label: l+' user', sub, on: cur===l, border: cur===l ? '#B312E6' : '#E5DAF2', dot: cur===l ? '#B312E6' : 'transparent', pick: () => this.setState({ type:l }) }));
+    return { steps, types, isBiz: cur==='Business' };
+  }
+}
+</script>
+<template id="dc-tpl-HeyTagDock">
+
+<div style="font-family:'Plus Jakarta Sans',sans-serif;color:#160A26">
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{true}}">
+<aside aria-label="Hey TAG assistant" style="position:fixed;z-index:60;right:{{p.r}};bottom:{{p.b}};top:{{p.t}};width:{{p.w}};height:{{p.h}};max-width:100%;border-radius:{{p.rad}};background:#fff;border:1px solid #E5DAF2;box-shadow:{{p.sh}};display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box">
+<div style="padding:14px 14px 14px 16px;display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#2A0B4A,#7A0FA0);color:#fff">
+<img class="mbob" src="assets/hey-tag-mascot.png" alt="" style="width:28px;height:36px;object-fit:contain">
+<div style="flex:1;line-height:1.3"><b style="font-size:15px">Hey TAG</b><p style="margin:0;font-size:12px;color:#7CE7F7;font-weight:600">● Online · {{modeLabel}}</p></div>
+<button onClick="{{toggleDock}}" aria-label="{{dockAction}}" title="{{dockAction}}" style="width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,0.14);display:grid;place-items:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dockIcon}}"/></svg></button>
+<button onClick="{{minimise}}" aria-label="Minimise Hey TAG" title="Minimise" style="width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,0.14);display:grid;place-items:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+</div>
+<div style="flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FBF8FF">
+<sc-for list="{{chat}}" as="m" hint-placeholder-count="2">
+<div style="align-self:{{m.align}};max-width:88%;background:{{m.bg}};color:{{m.fg}};border:1px solid {{m.bd}};padding:9px 12px;border-radius:{{m.radius}};font-size:13.5px;line-height:1.5">{{m.text}}</div>
+</sc-for>
+<sc-if value="{{showCta}}" hint-placeholder-val="{{false}}"><a href="Signup.dc.html" style="align-self:flex-start;height:38px;padding:0 14px;border-radius:12px;background:linear-gradient(135deg,#B312E6,#7C2CFF);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;text-decoration:none">Start free →</a></sc-if>
+</div>
+<div style="padding:10px 12px;border-top:1px solid #EEE6F7">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button onClick="{{c.run}}" style="padding:6px 10px;border-radius:999px;border:0;background:#F3E6FD;color:#7A0FA0;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">{{c.label}}</button></sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:8px;height:46px;padding:0 5px 0 12px;border-radius:14px;border:1.5px solid #E5DAF2;background:#fff">
+<input aria-label="Message Hey TAG" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" placeholder="{{placeholder}}" style="flex:1;border:0;font-family:inherit;font-size:14px;min-width:0;outline:none;background:none">
+<button aria-label="Speak to Hey TAG" style="width:34px;height:34px;border-radius:10px;border:0;background:#F3E6FD;display:grid;place-items:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A0FA0" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<button onClick="{{send}}" aria-label="Send" style="width:36px;height:36px;border-radius:10px;border:0;background:linear-gradient(135deg,#B312E6,#7C2CFF);display:grid;place-items:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{isMin}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{showTeaser}}" hint-placeholder-val="{{false}}">
+<div style="position:fixed;z-index:61;right:130px;bottom:96px;max-width:230px;background:#fff;border:1px solid #E5DAF2;border-radius:18px 18px 4px 18px;padding:12px 14px;box-shadow:0 18px 40px -20px rgba(42,11,74,0.5);font-size:14px;line-height:1.45;display:flex;gap:8px;align-items:flex-start">
+<span style="flex:1"><span style="font-family:'Caveat',cursive;font-size:20px;color:#B312E6">Hi there!</span><br>{{teaser}}</span>
+<button onClick="{{hideTeaser}}" aria-label="Dismiss" style="width:26px;height:26px;border-radius:8px;border:0;background:#F7F3FC;cursor:pointer;color:#5E5470;font-weight:800">×</button>
+</div>
+</sc-if>
+<button class="pet" onClick="{{petOpen}}" onPointerDown="{{petDown}}" onDragStart="{{noDrag}}" aria-label="Open Hey TAG (drag to move)" title="Drag me anywhere" style="position:fixed;left:{{petL}};top:{{petT}};right:{{petRight}};bottom:{{petBottom}};z-index:60;width:136px;height:147px;touch-action:none;cursor:{{petCursor}};transform:{{petScale}};transition:transform .15s">
+<span class="bubble" style="position:absolute;right:67px;top:-6px;white-space:nowrap;background:#fff;border:1px solid #E5DAF2;border-radius:16px 16px 4px 16px;padding:8px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#160A26;box-shadow:0 14px 30px -16px rgba(42,11,74,0.5)">Pet me, then ask me anything!</span>
+<span class="heart" style="left:33px;top:6px">&#9829;</span><span class="heart h2" style="left:67px;top:14px">&#9829;</span><span class="heart h3" style="left:52px;top:0">&#9829;</span>
+<span class="zz" style="right:6px;top:4px;font-size:20px">z z</span>
+<span class="bob" style="position:absolute;left:20px;top:12px;width:96px;height:123px"><img class="tilt" src="assets/hey-tag-mascot.png" alt="" draggable="false" style="pointer-events:none;-webkit-user-drag:none;width:96px;height:123px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(124,44,255,0.35))"></span>
+<span class="shadow" style="position:absolute;left:39px;bottom:2px;width:57px;height:10px;border-radius:50%;background:#2A0B4A;display:block"></span>
+
+</button>
+</sc-if>
+</div>
+</template>
+<script type="text/plain" id="dc-js-HeyTagDock">
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { mode: null, draft:'', chat:null, teaser:true }; }
+  petDown(e) { if (e.button != null && e.button !== 0) return; if (e.preventDefault) e.preventDefault(); const el = e.currentTarget; const r = el.getBoundingClientRect(); this._pd = { sx:e.clientX, sy:e.clientY, l:r.left, t:r.top, moved:false, w:r.width, h:r.height };
+    const move = ev => this.petMove(ev); const up = ev => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); this.petUp(ev); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); window.addEventListener('mousemove', move); window.addEventListener('mouseup', up); }
+  petMove(e) { const d = this._pd; if (!d) return; const dx = e.clientX - d.sx, dy = e.clientY - d.sy; if (!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return; d.moved = true; if (e.preventDefault) e.preventDefault(); const vw = window.innerWidth, vh = window.innerHeight; this.setState({ petX: Math.max(0, Math.min(vw - d.w, d.l + dx)), petY: Math.max(0, Math.min(vh - d.h, d.t + dy)), petDragging: true }); }
+  petUp(e) { const d = this._pd; if (!d) return; this._pd = null; this._dragged = !!d.moved; if (this._dragged) this.setState({ petDragging:false }); }
+  petClick(fn) { return () => { if (this._dragged) { this._dragged = false; return; } fn(); }; }
+  petVals() { const s = this.state; const placed = s.petX != null; return { petL: placed ? s.petX+'px' : 'auto', petT: placed ? s.petY+'px' : 'auto', petR: placed ? 'auto' : null, petB: placed ? 'auto' : null, petCursor: s.petDragging ? 'grabbing' : 'grab', petScale: s.petDragging ? 'scale(1.08) rotate(-6deg)' : 'none', petDown: e => this.petDown(e), noDrag: e => { if (e.preventDefault) e.preventDefault(); }, petPlaced: placed, resetPet: () => this.setState({ petX:null, petY:null }) }; }
+  renderVals() {
+    const s = this.state;
+    const pub = (this.props.surface || 'public') === 'public';
+    const mode = s.mode || this.props.start || 'min';
+    const intro = pub ? 'Hi! I’m TAG. Ask me what Hey TAG can automate for you — or tell me what you’d like done.' : 'I’m docked here on every screen. Ask me anything, or say a task and I’ll add it to your Inbox.';
+    const chatRaw = s.chat || [ { me:false, text:intro } ];
+    const ans = pub ? [
+      ['What is Hey TAG?','Hey TAG is an AI Business OS. You tell it the outcome; it plans the work, hands it to the right agents and reports back — by voice or chat.'],
+      ['Which agent books appointments?','Appointment Scheduling books and confirms slots, and Nudge – Reminder reminds customers 1 day and 1 hour before.'],
+      ['Is it safe?','Agents only act where you allow. Calls, posts, invoices and anything external wait for your approval.'],
+      ['How do I start?','Create a free account, pick an agent and connect WhatsApp or Google in a couple of clicks.']
+    ] : [
+      ['What needs my attention?','4 approvals, a critical Acme escalation and the Q4 proposal due Thursday.'],
+      ['Show my agents','Open My Agents in the sidebar — your current OS’s agents are listed there.'],
+      ['Set up my dashboard','Open Set up › Configure dashboard and drag widgets, or tell me what to move.']
+    ];
+    const say = (q, a) => this.setState({ chat: [ ...chatRaw, { me:true, text:q }, { me:false, text:a } ], draft:'', mode: mode==='min' ? 'float' : mode });
+    const send = () => { const t = (s.draft||'').trim(); if (!t) return; const KW = pub ? [['what is','about'],['appointment','book','booking'],['safe','secure','approval','privacy'],['start','sign','price','cost']] : [['attention','today','urgent'],['agent'],['dashboard','widget','layout']]; const low = t.toLowerCase(); const hi = KW.findIndex(ws => ws.some(w => low.indexOf(w) >= 0)); const hit = hi >= 0 ? ans[hi] : null; say(t, hit ? hit[1] : (pub ? 'Great question — sign up and I can do that for you. Want me to show you the agents that fit?' : 'Got it — I’ve added “'+t+'” to your Inbox. Open it there to assign it to an agent or a teammate.')); };
+    const P = {
+      dock:  { r:'0px', b:'0px', t:'0px', w:'380px', h:'auto', rad:'0px', sh:'-20px 0 50px -30px rgba(42,11,74,0.45)' },
+      float: { r:'20px', b:'20px', t:'auto', w:'380px', h:'580px', rad:'24px', sh:'0 30px 60px -20px rgba(42,11,74,0.45)' }
+    };
+    return {
+      ...this.petVals(), petRight: this.state.petX != null ? 'auto' : '16px', petBottom: this.state.petX != null ? 'auto' : '14px', petOpen: this.petClick(() => this.setState({ mode:'float' })),
+      isOpen: mode!=='min', isMin: mode==='min', p: P[mode==='dock' ? 'dock' : 'float'],
+      modeLabel: mode==='dock' ? 'docked to the side' : 'floating',
+      dockAction: mode==='dock' ? 'Undock to a floating window' : 'Dock to the side',
+      dockIcon: mode==='dock' ? 'M4 4h16v16H4zM9 15h6v-4' : 'M4 4h16v16H4zM15 4v16',
+      toggleDock: () => this.setState({ mode: mode==='dock' ? 'float' : 'dock' }),
+      minimise: () => this.setState({ mode:'min' }), openFloat: () => this.setState({ mode:'float' }),
+      showTeaser: pub && s.teaser && s.petX == null, teaser: 'Ask me what I can automate for you — or drag me anywhere.', hideTeaser: () => this.setState({ teaser:false }),
+      chat: chatRaw.map(m => ({ text:m.text, align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? 'linear-gradient(135deg,#B312E6,#7C2CFF)' : '#fff', fg: m.me ? '#fff' : '#160A26', bd: m.me ? 'transparent' : '#EEE6F7', radius: m.me ? '16px 16px 4px 16px' : '16px 16px 16px 4px' })),
+      showCta: pub && chatRaw.length > 2,
+      chips: ans.slice(0,3).map(a => ({ label:a[0], run: () => say(a[0], a[1]) })),
+      draft: s.draft, placeholder: pub ? 'Ask Hey TAG anything…' : 'Ask, or say a task…',
+      onDraft: e => this.setState({ draft: e.target.value }), onKey: e => { if (e.key==='Enter') send(); }, send
+    };
+  }
+}
+</script>
+<script>window.DC_PAGES={"Main": "index.html", "Login": "login.html", "Signup": "signup.html", "AgentDetail": "agent-detail.html", "Dashboard": "dashboard.html", "Store": "store.html", "HowItWorks": "how-it-works.html", "FAQ": "faq.html"};</script>
+<script src="assets/vendor/preact.umd.js"></script>
+<script src="assets/vendor/hooks.umd.js"></script>
+<script src="assets/vendor/compat.umd.js"></script>
+<script src="assets/dc-preact.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vCard – setup with live preview</title>
+<link rel="icon" type="image/png" href="../mockup/assets/zio-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8FB}
+a{color:#7A00A8}a:hover{color:#55007A}
+.lb{display:block;font-size:13px;font-weight:600;color:#1F2937;margin-bottom:6px}
+.in{box-sizing:border-box;width:100%;height:44px;padding:0 14px;border:1px solid #E2E5EC;border-radius:10px;font:inherit;font-size:14px;color:#111827;background:#fff}
+.in:focus{outline:2px solid #D9A6F5;border-color:#B100E8}
+.ta{height:90px;padding:12px 14px;resize:vertical}
+.hint{font-size:12px;color:#5B6372;margin-top:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.card{background:#fff;border:1px solid #ECEEF3;border-radius:16px;padding:24px}
+.h2{margin:0;font-size:17px;font-weight:700}
+.sub{margin:4px 0 18px;font-size:13px;color:#5B6372}
+.ghost{height:40px;padding:0 16px;border:1px solid #E2E5EC;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#111827;cursor:pointer}
+.arrow{flex:none;width:44px;height:44px;border:1px solid #D6D9E0;border-radius:10px;background:#fff;cursor:pointer;color:#374151;display:flex;align-items:center;justify-content:center}
+.pvb{height:46px;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.pad{max-width:1680px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;gap:24px;align-items:start}
+.stp-grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6372;padding:12px 8px 6px}
+.pvbtn{display:none}
+@media (max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr) 300px}.stp{grid-column:1/-1}.stp-ol{display:flex;gap:8px;overflow-x:auto}.stp-li{flex:none;width:190px}.stp-line,.stp-grp{display:none}}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.pvw{display:none}.pvw.on{display:block}.pvbtn{display:flex}.pad{padding-left:16px;padding-right:16px}.g2{grid-template-columns:minmax(0,1fr)}.card{padding:18px}}
+</style>
+
+</head>
+<body>
+<div id="dc-root" data-main="Main"></div>
+<template id="dc-tpl-Main">
+
+<div style="min-height: 100vh; box-sizing: border-box; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F7F8FB">
+<header style="background: #fff; border-bottom: 1px solid #ECEEF3">
+<div class="pad" style="padding-top: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between">
+<div style="display: flex; gap: 16px; align-items: center">
+<div style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(17,24,39,.08); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24px; color: #6D3DF5">V</div>
+<div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #374151"><span style="width: 7px; height: 7px; border-radius: 50%; background: #10B981"></span>VCARD · LIVE</div>
+<h1 style="margin: 4px 0 2px; font-size: 26px; font-weight: 700; letter-spacing: -.01em">vCard</h1>
+<p style="margin: 0; font-size: 14px; color: #4B5563">Build your digital business card and share it by link or QR.</p>
+</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button onClick="{{goSetup}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: {{accent}}; font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer">+ New vCard</button>
+</div>
+</div>
+<nav aria-label="vCard sections" style="display: flex; gap: 4px; margin-top: 18px; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<sc-if value="{{t.active}}" hint-placeholder-val="{{false}}"><button onClick="{{t.pick}}" aria-current="page" style="flex: none; height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid {{accent}}; background: transparent; font: inherit; font-size: 14px; font-weight: 700; color: #111827; cursor: pointer">{{t.label}}</button></sc-if>
+<sc-if value="{{t.idle}}" hint-placeholder-val="{{true}}"><button onClick="{{t.pick}}" style="flex: none; height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #4B5563; cursor: pointer">{{t.label}}</button></sc-if>
+</sc-for>
+</nav>
+</div>
+</header>
+
+<main class="pad" style="padding-top: 24px; padding-bottom: 48px">
+<sc-if value="{{isSetup}}" hint-placeholder-val="{{true}}">
+<div class="wrap">
+<nav aria-label="Setup progress" class="stp" style="box-sizing: border-box; background: #fff; border: 1px solid #ECEEF3; border-radius: 16px; padding: 16px 12px">
+<div style="display: flex; gap: 14px; align-items: center; padding: 0 4px 8px">
+<div role="progressbar" aria-label="Setup progress" aria-valuenow="{{pct}}" aria-valuemin="0" aria-valuemax="100" style="flex: none; width: 56px; height: 56px; border-radius: 50%; background: {{ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 46px; height: 46px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{pct}}%</span></div>
+<div><div style="font-size: 15px; font-weight: 700">Setup progress</div><div style="font-size: 12px; color: #5B6372; margin-top: 2px">Step {{stepNo}} of {{stepTotal}} · {{stepsDone}} done</div></div>
+</div>
+<ol class="stp-ol" style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="10">
+<li class="stp-li">
+<sc-if value="{{s.groupStart}}" hint-placeholder-val="{{false}}"><div class="stp-grp">{{s.group}}</div></sc-if>
+<div style="position: relative">
+<sc-if value="{{s.hasLine}}" hint-placeholder-val="{{true}}"><span class="stp-line" aria-hidden="true" style="position: absolute; left: 22px; top: 40px; width: 2px; height: 26px; background: {{s.line}}"></span></sc-if>
+<button onClick="{{s.pick}}" aria-current="{{s.aria}}" style="width: 100%; display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 7px 8px; margin-bottom: 2px; border: 0; border-radius: 10px; background: {{s.bg}}; font: inherit; text-align: left; cursor: pointer">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><span style="position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{accent}}; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span></sc-if>
+<sc-if value="{{s.todo}}" hint-placeholder-val="{{true}}"><span style="position: relative; flex: none; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{s.numBorder}}; background: #fff; color: {{s.numFg}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.n}}</span></sc-if>
+<span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: {{s.weight}}; color: {{s.labelFg}}">{{s.label}}</span><span style="display: block; font-size: 12px; color: #5B6372; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{s.desc}}</span></span>
+</button>
+</div>
+</li>
+</sc-for>
+</ol>
+</nav>
+<div style="min-width: 0">
+<button class="ghost pvbtn" onClick="{{togglePv}}" style="width: 100%; margin-bottom: 14px; align-items: center; justify-content: center">{{pvBtnLabel}}</button>
+<sc-if value="{{isDesign}}" hint-placeholder-val="{{true}}">
+<section class="card">
+<h2 class="h2">Card settings</h2>
+<p class="sub">Name this card and set which way text reads.</p>
+<div class="g2">
+<div><label class="lb" for="vn">Card name</label><input class="in" id="vn" value="{{v.cardName}}" onChange="{{on.cardName}}"><div class="hint">Only you see this, in My vCards.</div></div>
+<div><label class="lb" for="dir">Text direction</label><select class="in" id="dir"><option>Left to right</option><option>Right to left (Arabic)</option></select></div>
+</div>
+<div style="height: 1px; background: #EEF0F4; margin: 24px 0"></div>
+<h2 class="h2">Logo &amp; brand colours</h2>
+<p class="sub">Upload your logo and we pick your colours from it. Every template uses them.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<label style="position: relative; flex: none; width: 132px; height: 132px; box-sizing: border-box; border: 1.5px dashed #D6D9E0; border-radius: 14px; background: #FAFAFC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; overflow: hidden; text-align: center">
+<sc-if value="{{hasLogo}}" hint-placeholder-val="{{false}}"><img src="{{logoUrl}}" alt="Your logo" style="max-width: 100px; max-height: 80px; object-fit: contain"></sc-if>
+<sc-if value="{{noLogo}}" hint-placeholder-val="{{true}}"><span style="width: 44px; height: 44px; border-radius: 12px; background: {{brandGrad}}"></span></sc-if>
+<span style="font-size: 12px; font-weight: 600; color: #7A00A8">{{logoCta}}</span>
+<input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" onChange="{{onLogo}}" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+</label>
+<div style="flex: 1 1 280px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: {{srcBg}}; color: {{srcFg}}; font-size: 12px; font-weight: 700">{{srcLabel}}</span>
+<sc-if value="{{isCustom}}" hint-placeholder-val="{{false}}"><button class="ghost" onClick="{{resetColors}}" style="height: 34px; font-size: 13px">Reset to logo colours</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px">
+<sc-for list="{{swatches}}" as="w" hint-placeholder-count="4">
+<label style="display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid #ECEEF3; border-radius: 12px; cursor: pointer">
+<span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 10px; background: {{w.val}}; box-shadow: inset 0 0 0 1px rgba(17,24,39,.12); overflow: hidden"><input type="color" value="{{w.val}}" onChange="{{w.on}}" aria-label="{{w.label}} colour" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></span>
+<span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">{{w.label}}</span><span style="display: block; font-size: 12px; color: #5B6372; font-family: ui-monospace, monospace">{{w.hex}}</span></span>
+</label>
+</sc-for>
+</div>
+<sc-if value="{{lowContrast}}" hint-placeholder-val="{{false}}"><div style="margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #FFF7E6; color: #8A5300; font-size: 12px; font-weight: 600">Text and background are too close in colour, so the card will be hard to read.</div></sc-if>
+<div class="hint">Click a colour to change it. Background and text adjust to each template unless you set them.</div>
+</div>
+</div>
+
+<div style="height: 1px; background: #EEF0F4; margin: 24px 0"></div>
+<h2 class="h2">Choose a template</h2>
+<p class="sub">Each template arranges your card differently. Your brand colours apply to all of them.</p>
+<div style="display: flex; gap: 10px; align-items: center">
+<button class="arrow" onClick="{{prevTpl}}" aria-label="Previous templates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="flex: 1; min-width: 0; overflow: hidden">
+<div style="display: flex; gap: 14px; transform: translateX({{shift}}); transition: transform .3s">
+<sc-for list="{{templates}}" as="tp" hint-placeholder-count="12">
+<button onClick="{{tp.pick}}" aria-pressed="{{tp.pressed}}" style="flex: none; width: 124px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer">
+<div style="position: relative; height: 146px; border-radius: 10px; overflow: hidden; background: {{tp.bg}}; box-shadow: {{tp.edge}}; outline: {{tp.ring}}; outline-offset: 2px">
+<sc-if value="{{tp.isShot}}" hint-placeholder-val="{{false}}">
+<div style="height: 46px; background: {{tp.head}}"></div>
+<div style="width: 22px; height: 22px; border-radius: 50%; background: #E5D5C8; border: 2px solid {{tp.bg}}; margin: -12px auto 0"></div>
+<div style="width: 50px; height: 4px; border-radius: 2px; background: {{tp.fg}}; margin: 7px auto 0"></div>
+<div style="width: 70px; height: 3px; border-radius: 2px; background: {{tp.fg}}; opacity: .35; margin: 7px auto 0"></div>
+<div style="display: flex; gap: 6px; align-items: center; margin: 12px 0 0 14px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{tp.chip}}"></span><span style="width: 44px; height: 3px; background: {{tp.fg}}; opacity: .4"></span></div>
+<div style="display: flex; gap: 6px; align-items: center; margin: 7px 0 0 14px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{tp.chip}}"></span><span style="width: 52px; height: 3px; background: {{tp.fg}}; opacity: .4"></span></div>
+</sc-if>
+<sc-if value="{{tp.isPlay}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: {{tp.fg}}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{tp.bg}}" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></div>
+</sc-if>
+<sc-if value="{{tp.isIcon}}" hint-placeholder-val="{{true}}">
+<div style="height: 100%; display: flex; flex-direction: column; align-items: {{tp.align}}; justify-content: center; gap: 9px; padding: 0 16px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="{{tp.fg}}" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><circle cx="12" cy="9.5" r="3.5" fill="{{tp.bg}}"></circle><path d="M5.5 19c1.5-3 4-4.2 6.5-4.2s5 1.2 6.5 4.2" fill="{{tp.bg}}"></path></svg>
+<span style="width: 64px; height: 3px; border-radius: 2px; background: {{tp.fg}}"></span>
+<span style="width: 64px; height: 3px; border-radius: 2px; background: {{tp.fg}}"></span>
+</div>
+</sc-if>
+<sc-if value="{{tp.isSplit}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; display: flex; align-items: center; gap: 12px; padding: 0 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="{{tp.fg}}" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><circle cx="12" cy="9.5" r="3.5" fill="{{tp.bg}}"></circle></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 50px"><span style="height: 3px; background: {{tp.fg}}"></span><span style="height: 3px; background: {{tp.fg}}"></span></div>
+</div>
+</sc-if>
+<sc-if value="{{tp.selected}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 6px; left: 6px; width: 20px; height: 20px; border-radius: 5px; background: #1D6CF5; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span></sc-if>
+</div>
+<div style="padding-top: 8px; font-size: 14px; font-weight: 600; color: #1F2937; text-align: center">{{tp.name}}</div>
+</button>
+</sc-for>
+</div>
+</div>
+<button class="arrow" onClick="{{nextTpl}}" aria-label="Next templates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div style="margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #F7F8FB; font-size: 13px; color: #374151"><strong style="color: #111827">{{pv.name}}</strong> · {{pv.desc}}</div>
+
+<div style="height: 1px; background: #EEF0F4; margin: 24px 0"></div>
+<h2 class="h2">Photo &amp; cover</h2>
+<p class="sub">JPG or PNG, up to 220 KB. No photo? We show your initials.</p>
+<div class="g2">
+<button onClick="{{togglePhoto}}" style="height: 96px; border: 1.5px dashed #D6D9E0; border-radius: 12px; background: #FAFAFC; font: inherit; cursor: pointer"><strong style="display: block; font-size: 14px; color: #7A00A8">{{photoLabel}}</strong><span style="font-size: 12px; color: #5B6372">Profile photo · drag here or browse</span></button>
+<div>
+<span class="lb">Cover</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{covers}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" aria-label="{{c.name}} cover" aria-pressed="{{c.pressed}}" style="width: 64px; height: 44px; border-radius: 10px; border: 2px solid {{c.ring}}; background: {{c.css}}; cursor: pointer"></button>
+</sc-for>
+</div>
+<div class="hint">“Brand” uses your logo colours · or upload 1200 × 480 px</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isDetails}}" hint-placeholder-val="{{false}}">
+<section class="card">
+<h2 class="h2">Information</h2>
+<p class="sub">Type and watch your card update. * marks what’s needed; the rest is optional.</p>
+<div class="g2">
+<div><label class="lb" for="fn">First name *</label><input class="in" id="fn" value="{{v.first}}" onChange="{{on.first}}"></div>
+<div><label class="lb" for="ln">Last name</label><input class="in" id="ln" value="{{v.last}}" onChange="{{on.last}}"></div>
+<div><label class="lb" for="jt">Job title *</label><input class="in" id="jt" value="{{v.title}}" onChange="{{on.title}}"></div>
+<div><label class="lb" for="co">Company</label><input class="in" id="co" value="{{v.company}}" onChange="{{on.company}}"></div>
+<div><label class="lb" for="mb">Mobile *</label><input class="in" id="mb" type="tel" value="{{v.mobile}}" onChange="{{on.mobile}}"><div class="hint">Include the country code.</div></div>
+<div><label class="lb" for="wa">WhatsApp</label><input class="in" id="wa" type="tel" placeholder="Leave blank to hide" value="{{v.whatsapp}}" onChange="{{on.whatsapp}}"></div>
+<div style="grid-column: 1 / -1"><label class="lb" for="em">Email *</label><input class="in" id="em" type="email" value="{{v.email}}" onChange="{{on.email}}"></div>
+</div>
+<div style="height: 1px; background: #EEF0F4; margin: 24px 0"></div>
+<h2 class="h2">About &amp; video</h2>
+<p class="sub">A short intro makes the card feel personal. The video is optional.</p>
+<div><label class="lb" for="intro">Short intro</label><textarea class="in ta" id="intro" placeholder="One or two lines about what you do" value="{{v.intro}}" onChange="{{on.intro}}"></textarea></div>
+<div style="margin-top: 18px"><label class="lb" for="vid">Video link</label><input class="in" id="vid" placeholder="YouTube or Vimeo link" value="{{v.video}}" onChange="{{on.video}}"></div>
+<div class="g2" style="margin-top: 18px">
+<div style="grid-column: 1 / -1"><label class="lb" for="st">Address</label><input class="in" id="st" value="{{v.address}}" onChange="{{on.address}}"></div>
+<div><label class="lb" for="ci">City</label><input class="in" id="ci" value="{{v.city}}" onChange="{{on.city}}"></div>
+<div><label class="lb" for="cn">Country</label><input class="in" id="cn" value="{{v.country}}" onChange="{{on.country}}"></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isLinks}}" hint-placeholder-val="{{false}}">
+<section class="card">
+<h2 class="h2">Links</h2>
+<p class="sub">Each link becomes a button on your card. Edit right in the row.</p>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px; border: 1px solid #ECEEF3; border-radius: 12px">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: {{th.fg}}; color: {{th.on}}; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{l.initial}}</span>
+<input class="in" aria-label="Link label" placeholder="Label, e.g. LinkedIn" value="{{l.label}}" onChange="{{l.onLabel}}" style="flex: 1 1 130px; width: auto">
+<input class="in" aria-label="Link address" placeholder="https://" value="{{l.url}}" onChange="{{l.onUrl}}" style="flex: 2 1 200px; width: auto">
+<button onClick="{{l.remove}}" aria-label="Remove link" style="flex: none; width: 44px; height: 44px; border: 1px solid #F3C4C4; border-radius: 10px; background: #FFF5F5; color: #B91C1C; font-size: 20px; cursor: pointer">×</button>
+</div>
+</sc-for>
+</div>
+<button class="ghost" onClick="{{addLink}}" style="margin-top: 14px; color: #7A00A8">+ Add link</button>
+</section>
+</sc-if>
+
+
+<sc-if value="{{isListStep}}" hint-placeholder-val="{{false}}">
+<section class="card">
+<h2 class="h2">{{le.title}}</h2>
+<p class="sub">{{le.sub}}</p>
+<sc-if value="{{le.empty}}" hint-placeholder-val="{{true}}"><div style="padding: 22px; border: 1.5px dashed #D6D9E0; border-radius: 12px; text-align: center; font-size: 14px; color: #5B6372">Nothing here yet. Skip this step if you don’t need it.</div></sc-if>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{le.items}}" as="it" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #ECEEF3; border-radius: 12px">
+<input class="in" aria-label="{{le.aLabel}}" placeholder="{{le.aPh}}" value="{{it.a}}" onChange="{{it.onA}}" style="flex: 1 1 200px; width: auto">
+<input class="in" aria-label="{{le.bLabel}}" placeholder="{{le.bPh}}" value="{{it.b}}" onChange="{{it.onB}}" style="flex: 2 1 240px; width: auto">
+<button onClick="{{it.remove}}" aria-label="Remove" style="flex: none; width: 44px; height: 44px; border: 1px solid #F3C4C4; border-radius: 10px; background: #FFF5F5; color: #B91C1C; font-size: 20px; cursor: pointer">×</button>
+</div>
+</sc-for>
+</div>
+<button class="ghost" onClick="{{le.add}}" style="margin-top: 14px; color: #7A00A8">{{le.addLabel}}</button>
+</section>
+</sc-if>
+
+<sc-if value="{{isPrefs}}" hint-placeholder-val="{{false}}">
+<section class="card">
+<h2 class="h2">Preferences</h2>
+<p class="sub">Choose what your card shows. Changes appear in the preview straight away.</p>
+<div style="display: grid; gap: 2px">
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+<label style="display: flex; gap: 14px; align-items: center; padding: 12px 4px; border-bottom: 1px solid #EEF0F4; cursor: pointer">
+<span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">{{t.label}}</span><span style="display: block; font-size: 12px; color: #5B6372">{{t.desc}}</span></span>
+<input type="checkbox" checked="{{t.on}}" onChange="{{t.toggle}}" style="width: 22px; height: 22px; accent-color: {{accent}}">
+</label>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isTranslate}}" hint-placeholder-val="{{false}}">
+<section class="card">
+<h2 class="h2">Translate keywords</h2>
+<p class="sub">Rename the fixed words on your card, or translate them. Blank keeps the default.</p>
+<div style="max-width: 280px; margin-bottom: 16px"><label class="lb" for="lang">Language</label><select class="in" id="lang" onChange="{{onLang}}"><option>English</option><option>Arabic</option><option>Hindi</option><option>Malayalam</option><option>French</option></select></div>
+<div style="display: grid; gap: 8px">
+<sc-for list="{{trRows}}" as="r" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 12px; align-items: center">
+<label class="lb" for="{{r.id}}" style="margin: 0">{{r.def}}</label>
+<input class="in" id="{{r.id}}" placeholder="{{r.def}}" value="{{r.val}}" onChange="{{r.on}}">
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isReview}}" hint-placeholder-val="{{false}}">
+<section class="card">
+<h2 class="h2">Review &amp; publish</h2>
+<p class="sub">Check the preview. Anything missing? Jump back to that step.</p>
+<div style="display: grid; gap: 8px">
+<sc-for list="{{reviewRows}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid #ECEEF3; border-radius: 12px">
+<span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{r.dot}}"></span>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 600">{{r.label}}</div><div style="font-size: 13px; color: #5B6372">{{r.desc}}</div></div>
+<button class="ghost" onClick="{{r.go}}" style="height: 36px">Edit</button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 16px">
+<button class="ghost" onClick="{{back}}">← {{backLabel}}</button>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-if value="{{canSkip}}" hint-placeholder-val="{{false}}"><button class="ghost" onClick="{{next}}">Skip</button></sc-if>
+<button onClick="{{next}}" style="height: 40px; padding: 0 22px; border: 0; border-radius: 10px; background: {{accent}}; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{nextLabel}}</button>
+</div>
+</div>
+</div>
+<aside aria-label="Live preview" class="pvw {{pvClass}}">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5B6372">LIVE PREVIEW</span><span style="font-size: 12px; color: #5B6372">Editing: <strong style="color: #111827">{{stepLabel}}</strong></span></div>
+<div style="border-radius: 34px; background: #111827; padding: 10px; box-shadow: 0 20px 40px rgba(17,24,39,.15)">
+<div style="border-radius: 26px; overflow: hidden; background: {{th.bg}}; color: {{th.text}}; font-family: {{th.font}}">
+
+<div style="outline: {{hl.head}}; outline-offset: -4px">
+<sc-if value="{{pv.hCoverCenter}}" hint-placeholder-val="{{true}}">
+<div style="height: 112px; background: {{coverCss}}"></div>
+<div style="text-align: center; padding: 0 20px 4px; margin-top: -44px">
+<div style="width: 88px; height: 88px; border-radius: 50%; margin: 0 auto; background: {{avatarBg}}; border: 4px solid {{th.bg}}; color: #fff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div>
+<div style="margin-top: 10px; font-size: 19px; font-weight: 700">{{fullName}}</div>
+<div style="font-size: 13px; opacity: .75; margin-top: 2px">{{role}}</div>
+</div>
+</sc-if>
+<sc-if value="{{pv.hCoverLeft}}" hint-placeholder-val="{{false}}">
+<div style="height: 92px; background: {{coverCss}}"></div>
+<div style="padding: 0 20px 4px; margin-top: -36px">
+<div style="width: 72px; height: 72px; border-radius: {{th.avatarR}}; background: {{avatarBg}}; border: 4px solid {{th.bg}}; color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div>
+<div style="margin-top: 10px; font-size: 19px; font-weight: 700">{{fullName}}</div>
+<div style="font-size: 13px; opacity: .75; margin-top: 2px">{{role}}</div>
+</div>
+</sc-if>
+<sc-if value="{{pv.hOverlay}}" hint-placeholder-val="{{false}}">
+<div style="position: relative; height: 230px; background: {{coverCss}}">
+<div style="position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(0,0,0,.72))"></div>
+<div style="position: absolute; top: 18px; left: 18px; width: 52px; height: 52px; border-radius: 50%; background: {{avatarBg}}; border: 2px solid #fff; color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div>
+<div style="position: absolute; left: 18px; right: 18px; bottom: 16px; color: #fff"><div style="font-size: 21px; font-weight: 700">{{fullName}}</div><div style="font-size: 13px; opacity: .85; margin-top: 2px">{{role}}</div></div>
+</div>
+</sc-if>
+<sc-if value="{{pv.hPlain}}" hint-placeholder-val="{{false}}">
+<div style="text-align: center; padding: 40px 20px 4px">
+<div style="width: 96px; height: 96px; border-radius: 50%; margin: 0 auto; background: {{avatarBg}}; box-shadow: 0 0 0 4px {{th.bg}}, 0 0 0 7px {{th.fg}}; color: #fff; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div>
+<div style="margin-top: 16px; font-size: 20px; font-weight: 700">{{fullName}}</div>
+<div style="font-size: 13px; opacity: .75; margin-top: 2px">{{role}}</div>
+</div>
+</sc-if>
+<sc-if value="{{pv.hEditorial}}" hint-placeholder-val="{{false}}">
+<div style="height: 6px; background: {{th.fg}}"></div>
+<div style="padding: 28px 22px 4px">
+<div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; font-family: Inter, sans-serif">{{v.company}}</div>
+<div style="margin-top: 8px; font-size: 30px; line-height: 1.1; font-weight: 700">{{fullName}}</div>
+<div style="font-size: 15px; font-style: italic; opacity: .8; margin-top: 6px">{{v.title}}</div>
+<div style="height: 1px; background: {{th.text}}; opacity: .25; margin-top: 16px"></div>
+</div>
+</sc-if>
+<sc-if value="{{pv.hSplit}}" hint-placeholder-val="{{false}}">
+<div style="height: 8px; background: {{th.fg}}"></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 28px 20px 4px">
+<div style="flex: none; width: 72px; height: 72px; border-radius: 50%; background: {{avatarBg}}; color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div>
+<div><div style="font-size: 18px; font-weight: 700">{{fullName}}</div><div style="font-size: 13px; opacity: .75; margin-top: 2px">{{role}}</div></div>
+</div>
+</sc-if>
+<sc-if value="{{pv.hMedia}}" hint-placeholder-val="{{false}}">
+<div style="height: 170px; background: {{coverCss}}; display: flex; align-items: center; justify-content: center"><span style="width: 52px; height: 52px; border-radius: 50%; background: {{th.fg}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{th.on}}" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></div>
+<div style="padding: 16px 20px 4px"><div style="font-size: 19px; font-weight: 700">{{fullName}}</div><div style="font-size: 13px; opacity: .75; margin-top: 2px">{{role}}</div></div>
+</sc-if>
+</div>
+
+<div style="padding: 12px 18px 22px; display: grid; gap: 14px">
+<sc-if value="{{pv.introTop}}" hint-placeholder-val="{{false}}"><div style="outline: {{hl.about}}; outline-offset: 4px; font-size: 15px; line-height: 1.55">{{introShow}}</div></sc-if>
+
+<div style="outline: {{hl.contact}}; outline-offset: 4px; border-radius: 12px">
+<sc-if value="{{pv.aRow}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3"><div class="pvb" style="background: {{th.fg}}; color: {{th.on}}; border-radius: {{th.r}}">{{a.label}}</div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{pv.aCircles}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: space-around">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3">
+<div style="text-align: center; font-size: 11px; font-weight: 600"><div style="width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 6px; background: {{th.fg}}; color: {{th.on}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{a.icon}}"></path></svg></div>{{a.label}}</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{pv.aStack}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; gap: 8px">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3"><div style="height: 44px; border-radius: 22px; background: {{th.fg}}; color: {{th.on}}; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{a.icon}}"></path></svg>{{a.label}}</div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{pv.aList}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; gap: 2px">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid {{th.rule}}">
+<span style="flex: none; width: 34px; height: 34px; border-radius: {{th.r}}; background: {{th.fg}}; color: {{th.on}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{a.icon}}"></path></svg></span>
+<span style="min-width: 0"><span style="display: block; font-size: 11px; opacity: .65">{{a.label}}</span><span style="display: block; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{a.value}}</span></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="outline: {{hl.links}}; outline-offset: 4px; border-radius: 12px">
+<sc-if value="{{pv.lOutline}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; gap: 8px"><sc-for list="{{links}}" as="l" hint-placeholder-count="2"><div style="height: 42px; border-radius: {{th.r}}; border: 1.5px solid {{th.fg}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 10px; overflow: hidden; white-space: nowrap">{{l.show}}</div></sc-for></div>
+</sc-if>
+<sc-if value="{{pv.lTiles}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{links}}" as="l" hint-placeholder-count="2"><div style="padding: 12px 10px; border-radius: 14px; background: {{th.tile}}; font-size: 12px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><span style="width: 26px; height: 26px; border-radius: 8px; background: {{th.accent}}; color: {{th.accentOn}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">{{l.initial}}</span>{{l.show}}</div></sc-for></div>
+</sc-if>
+<sc-if value="{{pv.lText}}" hint-placeholder-val="{{false}}">
+<div><sc-for list="{{links}}" as="l" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid {{th.rule}}; font-size: 14px; font-weight: 600"><span style="text-decoration: underline; text-underline-offset: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">{{l.show}}</span><span aria-hidden="true">→</span></div></sc-for></div>
+</sc-if>
+</div>
+
+<sc-if value="{{showQr}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 14px; background: {{th.tile}}">
+<svg width="64" height="64" viewBox="0 0 7 7" aria-hidden="true" style="flex: none; background: #fff; border-radius: 6px; padding: 4px"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM4 6h1v1H4zM6 6h1v1H6z" fill="#111827"></path><path d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z" fill="#fff"></path></svg>
+<div style="font-size: 12px; line-height: 1.4"><strong style="display: block; font-size: 13px">{{L.scan}}</strong>Point a phone camera here to add this contact.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasVideo}}" hint-placeholder-val="{{false}}">
+<div style="outline: {{hl.about}}; outline-offset: 4px; height: 140px; border-radius: 14px; background: {{coverCss}}; display: flex; align-items: center; justify-content: center"><span style="width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#111827" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></div>
+</sc-if>
+<sc-if value="{{hasServices}}" hint-placeholder-val="{{false}}">
+<div style="outline: {{hl.services}}; outline-offset: 4px; border-radius: 12px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 8px">{{L.services}}</div>
+<div style="display: grid; gap: 8px"><sc-for list="{{lists.services}}" as="it" hint-placeholder-count="2"><div style="padding: 12px; border-radius: {{th.r}}; background: {{th.tile}}"><div style="font-size: 14px; font-weight: 700">{{it.a}}</div><div style="font-size: 12px; opacity: .75; margin-top: 3px">{{it.b}}</div></div></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{hasProjects}}" hint-placeholder-val="{{false}}">
+<div style="outline: {{hl.projects}}; outline-offset: 4px; border-radius: 12px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 8px">{{L.projects}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{lists.projects}}" as="it" hint-placeholder-count="2"><div style="border-radius: {{th.r}}; overflow: hidden; background: {{th.tile}}"><div style="height: 54px; background: {{coverCss}}"></div><div style="padding: 8px; font-size: 12px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">{{it.a}}</div></div></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{hasTestimonials}}" hint-placeholder-val="{{false}}">
+<div style="outline: {{hl.testimonials}}; outline-offset: 4px; border-radius: 12px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 8px">{{L.testimonials}}</div>
+<div style="display: grid; gap: 8px"><sc-for list="{{lists.testimonials}}" as="it" hint-placeholder-count="1"><div style="padding: 14px; border-radius: {{th.r}}; border-left: 3px solid {{th.accent}}; background: {{th.tile}}"><div style="font-size: 13px; font-style: italic; line-height: 1.5">“{{it.a}}”</div><div style="font-size: 12px; font-weight: 700; margin-top: 6px">{{it.b}}</div></div></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{prefs.enquiry}}" hint-placeholder-val="{{false}}">
+<div style="outline: {{hl.prefs}}; outline-offset: 4px; padding: 12px; border-radius: {{th.r}}; border: 1px solid {{th.rule}}"><div style="font-size: 13px; font-weight: 700; margin-bottom: 8px">{{L.message}}</div><div style="height: 30px; border-radius: 8px; background: {{th.tile}}; margin-bottom: 6px"></div><div style="height: 30px; border-radius: 8px; background: {{th.tile}}"></div></div>
+</sc-if>
+<sc-if value="{{pv.introBottom}}" hint-placeholder-val="{{true}}">
+<div style="outline: {{hl.about}}; outline-offset: 4px; border-radius: 10px; font-size: 13px; line-height: 1.5; text-align: {{th.align}}">
+<div style="opacity: .85">{{introShow}}</div>
+<div style="font-size: 12px; opacity: .65; margin-top: 6px">{{place}}</div>
+</div>
+</sc-if>
+<sc-if value="{{prefs.save}}" hint-placeholder-val="{{true}}"><div style="outline: {{hl.prefs}}; outline-offset: 4px; height: 46px; border-radius: {{th.saveR}}; background: {{th.accent}}; color: {{th.accentOn}}; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: Inter, sans-serif">{{L.save}}</div></sc-if>
+</div>
+</div>
+</div>
+<div style="text-align: center; margin-top: 12px; font-size: 13px; color: #5B6372">Template: <strong style="color: #111827">{{pv.name}}</strong> · {{srcShort}}</div>
+</aside>
+
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<section class="card" style="padding: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 18px 20px"><h2 class="h2">My vCards</h2><input class="in" aria-label="Search vCards" placeholder="Search" style="width: 240px; max-width: 100%; height: 38px"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 16px 20px; border-top: 1px solid #EEF0F4">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: {{avatarBg}}; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div>
+<div style="flex: 1 1 200px; min-width: 0"><div style="font-weight: 600">{{fullName}}</div><div style="font-size: 13px; color: #5B6372">{{role}} · {{pv.name}} · setup {{pct}}%</div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="ghost" onClick="{{goShare}}" style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3z"></path></svg>Share &amp; print</button>
+<button class="ghost">Copy link</button>
+<div style="position: relative">
+<button class="ghost" onClick="{{toggleMenu}}" aria-expanded="{{menuAria}}" style="display: flex; align-items: center; gap: 6px">Manage <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; right: 0; top: 46px; z-index: 5; width: 230px; padding: 6px; background: #fff; border: 1px solid #ECEEF3; border-radius: 12px; box-shadow: 0 12px 30px rgba(17,24,39,.12)">
+<sc-for list="{{manage}}" as="m" hint-placeholder-count="10">
+<button role="menuitem" onClick="{{m.go}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 14px; color: #111827; text-align: left; cursor: pointer"><span>{{m.label}}</span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{m.dot}}"></span></button>
+</sc-for>
+<div style="height: 1px; background: #EEF0F4; margin: 6px 0"></div>
+<button role="menuitem" style="width: 100%; height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 14px; color: #B91C1C; text-align: left; cursor: pointer">Delete vCard</button>
+</div>
+</sc-if>
+</div>
+<button onClick="{{goSetup}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: {{accent}}; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Continue setup</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isShare}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div style="display: flex; gap: 12px; align-items: center"><div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: {{avatarBg}}; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</div><div><div style="font-weight: 700">{{fullName}}</div><div style="font-size: 13px; color: #5B6372">{{pv.name}} · {{pubLabel}}</div></div></div>
+<div role="tablist" aria-label="Share options" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #EEF0F4">
+<sc-for list="{{shareTabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: {{t.bg}}; box-shadow: {{t.sh}}; font: inherit; font-size: 14px; font-weight: 600; color: #111827; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{shareQr}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; padding: 24px; border: 1px solid #ECEEF3; border-radius: 16px; background: #fff">
+<div style="flex: none; position: relative; width: 220px; height: 220px; box-sizing: border-box; padding: 14px; border-radius: 14px; background: #fff; box-shadow: 0 6px 18px rgba(17,24,39,.08); margin: 0 auto">
+<div role="img" aria-label="vCard QR code" style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); width: 192px; height: 192px">
+<sc-for list="{{qrCells}}" as="q" hint-placeholder-count="625"><span style="background: {{q.c}}"></span></sc-for>
+</div>
+<sc-if value="{{qrLogo}}" hint-placeholder-val="{{true}}"><span style="position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center"><span style="width: 34px; height: 34px; border-radius: 8px; background: {{brandGrad}}; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</span></span></sc-if>
+</div>
+<div style="flex: 1 1 260px; min-width: 0">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">vCard QR code for {{fullName}}</h3>
+<p style="margin: 4px 0 16px; font-size: 13px; color: #5B6372">Scanning it opens your vCard. It keeps working when you edit the card.</p>
+<div style="display: flex; gap: 8px; align-items: center; padding: 0 12px; height: 44px; border: 1px solid #E2E5EC; border-radius: 10px; background: #fff; margin-bottom: 16px"><span style="flex: 1; min-width: 0; font-size: 13px; color: #374151; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">{{cardUrl}}</span><button class="ghost" style="height: 32px; font-size: 13px">Copy</button></div>
+<span class="lb">Colour</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px">
+<sc-for list="{{qrColors}}" as="k" hint-placeholder-count="2"><button onClick="{{k.pick}}" aria-pressed="{{k.pressed}}" style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1.5px solid {{k.ring}}; border-radius: 10px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><span style="width: 16px; height: 16px; border-radius: 4px; background: {{k.sw}}"></span>{{k.label}}</button></sc-for>
+</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; margin-bottom: 18px; cursor: pointer"><input type="checkbox" checked="{{qrLogo}}" onChange="{{toggleQrLogo}}" style="width: 20px; height: 20px; accent-color: {{accent}}">Show my logo in the middle</label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: {{accent}}; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Download PNG</button>
+<button class="ghost">Download SVG</button>
+<button class="ghost">Print-ready PDF</button>
+</div>
+<div class="hint">PNG for screens and email signatures · SVG or PDF for business cards and print.</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{shareCard}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; padding: 24px; border: 1px solid #ECEEF3; border-radius: 16px; background: #fff">
+<div style="flex: 1 1 360px; min-width: 0; display: grid; gap: 18px; justify-items: center">
+<div style="display: flex; justify-content: space-between; width: 100%; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5B6372"><span>FRONT</span><span>{{pcSizeLabel}}</span></div>
+<div style="position: relative; padding: {{pcBleed}}; outline: {{pcBleedLine}}; outline-offset: -1px">
+<div style="position: relative; width: {{pcW}}; height: {{pcH}}; border-radius: {{pcR}}; overflow: hidden; background: {{pcFrontBg}}; color: {{pcFrontText}}; box-shadow: 0 10px 24px rgba(17,24,39,.14); font-family: {{th.font}}">
+<sc-if value="{{pcEdge.left}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: {{th.fg}}"></div></sc-if>
+<sc-if value="{{pcEdge.top}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; right: 0; top: 0; height: 6px; background: {{th.fg}}"></div></sc-if>
+<sc-if value="{{pcEdge.bottom}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: {{th.fg}}"></div></sc-if>
+<sc-if value="{{pcL.classic}}" hint-placeholder-val="{{true}}">
+<div style="height: 100%; box-sizing: border-box; padding: 20px 20px 18px 28px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px"><div><div style="font-size: 17px; font-weight: 700">{{fullName}}</div><div style="font-size: 11px; opacity: .75; margin-top: 3px">{{pcRole}}</div></div><span style="flex: none; width: 34px; height: 34px; border-radius: 8px; background: {{brandGrad}}; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</span></div>
+<div style="display: grid; gap: 3px"><sc-for list="{{pcLines}}" as="ln" hint-placeholder-count="3"><div style="font-size: 10.5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><span style="color: {{th.accent}}; font-weight: 700">{{ln.k}}</span> {{ln.v}}</div></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{pcL.centered}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: {{brandGrad}}; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</span>
+<div style="font-size: 17px; font-weight: 700">{{fullName}}</div><div style="font-size: 11px; opacity: .75">{{pcRole}}</div>
+<div style="width: 36px; height: 2px; background: {{th.accent}}; margin: 4px 0"></div>
+<div style="font-size: 10px; line-height: 1.5; opacity: .85">{{pcInline}}</div>
+</div>
+</sc-if>
+<sc-if value="{{pcL.minimal}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+<div style="font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1">{{fullName}}</div>
+<div style="height: 2px; width: 48px; background: {{th.accent}}"></div>
+<div style="font-size: 10.5px; opacity: .8">{{pcRole}} · {{pcInline}}</div>
+</div>
+</sc-if>
+<sc-if value="{{pcL.bold}}" hint-placeholder-val="{{false}}">
+<div style="height: 100%; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.18); color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</span>
+<div><div style="font-size: 20px; font-weight: 700">{{fullName}}</div><div style="font-size: 11px; opacity: .85; margin-top: 3px">{{pcRole}}</div><div style="font-size: 10px; opacity: .85; margin-top: 8px">{{pcInline}}</div></div>
+</div>
+</sc-if>
+<sc-if value="{{pcGuides}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; inset: 12px; border: 1px dashed #10B981; border-radius: {{pcR}}; pointer-events: none"></span></sc-if>
+</div>
+</div>
+<sc-if value="{{pcTwo}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; justify-content: space-between; width: 100%; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5B6372"><span>BACK</span><span>{{pcBackLabel}}</span></div>
+<div style="position: relative; padding: {{pcBleed}}; outline: {{pcBleedLine}}; outline-offset: -1px">
+<div style="position: relative; width: {{pcW}}; height: {{pcH}}; border-radius: {{pcR}}; overflow: hidden; background: {{pcBackBg}}; color: #fff; box-shadow: 0 10px 24px rgba(17,24,39,.14); font-family: {{th.font}}; display: flex; align-items: center; justify-content: center; gap: 18px; flex-direction: {{pcBackDir}}">
+<sc-if value="{{pcBackLogo}}" hint-placeholder-val="{{true}}"><div style="text-align: center"><span style="width: 52px; height: 52px; border-radius: 12px; background: rgba(255,255,255,.18); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto">{{initials}}</span><div style="font-size: 12px; font-weight: 700; margin-top: 8px">{{v.company}}</div></div></sc-if>
+<sc-if value="{{pcBackQr}}" hint-placeholder-val="{{true}}"><div style="text-align: center"><div style="padding: 6px; background: #fff; border-radius: 8px"><div style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); width: 84px; height: 84px"><sc-for list="{{qrCells}}" as="q" hint-placeholder-count="625"><span style="background: {{q.c}}"></span></sc-for></div></div><div style="font-size: 9.5px; margin-top: 6px; opacity: .9">Scan to save my contact</div></div></sc-if>
+<sc-if value="{{pcGuides}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; inset: 12px; border: 1px dashed #A7F3D0; border-radius: {{pcR}}; pointer-events: none"></span></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{pcGuides}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #5B6372"><span><span style="display: inline-block; width: 14px; border-top: 2px dashed #E11D48; vertical-align: middle; margin-right: 6px"></span>Bleed 3 mm (trimmed off)</span><span><span style="display: inline-block; width: 14px; border-top: 2px dashed #10B981; vertical-align: middle; margin-right: 6px"></span>Safe area, keep text inside</span></div></sc-if>
+</div>
+
+<div style="flex: 1 1 320px; min-width: 0; display: grid; gap: 16px">
+<div><h3 style="margin: 0; font-size: 16px; font-weight: 700">Physical card</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5B6372">A print-ready business card made from your vCard. It uses your brand colours and details.</p></div>
+<div><span class="lb">Size</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcSizes}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+<div><span class="lb">Orientation</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcOrients}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #F7F8FB"><span style="flex: none; width: 36px; height: 36px; border-radius: 9px; background: {{brandGrad}}"></span><div style="flex: 1; min-width: 0"><div style="font-size: 14px; font-weight: 700">Design: {{pv.name}}</div><div style="font-size: 12px; color: #5B6372">Matches your vCard template and brand colours.</div></div><button class="ghost" onClick="{{goDesign}}" style="height: 36px; font-size: 13px">Change</button></div>
+<div><span class="lb">Sides</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcSidesOpts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+<sc-if value="{{pcTwo}}" hint-placeholder-val="{{true}}"><div><span class="lb">Back shows</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcBacks}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+</sc-if>
+<div><span class="lb">Details on the front</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px">
+<sc-for list="{{pcFieldOpts}}" as="o" hint-placeholder-count="6"><label style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 500; cursor: pointer; min-height: 32px"><input type="checkbox" checked="{{o.on}}" onChange="{{o.toggle}}" style="width: 18px; height: 18px; accent-color: {{accent}}">{{o.label}}</label></sc-for>
+</div></div>
+<div><span class="lb">Corners</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcCornerOpts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+<div><span class="lb">Paper</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcPapers}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+<div><span class="lb">Finish</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pcFinishes}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 12px; border: 1.5px solid {{o.ring}}; border-radius: 9px; background: {{o.bg}}; font: inherit; font-size: 13px; font-weight: 600; color: #111827; cursor: pointer">{{o.label}}</button></sc-for>
+</div></div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{pcGuides}}" onChange="{{togglePcGuides}}" style="width: 20px; height: 20px; accent-color: {{accent}}">Show bleed and safe-area guides</label>
+<div style="padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #ECEEF3; font-size: 12px; color: #374151; line-height: 1.6"><strong style="display: block; font-size: 13px; color: #111827">Print file includes</strong>CMYK colour · 300 dpi · 3 mm bleed · crop marks · fonts embedded · {{pcSpec}}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: {{accent}}; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Download print PDF</button>
+<button class="ghost">A4 sheet (10 cards)</button>
+<button class="ghost">PNG preview</button>
+</div>
+<div class="hint">Send the print PDF to any print shop. The A4 sheet is for printing at home or in the office.</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isBulk}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; gap: 20px; max-width: 760px">
+<section class="card">
+<h2 class="h2">Create many vCards at once</h2>
+<p class="sub">Three steps. You’ll review every row before anything is created.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; gap: 18px">
+<li style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #F3E8FF; color: #7A00A8; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="flex: 1">Download the Excel template</div><button class="ghost">Download</button></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #F3E8FF; color: #7A00A8; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="flex: 1"><div style="margin: 4px 0 10px">Upload the filled-in workbook</div><button style="width: 100%; height: 110px; border: 1.5px dashed #D6D9E0; border-radius: 12px; background: #FAFAFC; font: inherit; cursor: pointer"><strong style="display: block; color: #7A00A8; font-size: 14px">Choose file</strong><span style="font-size: 12px; color: #5B6372">XLSX or XLS, up to 2 MB</span></button></div></li>
+<li style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #F3E8FF; color: #7A00A8; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="flex: 1">Check the rows</div><button style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: {{accent}}; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Validate</button></li>
+</ol>
+</section>
+<section class="card"><h2 class="h2">Upload history</h2><p style="margin: 8px 0 0; font-size: 14px; color: #5B6372">No workbooks uploaded yet.</p></section>
+</div>
+</sc-if>
+</main>
+</div>
+</template>
+<script type="text/plain" id="dc-js-Main">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      tab: 'setup', step: 0, tpl: 'Template 2', off: 0, photo: false, cover: 'Brand', published: false, menuOpen: false, showPv: false, share: 'qr', qrOpen: false, qrBrand: true, qrLogo: true, pcOpen: false, pc: { size: 'std', orient: 'land', layout: 'classic', sides: 'two', back: 'both', corners: 'square', paper: '400', finish: 'matte' }, pcF: { title: true, company: true, mobile: true, email: true, web: true, address: false }, pcGuides: true,
+      logoUrl: '', brand: { primary: '#7B2FD6', accent: '#2FA8E6' }, custom: {}, visited: { 0: true },
+      v: { first: 'Abhilash', last: 'Moukoth Valappil', title: 'Founder', company: 'Zio Businesses', mobile: '+971 55 135 1300', whatsapp: '', email: 'abhilash.mv@zio.org.in', intro: '', video: '', address: 'C67 Etihad Plaza, Khalifa City', city: 'Abu Dhabi', country: 'UAE', cardName: 'Main card' },
+      links: [{ id: 1, label: 'Website', url: 'https://zio.org.in/' }, { id: 2, label: 'LinkedIn', url: 'https://www.linkedin.com/in/zio-businesses/' }],
+      lists: { services: [], projects: [], testimonials: [] },
+      prefs: { save: true, qr: false, enquiry: false }, lang: 'English', tr: {}, nid: 10
+    };
+  }
+  rgb(h) { const x = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(x.substr(i, 2), 16)); }
+  hex(c) { return '#' + c.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+  mix(a, b, t) { const A = this.rgb(a), B = this.rgb(b); return this.hex(A.map((n, i) => n + (B[i] - n) * t)); }
+  lum(h) { return this.rgb(h).map((n) => { n /= 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); }).reduce((s, n, i) => s + n * [0.2126, 0.7152, 0.0722][i], 0); }
+  contrast(a, b) { const x = this.lum(a), y = this.lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  onFor(c) { return this.contrast(c, '#FFFFFF') >= this.contrast(c, '#111827') ? '#FFFFFF' : '#111827'; }
+  hue(c) { const [r, g, b] = c.map((n) => n / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 0; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (h * 60 + 360) % 360; }
+  readLogo(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+      const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
+      let d; try { d = cx.getImageData(0, 0, 64, 64).data; } catch (err) { this.setState({ logoUrl: url }); return; }
+      const bk = {};
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 128) continue;
+        const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        if (mn > 235 || mx < 25 || mx - mn < 28) continue;
+        const k = (r >> 5) + '-' + (g >> 5) + '-' + (b >> 5);
+        const o = bk[k] || (bk[k] = { n: 0, r: 0, g: 0, b: 0 }); o.n++; o.r += r; o.g += g; o.b += b;
+      }
+      const cols = Object.keys(bk).map((k) => bk[k]).sort((a, b) => b.n - a.n).map((o) => [o.r / o.n, o.g / o.n, o.b / o.n]);
+      if (!cols.length) { this.setState({ logoUrl: url }); return; }
+      const p = cols[0];
+      const a = cols.find((c) => Math.abs(this.hue(c) - this.hue(p)) > 35) || p.map((n) => n + (255 - n) * 0.45);
+      this.setState({ logoUrl: url, brand: { primary: this.hex(p), accent: this.hex(a) }, custom: {} });
+    };
+    img.src = url;
+  }
+  renderVals() {
+    const s = this.state, v = s.v, acc = this.props.accent ?? '#B100E8';
+    const f = (x) => (x || '').trim().length > 0;
+    const P = s.custom.primary || s.brand.primary, A = s.custom.accent || s.brand.accent;
+    // name, thumb, mode, hero, actions, links, introTop, qr, serif, sharp, edge, desc
+    const T = [
+      ['Template 1','shot','light','CoverCenter','Row','Outline',0,0,0,0,'','Cover photo, centred header, button row, link list'],
+      ['Template 2','shot','dark','Overlay','Circles','Outline',0,0,0,0,'','Full photo with your name on it, round icon buttons'],
+      ['Template 3','shot','light','CoverCenter','List','Outline',0,0,0,0,'','Cover photo, labelled contact list'],
+      ['Template 4','shot','light','CoverLeft','List','Tiles',0,0,0,0,'','Cover photo, left-aligned header, contact list, link tiles'],
+      ['Vlog','play','dark','Media','Circles','Tiles',0,0,0,0,'','Video header, round icon buttons, link tiles'],
+      ['Studio','icon','dark','Plain','Stack','Outline',0,0,0,0,'','No cover, framed photo, stacked buttons'],
+      ['Business','icon','light','CoverLeft','List','Text',0,0,0,1,'left','Left-aligned, square corners, contact list, text links'],
+      ['Editorial','icon','light','Editorial','Row','Text',1,0,1,0,'top','Serif type, intro first, text links'],
+      ['Field','icon','light','Plain','Row','Tiles',0,0,0,0,'','No cover, framed photo, button row, link tiles'],
+      ['Signal','icon','dark','Plain','Circles','Outline',0,1,0,0,'bottom','Dark, round icon buttons, QR code to save'],
+      ['Split','split','light','Split','Row','Tiles',0,0,0,0,'top','Photo beside your name, button row, link tiles'],
+      ['Cinema','play','dark','Media','Stack','Text',0,0,0,0,'bottom','Video header, stacked buttons, text links']
+    ];
+    const tone = (mode) => mode === 'dark'
+      ? { bg: this.mix(P, '#0B0B12', 0.84), fg: this.mix(P, '#FFFFFF', 0.35) }
+      : { bg: this.mix(P, '#FFFFFF', 0.9), fg: P };
+    const edgeCss = (pos, c) => pos === 'left' ? 'inset 5px 0 0 ' + c : pos === 'top' ? 'inset 0 6px 0 ' + c : pos === 'bottom' ? 'inset 0 -6px 0 ' + c : '';
+    const templates = T.map((t) => {
+      const k = tone(t[2]), e = edgeCss(t[10], k.fg);
+      return { name: t[0], isShot: t[1] === 'shot', isPlay: t[1] === 'play', isIcon: t[1] === 'icon', isSplit: t[1] === 'split',
+        bg: k.bg, fg: k.fg, head: 'linear-gradient(120deg,' + P + ',' + A + ')', chip: A,
+        edge: (e ? e + ', ' : '') + 'inset 0 0 0 1px rgba(17,24,39,.08)', align: t[0] === 'Business' ? 'flex-start' : 'center',
+        selected: s.tpl === t[0], pressed: s.tpl === t[0] ? 'true' : 'false', ring: s.tpl === t[0] ? '2px solid ' + acc : 'none',
+        pick: () => this.setState({ tpl: t[0] }) };
+    });
+    const c = T.find((t) => t[0] === s.tpl) || T[1];
+    const dark = c[2] === 'dark';
+    const bg = s.custom.bg || (dark ? this.mix(P, '#0B0B12', 0.84) : this.mix(P, '#FFFFFF', 0.94));
+    const text = s.custom.text || (dark ? '#F8FAFC' : this.mix(P, '#0B0B12', 0.82));
+    const fg = dark ? this.mix(P, '#FFFFFF', 0.2) : P;
+    const th = { bg, text, fg, on: this.onFor(fg), accent: A, accentOn: this.onFor(A), tile: this.mix(bg, text, 0.07), rule: this.mix(bg, text, 0.16),
+      r: c[9] ? '4px' : '12px', saveR: c[9] ? '4px' : '23px', avatarR: c[9] ? '8px' : '50%',
+      font: c[8] ? 'Georgia, "Times New Roman", serif' : 'Inter, system-ui, sans-serif', align: c[3] === 'CoverLeft' || c[3] === 'Editorial' || c[3] === 'Media' ? 'left' : 'center' };
+    const pv = { name: c[0], desc: c[11], introTop: !!c[6], introBottom: !c[6] };
+    ['CoverCenter','CoverLeft','Overlay','Plain','Editorial','Split','Media'].forEach((h) => { pv['h' + h] = c[3] === h; });
+    ['Row','Circles','Stack','List'].forEach((h) => { pv['a' + h] = c[4] === h; });
+    ['Outline','Tiles','Text'].forEach((h) => { pv['l' + h] = c[5] === h; });
+
+    const setCustom = (k) => (e) => this.setState({ custom: Object.assign({}, this.state.custom, { [k]: e.target.value.toUpperCase() }) });
+    const swatches = [['Primary', P, 'primary'], ['Accent', A, 'accent'], ['Background', bg, 'bg'], ['Text', text, 'text']].map((w) => ({ label: w[0], val: w[1], hex: w[1], on: setCustom(w[2]) }));
+    const isCustom = Object.keys(s.custom).length > 0;
+    const hasLogo = !!s.logoUrl;
+    const srcLabel = isCustom ? 'Custom colours' : hasLogo ? 'Picked from your logo' : 'Sample colours · upload a logo';
+
+    const C = [['Brand', 'linear-gradient(120deg,' + P + ',' + A + ')'], ['Ocean', 'linear-gradient(120deg,#0B1E3A,#2E5A8C)'], ['Sunset', 'linear-gradient(120deg,#F97316,#DB2777)'], ['Mint', 'linear-gradient(120deg,#0F766E,#5EEAD4)']];
+    const covers = C.map((x) => ({ name: x[0], css: x[1], pressed: s.cover === x[0] ? 'true' : 'false', ring: s.cover === x[0] ? acc : '#E2E5EC', pick: () => this.setState({ cover: x[0] }) }));
+    const coverCss = (C.find((x) => x[0] === s.cover) || C[0])[1];
+
+    const on = {};
+    Object.keys(v).forEach((k) => { on[k] = (e) => this.setState({ v: Object.assign({}, this.state.v, { [k]: e.target.value }) }); });
+    const setLink = (id, k) => (e) => this.setState({ links: this.state.links.map((l) => l.id === id ? Object.assign({}, l, { [k]: e.target.value }) : l) });
+    const links = s.links.map((l) => ({ label: l.label, url: l.url, initial: (l.label || '?').trim().charAt(0).toUpperCase() || '?', show: l.label || l.url || 'New link',
+      onLabel: setLink(l.id, 'label'), onUrl: setLink(l.id, 'url'), remove: () => this.setState({ links: this.state.links.filter((x) => x.id !== l.id) }) }));
+
+    const KW = [['call','Call'],['email','Email'],['whatsapp','WhatsApp'],['save','Save contact'],['services','Services'],['projects','Projects'],['testimonials','Testimonials'],['scan','Scan to save'],['message','Send a message']];
+    const L = {}; KW.forEach((k) => { L[k[0]] = f(s.tr[k[0]]) ? s.tr[k[0]] : k[1]; });
+    const trRows = KW.map((k) => ({ id: 'tr-' + k[0], def: k[1], val: s.tr[k[0]] || '', on: (e) => this.setState({ tr: Object.assign({}, this.state.tr, { [k[0]]: e.target.value }) }) }));
+
+    const ICON = { call: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z', email: 'M4 5h16v14H4zM4 7l8 6 8-6', chat: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z' };
+    const acts = [{ label: L.call, icon: ICON.call, value: v.mobile || '—' }, { label: L.email, icon: ICON.email, value: v.email || '—' }];
+    if (f(v.whatsapp)) acts.push({ label: L.whatsapp, icon: ICON.chat, value: v.whatsapp });
+
+    const LS = {
+      services: { title: 'Services', sub: 'What you offer. Each one shows as a card on your vCard.', aLabel: 'Service', bLabel: 'Short description', aPh: 'e.g. IT consulting', bPh: 'One line about it', addLabel: '+ Add service' },
+      projects: { title: 'Projects', sub: 'Work you want to show. Each one becomes a tile.', aLabel: 'Project name', bLabel: 'Link', aPh: 'Project name', bPh: 'https:// (optional)', addLabel: '+ Add project' },
+      testimonials: { title: 'Testimonials', sub: 'Kind words from clients, shown as quotes.', aLabel: 'Quote', bLabel: 'Client name', aPh: 'What they said', bPh: 'Name, company', addLabel: '+ Add testimonial' }
+    };
+    const listKey = { 3: 'services', 4: 'projects', 5: 'testimonials' }[s.step];
+    const lists = {};
+    Object.keys(s.lists).forEach((k) => { lists[k] = s.lists[k].map((it) => ({ a: it.a || 'Untitled', b: it.b })); });
+    let le = { items: [], empty: true };
+    if (listKey) {
+      const upd = (id, fld) => (e) => this.setState({ lists: Object.assign({}, this.state.lists, { [listKey]: this.state.lists[listKey].map((x) => x.id === id ? Object.assign({}, x, { [fld]: e.target.value }) : x) }) });
+      const items = s.lists[listKey].map((it) => ({ a: it.a, b: it.b, onA: upd(it.id, 'a'), onB: upd(it.id, 'b'),
+        remove: () => this.setState({ lists: Object.assign({}, this.state.lists, { [listKey]: this.state.lists[listKey].filter((x) => x.id !== it.id) }) }) }));
+      le = Object.assign({}, LS[listKey], { items, empty: items.length === 0,
+        add: () => this.setState({ lists: Object.assign({}, this.state.lists, { [listKey]: this.state.lists[listKey].concat([{ id: this.state.nid, a: '', b: '' }]) }), nid: this.state.nid + 1 }) });
+    }
+    const TG = [['save', 'Save contact button', 'Lets visitors add you to their phone in one tap.'], ['qr', 'QR code', 'Shows a code people can scan to save you.'], ['enquiry', 'Contact form', 'Visitors can send you a message from the card.']];
+    const toggles = TG.map((t) => ({ label: t[1], desc: t[2], on: !!s.prefs[t[0]], toggle: () => this.setState({ prefs: Object.assign({}, this.state.prefs, { [t[0]]: !this.state.prefs[t[0]] }) }) }));
+
+    const nLinks = s.links.filter((l) => f(l.url)).length;
+    const nTr = KW.filter((k) => f(s.tr[k[0]])).length;
+    const D = [
+      ['Basics', 'Design', s.tpl + (s.photo ? ' · photo added' : ' · no photo yet'), s.photo, 0],
+      ['', 'Information', f(v.first) ? [v.first, v.last].filter(f).join(' ') + (f(v.intro) ? ' · intro added' : '') : 'Not set', f(v.first) && f(v.title) && f(v.mobile) && f(v.email), 0],
+      ['', 'Links', nLinks ? nLinks + (nLinks === 1 ? ' link' : ' links') : 'No links yet', nLinks > 0, 0],
+      ['Extra sections', 'Services', s.lists.services.length ? s.lists.services.length + ' added' : 'Optional · none yet', s.lists.services.length > 0, 1],
+      ['', 'Projects', s.lists.projects.length ? s.lists.projects.length + ' added' : 'Optional · none yet', s.lists.projects.length > 0, 1],
+      ['', 'Testimonials', s.lists.testimonials.length ? s.lists.testimonials.length + ' added' : 'Optional · none yet', s.lists.testimonials.length > 0, 1],
+      ['Settings', 'Preferences', s.visited[6] ? 'Reviewed' : 'Defaults', !!s.visited[6], 1],
+      ['', 'Translate keywords', nTr ? nTr + ' changed · ' + s.lang : 'Optional · defaults', nTr > 0, 1],
+      ['Finish', 'Review', s.published ? 'Published' : 'Not published yet', s.published, 0]
+    ];
+    const go = (i) => this.setState({ step: i, tab: 'setup', menuOpen: false, visited: Object.assign({}, this.state.visited, { [i]: true }) });
+    const steps = D.map((d, i) => {
+      const cur = s.step === i, done = d[3];
+      return { n: i + 1, group: d[0], groupStart: !!d[0], label: d[1], desc: d[2], done, todo: !done, aria: cur ? 'step' : 'false',
+        bg: cur ? '#F1F3F8' : 'transparent', weight: cur ? '700' : '600', labelFg: cur || done ? '#111827' : '#5B6372',
+        numBorder: cur ? acc : '#D6D9E0', numFg: cur ? acc : '#5B6372', hasLine: i < D.length - 1 && !D[i + 1][0], line: done ? acc : '#E2E5EC', pick: () => go(i) };
+    });
+    const stepsDone = D.filter((d) => d[3]).length;
+    const pct = Math.round(stepsDone / D.length * 100);
+    const dash = '2px dashed ' + acc, st = s.step;
+    const hl = { head: st === 0 ? dash : 'none', contact: st === 1 ? dash : 'none', links: st === 2 ? dash : 'none', about: st === 1 ? dash : 'none',
+      services: st === 3 ? dash : 'none', projects: st === 4 ? dash : 'none', testimonials: st === 5 ? dash : 'none', prefs: st === 6 ? dash : 'none' };
+    const reviewRows = D.slice(0, 8).map((d, i) => ({ label: d[1], desc: d[2], dot: d[3] ? '#10B981' : d[4] ? '#C5C9D2' : '#F59E0B', go: () => go(i) }));
+    const MG = [['Information', 1], ['Template & colours', 0], ['Links', 2], ['Services', 3], ['Projects', 4], ['Testimonials', 5], ['Preferences', 6], ['Translate keywords', 7]];
+    const manage = MG.map((m) => ({ label: m[0], dot: D[m[1]][3] ? '#10B981' : 'transparent', go: () => go(m[1]) }));
+    const qd = s.qrBrand ? this.mix(P, '#0B0B12', 0.35) : '#111827';
+    const finder = (r, c) => { const box = (r0, c0) => { const y = r - r0, x = c - c0; if (y < 0 || x < 0 || y > 6 || x > 6) return -1; return (y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4)) ? 1 : 0; };
+      const a = [box(0, 0), box(0, 18), box(18, 0)].find((z) => z !== -1); return a === undefined ? -1 : a; };
+    const qrCells = [];
+    let seed = 7; const str = 'vcard-' + (v.first || '') + (v.last || '');
+    for (let i = 0; i < str.length; i++) seed = (seed * 31 + str.charCodeAt(i)) >>> 0;
+    for (let r = 0; r < 25; r++) for (let cc = 0; cc < 25; cc++) {
+      const fz = finder(r, cc); let on2;
+      if (fz !== -1) on2 = fz === 1; else if (r === 7 || cc === 7 || r === 17 && cc < 8 || cc === 17 && r < 8) on2 = false;
+      else if (r === 6 || cc === 6) on2 = (r + cc) % 2 === 0;
+      else { seed = (seed * 1103515245 + 12345) >>> 0; on2 = (seed >>> 16) % 100 < 48; }
+      qrCells.push({ c: on2 ? qd : 'transparent' });
+    }
+    const qrColors = [['Brand colour', this.mix(P, '#0B0B12', 0.35), true], ['Black', '#111827', false]].map((k) => ({ label: k[0], sw: k[1], pressed: s.qrBrand === k[2] ? 'true' : 'false', ring: s.qrBrand === k[2] ? acc : '#E2E5EC', pick: () => this.setState({ qrBrand: k[2] }) }));
+    const pc = s.pc;
+    const seg = (key, opts) => opts.map((o) => ({ label: o[1], pressed: pc[key] === o[0] ? 'true' : 'false', ring: pc[key] === o[0] ? acc : '#E2E5EC', bg: pc[key] === o[0] ? '#FBF5FF' : '#FFFFFF', pick: () => this.setState({ pc: Object.assign({}, this.state.pc, { [key]: o[0] }) }) }));
+    const SZ = { std: [340, 220, '85 × 55 mm'], us: [350, 200, '3.5 × 2 in'], sq: [240, 240, '65 × 65 mm'] };
+    let [pw, ph, pmm] = SZ[pc.size];
+    if (pc.orient === 'port' && pc.size !== 'sq') { const t = pw; pw = ph; ph = t; }
+    const webUrl = (s.links.find((l) => f(l.url)) || {}).url || '';
+    const LN = [['mobile', 'M', v.mobile], ['email', 'E', v.email], ['web', 'W', webUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')], ['address', 'A', [v.address, v.city].filter(f).join(', ')]];
+    const pcLines = LN.filter((x) => s.pcF[x[0]] && f(x[2])).map((x) => ({ k: x[1], v: x[2] }));
+    const FO = [['title', 'Job title'], ['company', 'Company'], ['mobile', 'Mobile'], ['email', 'Email'], ['web', 'Website'], ['address', 'Address']];
+    const pcFieldOpts = FO.map((o) => ({ label: o[1], on: !!s.pcF[o[0]], toggle: () => this.setState({ pcF: Object.assign({}, this.state.pcF, { [o[0]]: !this.state.pcF[o[0]] }) }) }));
+    const CL = { 'Template 1': 'centered', 'Template 2': 'bold', 'Template 3': 'centered', 'Template 4': 'classic', 'Vlog': 'centered', 'Studio': 'centered', 'Business': 'classic', 'Editorial': 'minimal', 'Field': 'centered', 'Signal': 'centered', 'Split': 'classic', 'Cinema': 'minimal' };
+    const lay = CL[c[0]] || 'classic', bold = lay === 'bold';
+    const darkBg = dark ? bg : this.mix(P, '#0B0B12', 0.55);
+    const PAPER = { '350': '350 gsm', '400': '400 gsm', '600': '600 gsm premium' }, FIN = { matte: 'matte', gloss: 'gloss', soft: 'soft-touch', foil: 'matte + foil accent' };
+    const last = st === D.length - 1;
+    const fullName = [v.first, v.last].filter(f).join(' ') || 'Your name';
+    return {
+      accent: acc, tabs: [['list', 'My vCards'], ['setup', 'Setup'], ['share', 'Share & print'], ['bulk', 'Bulk upload']].map(([id, label]) => ({ label, active: s.tab === id, idle: s.tab !== id, pick: () => this.setState({ tab: id, menuOpen: false }) })),
+      isSetup: s.tab === 'setup', isList: s.tab === 'list', isBulk: s.tab === 'bulk', isShare: s.tab === 'share', shareQr: s.share === 'qr', shareCard: s.share === 'card', pubLabel: s.published ? 'published' : 'not published yet',
+      shareTabs: [['qr', 'vCard QR code'], ['card', 'Physical card']].map((t) => ({ label: t[1], sel: s.share === t[0] ? 'true' : 'false', bg: s.share === t[0] ? '#FFFFFF' : 'transparent', sh: s.share === t[0] ? '0 1px 3px rgba(17,24,39,.12)' : 'none', pick: () => this.setState({ share: t[0] }) })),
+      goShare: () => this.setState({ tab: 'share', menuOpen: false }), goDesign: () => go(0),
+      isDesign: st === 0, isDetails: st === 1, isLinks: st === 2, isListStep: !!listKey, isPrefs: st === 6, isTranslate: st === 7, isReview: last,
+      templates, shift: '-' + (s.off * 138) + 'px',
+      prevTpl: () => this.setState({ off: Math.max(0, this.state.off - 3) }), nextTpl: () => this.setState({ off: Math.min(9, this.state.off + 3) }),
+      swatches, isCustom, hasLogo, noLogo: !hasLogo, logoUrl: s.logoUrl, logoCta: hasLogo ? 'Replace logo' : 'Upload logo', onLogo: (e) => this.readLogo(e),
+      brandGrad: 'linear-gradient(135deg,' + P + ',' + A + ')', srcLabel, srcShort: isCustom ? 'custom colours' : 'logo colours',
+      srcBg: isCustom ? '#FFF4E5' : '#ECFDF5', srcFg: isCustom ? '#8A4B00' : '#047857', resetColors: () => this.setState({ custom: {} }),
+      lowContrast: this.contrast(text, bg) < 4.5,
+      covers, coverCss, photoLabel: s.photo ? 'Photo added ✓ Replace' : 'Upload profile photo', togglePhoto: () => this.setState({ photo: !this.state.photo }),
+      avatarBg: s.photo ? 'linear-gradient(135deg,#9B5DE5,#F15BB5)' : P,
+      v, on, links, addLink: () => this.setState({ links: this.state.links.concat([{ id: this.state.nid, label: '', url: '' }]), nid: this.state.nid + 1 }),
+      th, pv, acts, L, trRows, onLang: (e) => this.setState({ lang: e.target.value }), lists, le, toggles, prefs: s.prefs,
+      hasVideo: f(v.video), hasServices: s.lists.services.length > 0, hasProjects: s.lists.projects.length > 0, hasTestimonials: s.lists.testimonials.length > 0,
+      showQr: !!c[7] || s.prefs.qr,
+      pct, ring: 'conic-gradient(' + acc + ' ' + pct + '%, #EEF0F4 0)', steps, stepNo: st + 1, stepTotal: D.length, stepsDone, stepLabel: D[st][1], hl, reviewRows,
+      fullName, initials: ((v.first || '').charAt(0) + (v.last || '').charAt(0)).toUpperCase() || '?', role: [v.title, v.company].filter(f).join(' · ') || 'Job title · Company',
+      introShow: f(v.intro) ? v.intro : 'Add a short intro in Information.', place: [v.city, v.country].filter(f).join(', '),
+      back: () => go(Math.max(0, st - 1)), backLabel: st === 0 ? 'Back' : D[st - 1][1],
+      next: () => last ? this.setState({ published: true, tab: 'share' }) : go(st + 1), nextLabel: last ? 'Publish card' : 'Next: ' + D[st + 1][1],
+      canSkip: !last && !!D[st][4],
+      manage, menuOpen: s.menuOpen, menuAria: s.menuOpen ? 'true' : 'false', toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      pvClass: s.showPv ? 'on' : '', pvBtnLabel: s.showPv ? 'Hide preview' : 'Show live preview', togglePv: () => this.setState({ showPv: !this.state.showPv }),
+      goSetup: () => go(s.step),
+      pcOpen: s.pcOpen, pcAria: s.pcOpen ? 'true' : 'false', togglePc: () => this.setState({ pcOpen: !this.state.pcOpen, qrOpen: false, menuOpen: false }),
+      pcSizes: seg('size', [['std', 'Standard 85×55 mm'], ['us', 'US 3.5×2 in'], ['sq', 'Square 65 mm']]),
+      pcOrients: seg('orient', [['land', 'Landscape'], ['port', 'Portrait']]),
+      pcSidesOpts: seg('sides', [['one', 'Front only'], ['two', 'Front & back']]),
+      pcBacks: seg('back', [['qr', 'vCard QR code'], ['logo', 'Logo'], ['both', 'Logo + vCard QR']]),
+      pcCornerOpts: seg('corners', [['square', 'Square'], ['round', 'Rounded']]),
+      pcPapers: seg('paper', [['350', '350 gsm'], ['400', '400 gsm'], ['600', '600 gsm premium']]),
+      pcFinishes: seg('finish', [['matte', 'Matte'], ['gloss', 'Gloss'], ['soft', 'Soft-touch'], ['foil', 'Foil accent']]),
+      pcFieldOpts, pcLines, pcInline: pcLines.map((x) => x.v).join('  ·  '),
+      pcRole: [s.pcF.title ? v.title : '', s.pcF.company ? v.company : ''].filter(f).join(' · '),
+      pcL: { classic: lay === 'classic', centered: lay === 'centered', minimal: lay === 'minimal', bold }, pcEdge: { left: c[10] === 'left' || (lay === 'classic' && !c[10]), top: c[10] === 'top', bottom: c[10] === 'bottom' },
+      pcW: pw + 'px', pcH: ph + 'px', pcR: pc.corners === 'round' && !c[9] ? '14px' : '0px', pcSizeLabel: pmm + (pc.size !== 'sq' ? (pc.orient === 'port' ? ' · portrait' : ' · landscape') : ''),
+      pcFrontBg: bold ? 'linear-gradient(135deg,' + P + ',' + A + ')' : dark ? bg : this.mix(P, '#FFFFFF', 0.96), pcFrontText: bold ? this.onFor(P) : dark ? text : '#111827',
+      pcBackBg: darkBg, pcTwo: pc.sides === 'two', pcBackQr: pc.back !== 'logo', pcBackLogo: pc.back !== 'qr', pcBackDir: pc.orient === 'port' && pc.size !== 'sq' ? 'column' : 'row',
+      pcBackLabel: { qr: 'vCard QR code', logo: 'Logo', both: 'Logo + vCard QR code' }[pc.back],
+      pcGuides: s.pcGuides, togglePcGuides: () => this.setState({ pcGuides: !this.state.pcGuides }),
+      pcBleed: s.pcGuides ? '9px' : '0px', pcBleedLine: s.pcGuides ? '1.5px dashed #E11D48' : 'none',
+      pcSpec: pmm + ' · ' + (pc.sides === 'two' ? '2 sides' : '1 side') + ' · ' + PAPER[pc.paper] + ' ' + FIN[pc.finish] + (pc.corners === 'round' ? ' · rounded corners' : ''),
+      qrOpen: s.qrOpen, qrAria: s.qrOpen ? 'true' : 'false', toggleQr: () => this.setState({ qrOpen: !this.state.qrOpen, pcOpen: false, menuOpen: false }), qrCells, qrColors, qrLogo: s.qrLogo, toggleQrLogo: () => this.setState({ qrLogo: !this.state.qrLogo }),
+      cardUrl: 'https://[YOUR-DOMAIN]/' + ((v.first || 'card') + '-' + (v.last || '')).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+    };
+  }
+}
+</script>
+<script>window.DC_PAGES={"Main": "index.html"};</script>
+<script src="assets/vendor/preact.umd.js"></script>
+<script src="assets/vendor/hooks.umd.js"></script>
+<script src="assets/vendor/compat.umd.js"></script>
+<script src="assets/dc-preact.js"></script>
+
+</body>
+</html>

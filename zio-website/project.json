@@ -1,0 +1,144 @@
+{
+ "title": "Zio Website",
+ "tagline": "Enabling businesses, anytime, anywhere.",
+ "description": "The Zio Businesses website (home, about, careers and demo videos), the one-page site and the digital vCard designs.",
+ "color": "#7A00A0",
+ "artifacts": [
+  {
+   "folder": "mockup",
+   "title": "Zio Businesses Website",
+   "tag": "Website",
+   "color": "#0B6FB8",
+   "description": "The multi-page company website: home, about, careers and demo videos, with the corporate brochure PDF.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Home",
+     "desc": "Services, products, partners, careers, resources and contact.",
+     "sections": [
+      [
+       "services",
+       "Services"
+      ],
+      [
+       "products",
+       "Products"
+      ],
+      [
+       "partners",
+       "Partners"
+      ],
+      [
+       "careers",
+       "Careers"
+      ],
+      [
+       "resources",
+       "Resources"
+      ],
+      [
+       "blog",
+       "Blog"
+      ],
+      [
+       "contact",
+       "Contact"
+      ]
+     ]
+    },
+    {
+     "file": "about.html",
+     "title": "About us",
+     "desc": "Story, mission, team and offices."
+    },
+    {
+     "file": "careers.html",
+     "title": "Careers",
+     "desc": "Open roles and internships."
+    },
+    {
+     "file": "demos.html",
+     "title": "Demo videos",
+     "desc": "Product demo videos for Hey TAG, ForeTags, Kasse and Brytex."
+    },
+    {
+     "file": "assets/zio-corporate-brochure-2026.pdf",
+     "title": "Corporate brochure (PDF)",
+     "desc": "Zio Businesses corporate brochure 2026, 9 MB."
+    }
+   ]
+  },
+  {
+   "folder": "website",
+   "title": "Zio One-Page Website",
+   "tag": "Website",
+   "color": "#7A00A0",
+   "description": "The one-page company website in the light sunrise theme: services, products, partners and contact.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Home",
+     "desc": "Single-page site.",
+     "sections": [
+      [
+       "about",
+       "About"
+      ],
+      [
+       "why",
+       "Why Zio"
+      ],
+      [
+       "services",
+       "Services"
+      ],
+      [
+       "products",
+       "Products"
+      ],
+      [
+       "brytex",
+       "Brytex"
+      ],
+      [
+       "twettiq",
+       "Twettiq"
+      ],
+      [
+       "contact",
+       "Contact"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "vcard",
+   "title": "Zio vCard",
+   "tag": "Mobile",
+   "color": "#9E00C9",
+   "description": "The digital business card on a phone screen: save contact, share and quick links.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "Digital vCard",
+     "desc": "Mobile card, 390 × 844."
+    }
+   ]
+  },
+  {
+   "folder": "vcard-redesign",
+   "title": "vCard Redesign",
+   "tag": "App",
+   "color": "#5B4BEA",
+   "description": "The vCard builder with sub-tabs for setup, share and print and bulk upload, plus a live preview.",
+   "pages": [
+    {
+     "file": "index.html",
+     "title": "vCard builder",
+     "desc": "Tabbed setup with live preview."
+    }
+   ]
+  }
+ ]
+}

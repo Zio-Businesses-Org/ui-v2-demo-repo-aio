@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse · UI Projects</title>
+<meta name="description" content="Everything for Kasse in one place: the marketing site, the trading app, the brand guidelines, the brochure and the product decks.">
+<link rel="icon" type="image/png" href="landing/assets/kasse-k-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#FBF8FC;--card:#FFFFFF;--ink:#1E1428;--body:#54465E;--muted:#6A5A74;--line:#EADFEE;--accent:#B80FB5;--link:#A30DA0;--chip:#F5EAF7;--chipfg:#6E0A6C;--hover:#FBF3FC;--night:#140A1E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0817;--card:#1A1024;--ink:#F6EEF8;--body:#D9CCDF;--muted:#BBAFC2;--line:#33243F;--link:#D87BD6;--chip:#2A1838;--chipfg:#F7B6F5;--hover:#22152E}}
+:root[data-theme="dark"]{--bg:#0F0817;--card:#1A1024;--ink:#F6EEF8;--body:#D9CCDF;--muted:#BBAFC2;--line:#33243F;--link:#D87BD6;--chip:#2A1838;--chipfg:#F7B6F5;--hover:#22152E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (min-width:760px){.wrap{padding:0 32px}}
+.h{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* hero */
+header{background:var(--night);color:#F6EEF8;position:relative;overflow:hidden}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000 60%,transparent)}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(184,15,181,.45),rgba(184,15,181,0) 65%)}
+.g2{width:520px;height:520px;right:180px;bottom:-320px;background:radial-gradient(circle,rgba(63,184,238,.28),rgba(63,184,238,0) 65%)}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.brand img{width:34px;height:40px;object-fit:contain}.brand svg{flex:none}
+.top a.gh{color:#E3D6E8;text-decoration:none;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:10px}
+.top a.gh:hover{border-color:#D87BD6;color:#fff}
+.hero{position:relative;z-index:2;padding:56px 0 64px;display:grid;gap:40px}
+@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;padding:80px 0 88px}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:#F7B6F5;margin:0}
+h1.h{font-size:clamp(48px,9vw,112px);line-height:.92;margin-top:18px;color:#fff}
+h1 span{color:#D87BD6}
+.ptitle{display:flex;align-items:center;gap:18px;margin-top:18px}.ptitle img{width:64px;height:72px;object-fit:contain;flex:none}.ptitle h1.h{margin-top:0}
+.tag2{font-size:22px;font-weight:600;color:#D87BD6;margin:14px 0 0}
+.lead{font-size:18px;line-height:1.55;color:#D9CCDF;max-width:560px;margin:22px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{padding:20px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px)}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;color:#fff}
+.stat span{display:block;margin-top:8px;font-size:13px;color:#D9CCDF}
+.search{grid-column:1/-1;margin-top:4px;position:relative}
+.search input{width:100%;min-height:52px;padding:0 18px 0 48px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px;outline:none}
+.search input::placeholder{color:#BBAFC2}
+.search input:focus{border-color:#D87BD6;box-shadow:0 0 0 3px rgba(184,15,181,.3)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#BBAFC2}
+
+/* jump nav */
+.jump{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.jump a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.jump a:hover{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+/* projects */
+main{padding:24px 0 80px}
+.project{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+.project:last-of-type{border-bottom:0}
+.p-grid{display:grid;gap:32px}
+@media (min-width:980px){.p-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.p-side{position:sticky;top:96px}}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.p-side h2{font-size:clamp(36px,5vw,56px);line-height:.98;margin-top:12px}
+.p-desc{font-size:16px;line-height:1.6;color:var(--body);margin:14px 0 0}
+.thumb{display:block;margin-top:22px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--night);box-shadow:0 18px 40px rgba(20,10,30,.18)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease}
+.thumb:hover img{transform:scale(1.03)}
+.p-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.btn:hover{filter:brightness(1.08)}
+.path{font-size:13px;color:var(--muted)}
+
+.pages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.page{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,background .2s}
+.page:hover{border-color:var(--pc,var(--accent))}
+.page-main{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:64px}
+.num{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:var(--pc,var(--accent))}
+.pt{flex:1;min-width:0}
+.pt b{display:block;font-size:16px;font-weight:700}
+.pt span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--body)}
+.pt code{display:block;margin-top:4px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.arrow{flex:none;color:var(--muted);transition:transform .2s,color .2s}
+.page-main:hover .arrow{transform:translateX(4px);color:var(--link)}
+.secs{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px 70px;margin-top:-4px}
+@media (max-width:520px){.secs{padding-left:18px}}
+.secs a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:8px;background:var(--chip);color:var(--chipfg);text-decoration:none;font-size:13px;font-weight:600}
+.secs a:hover{outline:1px solid var(--pc,var(--accent))}
+.empty{display:none;padding:48px 0;text-align:center;color:var(--muted)}
+
+footer{background:var(--night);color:#D9CCDF;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-size:14px;line-height:1.6}
+footer code{color:#F7B6F5}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img,.arrow{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="top">
+      <a class="brand" href="../"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All projects</a>
+      <a class="gh" href="https://github.com/Zio-Businesses-Org/ui-v2-demo-repo-aio">View on GitHub</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">KASSE · PROJECT</p>
+        <div class="ptitle"><img src="landing/assets/kasse-k-mark.png" alt=""><h1 class="h">Kasse</h1></div><p class="tag2">The AI-powered trade ecosystem.</p>
+        <p class="lead">Everything for Kasse in one place: the marketing site, the trading app, the brand guidelines, the brochure and the product decks.</p>
+      </div>
+      <div class="stats" id="stats" aria-label="Summary">
+        <div class="stat"><b id="s-proj">6</b><span>Artifacts</span></div>
+        <div class="stat"><b id="s-pages">33</b><span>Pages</span></div>
+        <div class="stat"><b id="s-links">101</b><span>Links</span></div>
+      </div>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search Kasse pages and sections" aria-label="Search pages and sections" autocomplete="off">
+      </label>
+    </div>
+  </div>
+</header>
+<div class="jump" aria-label="Artifacts"><div class="wrap" id="jump"></div></div>
+<main><div class="wrap" id="projects">
+<noscript><p><a href="landing/">Kasse Landing Page</a> · <a href="dashboard/">Kasse Dashboard</a> · <a href="brochure/">Kasse Brochure</a> · <a href="value-chain-demo/">Kasse Value Chain Demo</a> · <a href="buz-profile/">Kasse Buz Product Profile</a> · <a href="brand/">Kasse Brand Guidelines</a></p></noscript>
+</div><p class="empty wrap" id="empty">No pages match that search.</p></main>
+<footer><div class="wrap">
+  <span>Kasse · <a href="../" style="color:inherit">All projects</a> · Served from <code>main</code> with GitHub Pages.</span>
+  <span>Everything here lives in <code>/kasse/</code>. Add an artifact: a subfolder with <code>index.html</code> and <code>thumbnail.png</code>, plus an entry in <code>project.json</code>.</span>
+</div></footer>
+<script>
+const sid=f=>String(f).replace(/[^a-z0-9]+/gi,"-");
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow='<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+fetch('project.json').then(r=>r.json()).then(proj=>{const list=proj.artifacts;
+  let pages=0,links=0;
+  document.getElementById('jump').innerHTML=list.map(p=>`<a href="#${sid(p.folder)}"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.title)}</a>`).join('');
+  document.getElementById('projects').innerHTML=list.map(p=>{
+    const base=p.folder+'/';links++;
+    const rows=(p.pages||[]).map((pg,i)=>{
+      pages++;links++;
+      const secs=(pg.sections||[]).map(([id,t])=>{links++;return `<a href="${esc(base+pg.file)}#${esc(id)}" data-k="${esc(t.toLowerCase())}">${esc(t)}</a>`}).join('');
+      const key=[pg.title,pg.desc,pg.file,...(pg.sections||[]).map(s=>s[1])].join(' ').toLowerCase();
+      return `<li class="page" data-k="${esc(key)}"><a class="page-main" href="${esc(base+pg.file)}"><span class="num mono">${String(i+1).padStart(2,'0')}</span><span class="pt"><b>${esc(pg.title)}</b><span>${esc(pg.desc)}</span><code class="mono">/${esc(base+pg.file)}</code></span>${arrow}</a>${secs?`<div class="secs">${secs}</div>`:''}</li>`;
+    }).join('');
+    const n=(p.pages||[]).length;
+    return `<section class="project" id="${sid(p.folder)}" style="--pc:${esc(p.color)}"><div class="p-grid">
+      <div class="p-side"><div class="kicker"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.tag)} · ${n} page${n===1?'':'s'}</div>
+        <h2 class="h">${esc(p.title)}</h2><p class="p-desc">${esc(p.description)}</p>
+        <a class="thumb" href="${esc(base)}" aria-label="Open ${esc(p.title)}"><img src="${esc(base)}thumbnail.png" alt="" loading="lazy"></a>
+        <div class="p-actions"><a class="btn" href="${esc(base)}">Open ${arrow.replace('class="arrow"','')}</a><span class="path mono">/${esc(base)}</span></div></div>
+      <ul class="pages">${rows}</ul></div></section>`;
+  }).join('');
+  document.getElementById('s-proj').textContent=list.length;
+  document.getElementById('s-pages').textContent=pages;
+  document.getElementById('s-links').textContent=links;
+  const q=document.getElementById('q');
+  q.addEventListener('input',()=>{
+    const t=q.value.trim().toLowerCase();let any=false;
+    document.querySelectorAll('.project').forEach(sec=>{let vis=0;
+      sec.querySelectorAll('.page').forEach(li=>{const hit=!t||li.dataset.k.includes(t);li.hidden=!hit;if(hit)vis++;});
+      sec.hidden=!vis;if(vis)any=true;});
+    document.getElementById('empty').style.display=any?'none':'block';
+  });
+}).catch(()=>{});
+</script>
+</body>
+</html>

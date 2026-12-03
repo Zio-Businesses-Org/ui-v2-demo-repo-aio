@@ -4,169 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI Projects</title>
-<meta name="description" content="Every UI project and every page in this repository, in one place.">
-<link rel="icon" type="image/png" href="kasse/landing/assets/kasse-k-mark.png">
+<meta name="description" content="Zio Businesses UI projects: Kasse, TAG AI and the Zio website. One project, one folder, one link.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/zio-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-:root{--bg:#FBF8FC;--card:#FFFFFF;--ink:#1E1428;--body:#54465E;--muted:#6A5A74;--line:#EADFEE;--accent:#B80FB5;--link:#A30DA0;--chip:#F5EAF7;--chipfg:#6E0A6C;--hover:#FBF3FC;--night:#140A1E}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0817;--card:#1A1024;--ink:#F6EEF8;--body:#D9CCDF;--muted:#BBAFC2;--line:#33243F;--link:#F27BEF;--chip:#2A1838;--chipfg:#F7B6F5;--hover:#22152E}}
-:root[data-theme="dark"]{--bg:#0F0817;--card:#1A1024;--ink:#F6EEF8;--body:#D9CCDF;--muted:#BBAFC2;--line:#33243F;--link:#F27BEF;--chip:#2A1838;--chipfg:#F7B6F5;--hover:#22152E}
+:root{--bg:#F7F4FA;--card:#FFFFFF;--ink:#1E1428;--body:#54465E;--muted:#6A5A74;--line:#E6DCEC;--night:#120A1C;--chip:#F3EDF7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0714;--card:#17101F;--ink:#F6EEF8;--body:#D9CCDF;--muted:#BBAFC2;--line:#2F2339;--chip:#231830}}
+:root[data-theme="dark"]{--bg:#0D0714;--card:#17101F;--ink:#F6EEF8;--body:#D9CCDF;--muted:#BBAFC2;--line:#2F2339;--chip:#231830}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--link)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
 @media (min-width:760px){.wrap{padding:0 32px}}
 .h{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;margin:0}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-
-/* hero */
 header{background:var(--night);color:#F6EEF8;position:relative;overflow:hidden}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000 60%,transparent)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000 50%,transparent)}
 .glow{position:absolute;border-radius:50%;pointer-events:none}
-.g1{width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(184,15,181,.45),rgba(184,15,181,0) 65%)}
-.g2{width:520px;height:520px;right:180px;bottom:-320px;background:radial-gradient(circle,rgba(63,184,238,.28),rgba(63,184,238,0) 65%)}
+.g1{width:640px;height:640px;left:-200px;top:-300px;background:radial-gradient(circle,rgba(184,15,181,.4),rgba(184,15,181,0) 65%)}
+.g2{width:560px;height:560px;left:38%;top:-320px;background:radial-gradient(circle,rgba(179,18,230,.3),rgba(179,18,230,0) 65%)}
+.g3{width:640px;height:640px;right:-220px;top:-280px;background:radial-gradient(circle,rgba(41,170,254,.28),rgba(41,170,254,0) 65%)}
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em}
-.brand img{width:34px;height:40px;object-fit:contain}
-.top a.gh{color:#E3D6E8;text-decoration:none;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:10px}
-.top a.gh:hover{border-color:#F27BEF;color:#fff}
-.hero{position:relative;z-index:2;padding:56px 0 64px;display:grid;gap:40px}
-@media (min-width:980px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;padding:80px 0 88px}}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:#F7B6F5;margin:0}
-h1.h{font-size:clamp(48px,9vw,112px);line-height:.92;margin-top:18px;color:#fff}
-h1 span{color:#F27BEF}
-.lead{font-size:18px;line-height:1.55;color:#D9CCDF;max-width:560px;margin:22px 0 0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.stat{padding:20px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px)}
-.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;color:#fff}
-.stat span{display:block;margin-top:8px;font-size:13px;color:#D9CCDF}
-.search{grid-column:1/-1;margin-top:4px;position:relative}
-.search input{width:100%;min-height:52px;padding:0 18px 0 48px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px;outline:none}
-.search input::placeholder{color:#BBAFC2}
-.search input:focus{border-color:#F27BEF;box-shadow:0 0 0 3px rgba(242,123,239,.25)}
-.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#BBAFC2}
-
-/* jump nav */
-.jump{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.jump .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
-.jump a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
-.jump a:hover{border-color:var(--accent)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
-
-/* projects */
-main{padding:24px 0 80px}
-.project{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
-.project:last-of-type{border-bottom:0}
-.p-grid{display:grid;gap:32px}
-@media (min-width:980px){.p-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.p-side{position:sticky;top:96px}}
-.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.p-side h2{font-size:clamp(36px,5vw,56px);line-height:.98;margin-top:12px}
-.p-desc{font-size:16px;line-height:1.6;color:var(--body);margin:14px 0 0}
-.thumb{display:block;margin-top:22px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--night);box-shadow:0 18px 40px rgba(20,10,30,.18)}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease}
-.thumb:hover img{transform:scale(1.03)}
-.p-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand .sub{font-weight:500;color:#C9B8D2}
+@media (max-width:480px){.brand .sub{display:none}}
+.mark{display:block;width:clamp(88px,11vw,132px);height:auto;margin-bottom:14px;filter:drop-shadow(0 8px 24px rgba(41,170,254,.35))}
+.gh{color:#E3D6E8;text-decoration:none;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:10px}
+.gh:hover{border-color:#fff;color:#fff}
+.hero{position:relative;z-index:2;padding:40px 0 120px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:#E9D5F5;margin:0}
+h1.h{font-size:clamp(44px,7.5vw,96px);line-height:.94;margin-top:16px;color:#fff}
+h1 span{background:linear-gradient(90deg,#F27BEF,#C77DFF 50%,#7CC8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.55;color:#D9CCDF;max-width:520px;margin:18px 0 0}
+.totals{display:flex;gap:12px}
+.totals div{padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);min-width:110px}
+.totals b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;color:#fff}
+.totals span{display:block;margin-top:6px;font-size:13px;color:#D9CCDF}
+main{margin-top:-84px;position:relative;z-index:3;padding-bottom:72px}
+.cards{display:grid;gap:24px}
+@media (min-width:1040px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(20,10,30,.14);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--pc);box-shadow:0 30px 70px rgba(20,10,30,.2)}
+.mosaic{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:4px;aspect-ratio:16/10;background:var(--pn);padding:4px}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:6px;min-height:0}
+.mosaic img:first-child:nth-last-child(1){grid-column:1/-1;grid-row:span 2}
+.badge{position:absolute;left:20px;bottom:-30px;width:68px;height:68px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(20,10,30,.2)}
+.badge img{width:44px;height:48px;object-fit:contain}
+.body{padding:44px 24px 24px;display:flex;flex-direction:column;flex:1}
+.kicker{font-size:12px;color:var(--muted);margin:0}
+.card h2{font-size:clamp(40px,4.4vw,56px);line-height:1;margin-top:8px;color:var(--ink)}
+.tagline{margin:8px 0 0;font-size:17px;font-weight:600;color:var(--pc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tagline{filter:brightness(1.6)}}
+.desc{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--body)}
+.nums{display:flex;gap:10px;margin:18px 0 0}
+.nums div{flex:1;background:var(--chip);border-radius:14px;padding:10px 12px}
+.nums dt{font-size:12px;color:var(--muted)}
+.nums dd{margin:2px 0 0;font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+.chips a{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.chips a:hover{border-color:var(--c)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:var(--pc);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
 .btn:hover{filter:brightness(1.08)}
-.path{font-size:13px;color:var(--muted)}
-
-.pages{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.page{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s,background .2s}
-.page:hover{border-color:var(--pc,var(--accent))}
-.page-main{display:flex;align-items:center;gap:16px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:64px}
-.num{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:var(--pc,var(--accent))}
-.pt{flex:1;min-width:0}
-.pt b{display:block;font-size:16px;font-weight:700}
-.pt span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--body)}
-.pt code{display:block;margin-top:4px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.arrow{flex:none;color:var(--muted);transition:transform .2s,color .2s}
-.page-main:hover .arrow{transform:translateX(4px);color:var(--link)}
-.secs{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px 70px;margin-top:-4px}
-@media (max-width:520px){.secs{padding-left:18px}}
-.secs a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:8px;background:var(--chip);color:var(--chipfg);text-decoration:none;font-size:13px;font-weight:600}
-.secs a:hover{outline:1px solid var(--pc,var(--accent))}
-.empty{display:none;padding:48px 0;text-align:center;color:var(--muted)}
-
-footer{background:var(--night);color:#D9CCDF;padding:40px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;font-size:14px;line-height:1.6}
-footer code{color:#F7B6F5}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img,.arrow{transition:none}}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 0 40px;font-size:14px;line-height:1.6}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer code{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="grid-bg" aria-hidden="true"></div>
-  <div class="glow g1" aria-hidden="true"></div>
-  <div class="glow g2" aria-hidden="true"></div>
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="glow g3" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="top">
-      <a class="brand" href="./"><img src="kasse/landing/assets/kasse-k-mark.png" alt="">UI Projects</a>
+      <a class="brand" href="./"><img src="assets/zio-logo.png" alt="Zio Businesses logo">Zio Businesses <span class="sub">UI Projects</span></a>
       <a class="gh" href="https://github.com/Zio-Businesses-Org/ui-v2-demo-repo-aio">View on GitHub</a>
     </nav>
     <div class="hero">
       <div>
+        <img class="mark" src="assets/zio-logo.png" alt="" width="132" height="132">
         <p class="eyebrow">ZIO BUSINESSES · UI LIBRARY</p>
-        <h1 class="h">Every screen.<br><span>One front door.</span></h1>
-        <p class="lead">All of our UI projects in one place. Open a project, jump to any page, or go straight to a section.</p>
+        <h1 class="h">One project.<br><span>One folder. One link.</span></h1>
+        <p class="lead">Pick a project to see every screen, deck and document made for it.</p>
       </div>
-      <div class="stats" id="stats" aria-label="Summary">
-        <div class="stat"><b id="s-proj">3</b><span>Projects</span></div>
-        <div class="stat"><b id="s-pages">30</b><span>Pages</span></div>
-        <div class="stat"><b id="s-links">69</b><span>Links</span></div>
+      <div class="totals" aria-label="Summary">
+        <div><b>3</b><span>Projects</span></div>
+        <div><b>13</b><span>Artifacts</span></div>
+        <div><b>55</b><span>Pages</span></div>
       </div>
-      <label class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Find a page or section — try “pricing” or “logo”" aria-label="Search pages and sections" autocomplete="off">
-      </label>
     </div>
   </div>
 </header>
-<div class="jump" aria-label="Projects"><div class="wrap" id="jump"></div></div>
-<main><div class="wrap" id="projects">
-<noscript><p>Projects: <a href="kasse/landing/">Kasse Landing Page</a> · <a href="kasse/dashboard/">Kasse Dashboard</a> · <a href="kasse/brand/">Kasse Brand Guidelines</a></p></noscript>
-</div><p class="empty wrap" id="empty">No pages match that search.</p></main>
+<main><div class="wrap"><div class="cards">
+<article class="card" style="--pc:#B80FB5;--pn:#140A1E">
+  <a class="mosaic" href="kasse/" aria-label="Open Kasse"><img src="kasse/landing/thumbnail.png" alt="" loading="lazy"><img src="kasse/dashboard/thumbnail.png" alt="" loading="lazy"><img src="kasse/brochure/thumbnail.png" alt="" loading="lazy"><img src="kasse/value-chain-demo/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="kasse/landing/assets/kasse-k-mark.png" alt=""></span></a>
+  <div class="body">
+    <p class="kicker mono">01 · /kasse/</p>
+    <h2 class="h">Kasse</h2>
+    <p class="tagline">The AI-powered trade ecosystem.</p>
+    <p class="desc">Everything for Kasse in one place: the marketing site, the trading app, the brand guidelines, the brochure and the product decks.</p>
+    <dl class="nums"><div><dt>Artifacts</dt><dd>6</dd></div><div><dt>Pages</dt><dd>33</dd></div><div><dt>Links</dt><dd>101</dd></div></dl>
+    <div class="chips"><a href="kasse/landing/" style="--c:#B80FB5"><span class="dot"></span>Kasse Landing Page</a><a href="kasse/dashboard/" style="--c:#0B6C99"><span class="dot"></span>Kasse Dashboard</a><a href="kasse/brochure/" style="--c:#8A2F92"><span class="dot"></span>Kasse Brochure</a><a href="kasse/value-chain-demo/" style="--c:#5B1A8C"><span class="dot"></span>Kasse Value Chain Demo</a><a href="kasse/buz-profile/" style="--c:#0B6C99"><span class="dot"></span>Kasse Buz Product Profile</a><a href="kasse/brand/" style="--c:#5B1A8C"><span class="dot"></span>Kasse Brand Guidelines</a></div>
+    <a class="btn" href="kasse/">Open Kasse <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</article>
+<article class="card" style="--pc:#B312E6;--pn:#1B0B2E">
+  <a class="mosaic" href="tag-ai/" aria-label="Open TAG AI"><img src="tag-ai/hey-tag/thumbnail.png" alt="" loading="lazy"><img src="tag-ai/forms-agent/thumbnail.png" alt="" loading="lazy"><img src="tag-ai/pitch-deck/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="tag-ai/hey-tag/assets/hey-tag-mascot.png" alt=""></span></a>
+  <div class="body">
+    <p class="kicker mono">02 · /tag-ai/</p>
+    <h2 class="h">TAG AI</h2>
+    <p class="tagline">Hey TAG: one voice, an army of agents.</p>
+    <p class="desc">The Hey TAG product UI, the Conversational Forms Agent and the investor pitch deck for TAG AI.</p>
+    <dl class="nums"><div><dt>Artifacts</dt><dd>3</dd></div><div><dt>Pages</dt><dd>14</dd></div><div><dt>Links</dt><dd>42</dd></div></dl>
+    <div class="chips"><a href="tag-ai/hey-tag/" style="--c:#B312E6"><span class="dot"></span>Hey TAG — New UI</a><a href="tag-ai/forms-agent/" style="--c:#4B3FE0"><span class="dot"></span>Conversational Forms Agent</a><a href="tag-ai/pitch-deck/" style="--c:#6D3FEA"><span class="dot"></span>TAG AI Investor Pitch Deck</a></div>
+    <a class="btn" href="tag-ai/">Open TAG AI <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</article>
+<article class="card" style="--pc:#7A00A0;--pn:#120B24">
+  <a class="mosaic" href="zio-website/" aria-label="Open Zio Website"><img src="zio-website/mockup/thumbnail.png" alt="" loading="lazy"><img src="zio-website/website/thumbnail.png" alt="" loading="lazy"><img src="zio-website/vcard/thumbnail.png" alt="" loading="lazy"><img src="zio-website/vcard-redesign/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="zio-website/../assets/zio-logo.png" alt=""></span></a>
+  <div class="body">
+    <p class="kicker mono">03 · /zio-website/</p>
+    <h2 class="h">Zio Website</h2>
+    <p class="tagline">Enabling businesses, anytime, anywhere.</p>
+    <p class="desc">The Zio Businesses website (home, about, careers and demo videos), the one-page site and the digital vCard designs.</p>
+    <dl class="nums"><div><dt>Artifacts</dt><dd>4</dd></div><div><dt>Pages</dt><dd>8</dd></div><div><dt>Links</dt><dd>26</dd></div></dl>
+    <div class="chips"><a href="zio-website/mockup/" style="--c:#0B6FB8"><span class="dot"></span>Zio Businesses Website</a><a href="zio-website/website/" style="--c:#7A00A0"><span class="dot"></span>Zio One-Page Website</a><a href="zio-website/vcard/" style="--c:#9E00C9"><span class="dot"></span>Zio vCard</a><a href="zio-website/vcard-redesign/" style="--c:#5B4BEA"><span class="dot"></span>vCard Redesign</a></div>
+    <a class="btn" href="zio-website/">Open Zio Website <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</article>
+</div></div></main>
 <footer><div class="wrap">
   <span>UI Projects · Zio Businesses · Served from <code>main</code> with GitHub Pages.</span>
-  <span>Add a project: a new folder with <code>index.html</code> and <code>thumbnail.png</code>, plus an entry in <code>projects.json</code>.</span>
+  <span>Each project is one folder with its own <code>index.html</code> and <code>project.json</code>.</span>
 </div></footer>
-<script>
-const sid=f=>String(f).replace(/[^a-z0-9]+/gi,"-");
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const arrow='<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-fetch('projects.json').then(r=>r.json()).then(list=>{
-  let pages=0,links=0;
-  document.getElementById('jump').innerHTML=list.map(p=>`<a href="#${sid(p.folder)}"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.title)}</a>`).join('');
-  document.getElementById('projects').innerHTML=list.map(p=>{
-    const base=p.folder+'/';links++;
-    const rows=(p.pages||[]).map((pg,i)=>{
-      pages++;links++;
-      const secs=(pg.sections||[]).map(([id,t])=>{links++;return `<a href="${esc(base+pg.file)}#${esc(id)}" data-k="${esc(t.toLowerCase())}">${esc(t)}</a>`}).join('');
-      const key=[pg.title,pg.desc,pg.file,...(pg.sections||[]).map(s=>s[1])].join(' ').toLowerCase();
-      return `<li class="page" data-k="${esc(key)}"><a class="page-main" href="${esc(base+pg.file)}"><span class="num mono">${String(i+1).padStart(2,'0')}</span><span class="pt"><b>${esc(pg.title)}</b><span>${esc(pg.desc)}</span><code class="mono">/${esc(base+pg.file)}</code></span>${arrow}</a>${secs?`<div class="secs">${secs}</div>`:''}</li>`;
-    }).join('');
-    const n=(p.pages||[]).length;
-    return `<section class="project" id="${sid(p.folder)}" style="--pc:${esc(p.color)}"><div class="p-grid">
-      <div class="p-side"><div class="kicker"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.tag)} · ${n} page${n===1?'':'s'}</div>
-        <h2 class="h">${esc(p.title)}</h2><p class="p-desc">${esc(p.description)}</p>
-        <a class="thumb" href="${esc(base)}" aria-label="Open ${esc(p.title)}"><img src="${esc(base)}thumbnail.png" alt="" loading="lazy"></a>
-        <div class="p-actions"><a class="btn" href="${esc(base)}">Open project ${arrow.replace('class="arrow"','')}</a><span class="path mono">/${esc(base)}</span></div></div>
-      <ul class="pages">${rows}</ul></div></section>`;
-  }).join('');
-  document.getElementById('s-proj').textContent=list.length;
-  document.getElementById('s-pages').textContent=pages;
-  document.getElementById('s-links').textContent=links;
-  const q=document.getElementById('q');
-  q.addEventListener('input',()=>{
-    const t=q.value.trim().toLowerCase();let any=false;
-    document.querySelectorAll('.project').forEach(sec=>{let vis=0;
-      sec.querySelectorAll('.page').forEach(li=>{const hit=!t||li.dataset.k.includes(t);li.hidden=!hit;if(hit)vis++;});
-      sec.hidden=!vis;if(vis)any=true;});
-    document.getElementById('empty').style.display=any?'none':'block';
-  });
-}).catch(()=>{});
-</script>
 </body>
 </html>
