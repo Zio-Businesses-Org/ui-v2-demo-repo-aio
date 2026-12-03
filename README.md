@@ -1,8 +1,16 @@
-# Kasse website
+# UI Projects
 
-Static site served with GitHub Pages from `main` / root.
+Static UI projects served with GitHub Pages from `main` / root. No build step.
 
-- `/` — Kasse landing page (13 pages: home, products, solutions, Agent Workplace, about, community, resources and the product/value-chain pages)
-- `/brand/` — Kasse brand guidelines
+The root `index.html` lists every project from `projects.json`.
 
-No build step. `assets/dc-lite.js` is a tiny renderer used by the three interactive pages (home, Agent Workplace, Resources).
+| Folder | Project |
+| --- | --- |
+| `kasse-landing/` | Kasse Landing Page (13 pages) |
+| `kasse-brand/` | Kasse Brand Guidelines |
+
+## Adding a project
+
+1. Create a new folder with its own `index.html` and an `assets/` folder for its files.
+2. Add a `thumbnail.png` (16:9 screenshot) to the folder.
+3. Add an entry to `projects.json` with `folder`, `title`, `description`, `tag` and `pages`.

@@ -1,0 +1,32 @@
+[
+  {
+    "folder": "kasse-landing",
+    "title": "Kasse Landing Page",
+    "description": "Marketing site for the Kasse AI-powered trade ecosystem: home, products, solutions, Agent Workplace and more.",
+    "tag": "Website",
+    "pages": [
+      { "file": "index.html", "title": "Home" },
+      { "file": "about.html", "title": "About Kasse" },
+      { "file": "products.html", "title": "Products" },
+      { "file": "cloud.html", "title": "Kasse Cloud" },
+      { "file": "buz.html", "title": "Kasse Buz" },
+      { "file": "dots.html", "title": "Kasse Dots" },
+      { "file": "solutions.html", "title": "Solutions" },
+      { "file": "signals-to-trade.html", "title": "Signals → Trade" },
+      { "file": "advises-to-trade.html", "title": "Advises → Trade" },
+      { "file": "idea-to-trade.html", "title": "Idea → Trade" },
+      { "file": "agent-workplace.html", "title": "Agent Workplace" },
+      { "file": "community.html", "title": "Community" },
+      { "file": "resources.html", "title": "Resources" }
+    ]
+  },
+  {
+    "folder": "kasse-brand",
+    "title": "Kasse Brand Guidelines",
+    "description": "Logo, palette, typography, motifs, UI components, voice and compliance rules, as a 16-slide guide.",
+    "tag": "Brand",
+    "pages": [
+      { "file": "index.html", "title": "Brand guidelines" }
+    ]
+  }
+]
