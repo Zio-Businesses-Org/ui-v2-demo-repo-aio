@@ -1,7 +1,7 @@
 {
  "title": "Zio Website",
  "tagline": "Enabling businesses, anytime, anywhere.",
- "description": "The Zio Businesses website (home, about, careers and demo videos), the one-page site and the digital vCard designs.",
+ "description": "The Zio Businesses company website: home, about us, careers and demo videos, with the corporate brochure.",
  "color": "#7A00A0",
  "artifacts": [
   {
@@ -65,78 +65,6 @@
      "file": "assets/zio-corporate-brochure-2026.pdf",
      "title": "Corporate brochure (PDF)",
      "desc": "Zio Businesses corporate brochure 2026, 9 MB."
-    }
-   ]
-  },
-  {
-   "folder": "website",
-   "title": "Zio One-Page Website",
-   "tag": "Website",
-   "color": "#7A00A0",
-   "description": "The one-page company website in the light sunrise theme: services, products, partners and contact.",
-   "pages": [
-    {
-     "file": "index.html",
-     "title": "Home",
-     "desc": "Single-page site.",
-     "sections": [
-      [
-       "about",
-       "About"
-      ],
-      [
-       "why",
-       "Why Zio"
-      ],
-      [
-       "services",
-       "Services"
-      ],
-      [
-       "products",
-       "Products"
-      ],
-      [
-       "brytex",
-       "Brytex"
-      ],
-      [
-       "twettiq",
-       "Twettiq"
-      ],
-      [
-       "contact",
-       "Contact"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "folder": "vcard",
-   "title": "Zio vCard",
-   "tag": "Mobile",
-   "color": "#9E00C9",
-   "description": "The digital business card on a phone screen: save contact, share and quick links.",
-   "pages": [
-    {
-     "file": "index.html",
-     "title": "Digital vCard",
-     "desc": "Mobile card, 390 × 844."
-    }
-   ]
-  },
-  {
-   "folder": "vcard-redesign",
-   "title": "vCard Redesign",
-   "tag": "App",
-   "color": "#5B4BEA",
-   "description": "The vCard builder with sub-tabs for setup, share and print and bulk upload, plus a live preview.",
-   "pages": [
-    {
-     "file": "index.html",
-     "title": "vCard builder",
-     "desc": "Tabbed setup with live preview."
     }
    ]
   }

@@ -1,12 +1,12 @@
 {
  "title": "TAG AI",
  "tagline": "Hey TAG: one voice, an army of agents.",
- "description": "The Hey TAG product UI, the Conversational Forms Agent and the investor pitch deck for TAG AI.",
+ "description": "The Hey TAG product UI: public site, agent marketplace, sign-in and the signed-in user panel.",
  "color": "#B312E6",
  "artifacts": [
   {
    "folder": "hey-tag",
-   "title": "Hey TAG — New UI",
+   "title": "Hey TAG UI",
    "tag": "Website + App",
    "color": "#B312E6",
    "description": "Public site, sign-in, agent marketplace and the signed-in user panel, with the Hey TAG assistant docked on every screen.",
@@ -72,138 +72,6 @@
      "file": "dashboard.html",
      "title": "User panel (app)",
      "desc": "Good Morning, Inbox, Agents, Set up and Account, with sample data."
-    }
-   ]
-  },
-  {
-   "folder": "forms-agent",
-   "title": "Conversational Forms Agent",
-   "tag": "Product",
-   "color": "#4B3FE0",
-   "description": "Turn any existing form into a chat: the owner console, three respondent experiences and a 4-page brochure.",
-   "pages": [
-    {
-     "file": "index.html",
-     "title": "Agent console",
-     "desc": "The form owner's console: forms, conversations, submissions and setup."
-    },
-    {
-     "file": "respondent.html",
-     "title": "Respondent chat (standard)",
-     "desc": "Employee Information Update as a conversation."
-    },
-    {
-     "file": "respondent-glass.html",
-     "title": "Respondent chat (glass)",
-     "desc": "The same form with the animated glass agent."
-    },
-    {
-     "file": "survey-chat.html",
-     "title": "Survey chat",
-     "desc": "Customer Satisfaction Survey with Echo."
-    },
-    {
-     "file": "brochure.html",
-     "title": "Brochure (4 pages, A4)",
-     "desc": "Cover, how it works, features and form owners.",
-     "sections": [
-      [
-       "brochure-1",
-       "Brochure 1 · Cover"
-      ],
-      [
-       "brochure-2",
-       "Brochure 2 · How it works"
-      ],
-      [
-       "brochure-3",
-       "Brochure 3 · Features"
-      ],
-      [
-       "brochure-4",
-       "Brochure 4 · For form owners"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "folder": "pitch-deck",
-   "title": "TAG AI Investor Pitch Deck",
-   "tag": "Deck",
-   "color": "#6D3FEA",
-   "description": "Problem, solution, market, business model, go-to-market, traction, team and the ask in 16 slides.",
-   "pages": [
-    {
-     "file": "index.html",
-     "title": "Investor pitch",
-     "desc": "16 slides.",
-     "sections": [
-      [
-       "cover",
-       "Transform. Automate. Grow."
-      ],
-      [
-       "pitch",
-       "One voice. An army of agents. Every business app."
-      ],
-      [
-       "problem",
-       "Work is stuck between apps — and people are the glue."
-      ],
-      [
-       "solution",
-       "Hey TAG: one voice for every agent"
-      ],
-      [
-       "profiles",
-       "Build your Personal OS and your Business OS"
-      ],
-      [
-       "story",
-       "Your voice agent: one voice, five agents, one day"
-      ],
-      [
-       "different",
-       "More than an assistant: a Business Operating System"
-      ],
-      [
-       "market",
-       "AI agents are a $52.6B market by 2030"
-      ],
-      [
-       "canvas",
-       "Business Model Canvas"
-      ],
-      [
-       "revenue",
-       "Land with a platform. Expand with agents and usage."
-      ],
-      [
-       "pricing",
-       "Simple entry. Clear expansion. Enterprise flexibility."
-      ],
-      [
-       "gtm",
-       "Win one workflow. Prove value. Expand the workforce."
-      ],
-      [
-       "traction",
-       "Built, live and ready to scale"
-      ],
-      [
-       "team",
-       "Built by an enterprise IT operator"
-      ],
-      [
-       "ask",
-       "Raising [$__] to scale the AI workforce"
-      ],
-      [
-       "close",
-       "Making Work Fun!"
-      ]
-     ]
     }
    ]
   }

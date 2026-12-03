@@ -6,11 +6,7 @@
   "color": "#B80FB5",
   "artifacts": [
    "landing",
-   "dashboard",
-   "brochure",
-   "value-chain-demo",
-   "buz-profile",
-   "brand"
+   "dashboard"
   ]
  },
  {
@@ -19,9 +15,7 @@
   "tagline": "Hey TAG: one voice, an army of agents.",
   "color": "#B312E6",
   "artifacts": [
-   "hey-tag",
-   "forms-agent",
-   "pitch-deck"
+   "hey-tag"
   ]
  },
  {
@@ -30,10 +24,7 @@
   "tagline": "Enabling businesses, anytime, anywhere.",
   "color": "#7A00A0",
   "artifacts": [
-   "mockup",
-   "website",
-   "vcard",
-   "vcard-redesign"
+   "mockup"
   ]
  }
 ]
