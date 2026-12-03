@@ -3,301 +3,658 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kasse Brand Guidelines</title>
-<meta name="description" content="How Kasse looks, sounds and behaves: logo, palette, type, motifs, components and voice.">
+<title>Kasse — Home</title>
 <link rel="icon" type="image/png" href="assets/kasse-k-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
 <style>
-:root{--magenta:#B80FB5;--pink:#F27BEF;--link:#A30DA0;--blue:#3FB8EE;--night:#140A1E;--aub:#1E1428;--mist:#FBF8FC;--purple:#5B1A8C;--ideablue:#0B6C99;--plum:#3A1258;--body:#54465E;--muted:#6A5A74;--line:#EADFEE;--lilac:#F5EAF7;--ondark:#D9CCDF;--mutedark:#BBAFC2}
-body{font-family:'Inter',Arial,sans-serif;color:#1E1428}
-section{padding:128px;box-sizing:border-box;background:#FBF8FC;color:#1E1428;display:flex;flex-direction:column}
-section.dark{background:#140A1E;color:#F6EEF8}
-section.white{background:#FFFFFF}
-section.accent{background:#B80FB5;color:#FFFFFF}
-.backdrop{position:absolute;left:0;top:0;width:1920px;height:1080px}
-.eyebrow{font-family:'Inter',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:3px;color:#A30DA0;margin:0}
-.dark .eyebrow{color:#F27BEF}
-.accent .eyebrow{color:#FBE3FA}
-h1,h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;letter-spacing:1px}
-h1{font-size:140px;line-height:0.95}
-h2{font-size:88px;line-height:1;margin-top:20px}
-h3{font-size:40px;line-height:1.05}
-.hl{color:#B80FB5}
-.dark .hl{color:#F27BEF}
-p{margin:0;font-size:28px;line-height:1.45}
-.lead{font-size:32px;line-height:1.45;color:#54465E;margin-top:24px;max-width:1300px}
-.dark .lead{color:#D9CCDF}
-.small{font-size:24px;line-height:1.45;color:#54465E}
-.dark .small{color:#D9CCDF}
-.mono{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:1px}
-.row{display:flex;gap:32px;margin-top:56px}
-.grow{flex:1}
-.card{flex:1;background:#FFFFFF;border:2px solid #EADFEE;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px}
-.dark .card{background:#1E1229;border:2px solid #3A2A48}
-.card .k{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#6A5A74}
-.dark .card .k{color:#BBAFC2}
-.card .d{font-size:26px;line-height:1.45;color:#54465E}
-.dark .card .d{color:#D9CCDF}
-.chain{flex:1;border-radius:28px;padding:44px;color:#FFFFFF;display:flex;flex-direction:column;gap:18px}
-.chain .k{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#FBE3FA}
-.chain h3{font-size:56px;color:#FFFFFF}
-.chain .d{font-size:28px;line-height:1.45;color:#FFFFFF}
-.sw{flex:1;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:2px solid #EADFEE;background:#FFFFFF}
-.sw .chip{height:230px}
-.sw .meta{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
-.sw .nm{font-size:26px;font-weight:700;color:#1E1428}
-.sw .hx{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#54465E}
-.sw .use{font-size:24px;line-height:1.35;color:#6A5A74}
-.pill{font-size:24px;font-weight:700;padding:12px 22px;border-radius:999px;margin:0}
-.btn{font-size:28px;font-weight:700;padding:20px 34px;border-radius:14px;margin:0}
-.glass{background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.24);border-radius:32px;box-shadow:0 24px 48px rgba(0,0,0,0.35)}
-.tbl{font-size:26px;color:#1E1428;width:100%}
-.dark .tbl{color:#F6EEF8}
-.do{color:#14653A;font-weight:700}
-.dont{color:#B3261E;font-weight:700}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-.in{animation:rise 600ms ease-out both;animation-delay:calc(var(--i) * 120ms)}
-
-/* ---- static viewer ---- */
-html,body{margin:0;background:#0C0612}
-main{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 64px}
-.frame{width:100%;max-width:1600px;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);scroll-margin-top:24px}
-.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
-.stage>section{position:relative;width:1920px;height:1080px;overflow:hidden}
-.stage>section>*{position:relative}
-.stage>section>.backdrop{position:absolute}
-.notes{display:none}
-.tbl th,.tbl td{padding:14px 0;border-bottom:2px solid #EADFEE}
-.tbl{border-collapse:collapse}
-@media (prefers-reduced-motion:reduce){.in{animation:none}}
+body{margin:0;background:#FBF8FC}
+*{box-sizing:border-box}
+a{color:#A30DA0}a:hover{color:#6E0A6C}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+.h{font-family:Anton,Impact,'Space Grotesk',sans-serif;font-weight:400 !important;letter-spacing:0.01em;font-synthesis:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:0.12em;color:#A30DA0}
+.flow-line{flex:1 1 auto;height:2px;min-width:20px;background-image:linear-gradient(90deg,#F27BEF 50%,transparent 50%);background-size:12px 2px;animation:flow 0.9s linear infinite}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+.marquee{display:flex;gap:48px;width:max-content;animation:marquee 38s linear infinite}
+.float{animation:float 5s ease-in-out infinite}
+.marquee-rev{animation-direction:reverse}
+.dd{position:relative}
+.dd-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:transparent;border:0;padding:0;font:inherit;cursor:pointer}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;min-width:280px;padding:10px;border-radius:16px;background:#FFFFFF;box-shadow:0 24px 60px rgba(10,4,18,0.45);z-index:50}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.dd-item{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:#1E1428}
+.dd-item:hover{background:#F5EAF7;color:#1E1428}
+.mnav{display:none}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav-link{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#F6EEF8;text-decoration:none;font-size:16px;font-weight:600}
+.mnav-sub{display:flex;align-items:center;min-height:40px;padding:0 12px 0 26px;color:#D9CCDF;text-decoration:none;font-size:14px}
+@media (max-width:900px){.mnav{display:block}.wp-aside{max-width:none !important}}
+.carousel:hover .marquee{animation-play-state:paused}
+.fade-x{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+@keyframes flow{to{background-position:12px 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,123,239,0.55)}50%{box-shadow:0 0 0 10px rgba(242,123,239,0)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.flow-line,.pulse,.marquee,.float{animation:none}}
+@media (max-width:900px){
+  .navlinks{display:none !important}
+  .hero-title{font-size:50px !important}
+  .sec-title{font-size:36px !important}
+  .wrap{padding:0 20px}
+}
 </style>
 </head>
 <body>
-<main>
-<div class="frame" data-id="cover"><div class="stage"><section id="cover" class="dark" data-transition="fade">
-<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-0" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-0" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-0)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-0)"/></svg>
-<img src="assets/kasse-logo-reverse.png" alt="Kasse logo" style="width:286px;height:120px;object-fit:contain">
-<div style="flex:1"></div>
-<p class="eyebrow in" style="--i:0">BRAND GUIDELINES · 2026</p>
-<h1 class="in" style="--i:1;margin-top:24px;color:#FFFFFF">Plan your trade.<br><span class="hl">Trade your plan.</span></h1>
-<p class="lead in" style="--i:2;max-width:1100px">How Kasse looks, sounds and behaves — logo, palette, type, motifs, components and voice for the AI-powered trade ecosystem.</p>
-<div class="in" style="--i:3;display:flex;gap:16px;margin-top:48px">
-<div style="width:72px;height:72px;border-radius:36px;background:#B80FB5"></div>
-<div style="width:72px;height:72px;border-radius:36px;background:#F27BEF"></div>
-<div style="width:72px;height:72px;border-radius:36px;background:#3FB8EE"></div>
-<div style="width:72px;height:72px;border-radius:36px;background:#5B1A8C"></div>
-<div style="width:72px;height:72px;border-radius:36px;background:#0B6C99"></div>
-<div style="width:72px;height:72px;border-radius:36px;background:#FBF8FC"></div>
+<template id="dc-template">
+
+
+<div style="width:100%;font-family:Inter,system-ui,sans-serif;color:#1E1428;background:#FBF8FC">
+
+<!-- ================= NAV + HERO ================= -->
+<header style="background:#140A1E;color:#F6EEF8;position:relative;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:56px 56px"></div>
+  <div aria-hidden="true" style="position:absolute;width:620px;height:620px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(184,15,181,0.35),rgba(184,15,181,0) 65%)"></div>
+
+  <nav class="wrap" style="position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#FFFFFF">
+      <img src="assets/kasse-logo-reverse.png" alt="Kasse" style="height:42px;width:auto;display:block">
+    </a>
+    <div class="navlinks" style="display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500"><a href="index.html" style="color:#FFFFFF;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid #F27BEF;">Home</a><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true" style="color:#E3D6E8;">Products<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="dd-menu"><a class="dd-item" href="products.html"><span style="display:block;font-weight:700;font-size:15px">All products</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Overview</span></a><a class="dd-item" href="cloud.html"><span style="display:block;font-weight:700;font-size:15px">Kasse Cloud</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">AI trade ecosystem · web</span></a><a class="dd-item" href="buz.html"><span style="display:block;font-weight:700;font-size:15px">Kasse Buz</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Trade automation · desktop</span></a><a class="dd-item" href="dots.html"><span style="display:block;font-weight:700;font-size:15px">Kasse Dots</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Patented automation builder</span></a></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true" style="color:#E3D6E8;">Solutions<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="dd-menu"><a class="dd-item" href="solutions.html"><span style="display:block;font-weight:700;font-size:15px">All solutions</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Three value chains</span></a><a class="dd-item" href="signals-to-trade.html"><span style="display:block;font-weight:700;font-size:15px">Signals → Trade</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Machine &amp; app signals</span></a><a class="dd-item" href="advises-to-trade.html"><span style="display:block;font-weight:700;font-size:15px">Advises → Trade</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Advisor calls, executed</span></a><a class="dd-item" href="idea-to-trade.html"><span style="display:block;font-weight:700;font-size:15px">Idea → Trade</span><span style="display:block;font-size:13px;color:#6A5A74;margin-top:2px">Your logic, automated</span></a></div></div><a href="agent-workplace.html" style="color:#E3D6E8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">Agent Workplace</a><a href="about.html" style="color:#E3D6E8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">About</a><a href="community.html" style="color:#E3D6E8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">Community</a><a href="resources.html" style="color:#E3D6E8;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;">Resources</a></div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a href="#login" style="color:#F6EEF8;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border:1px solid rgba(255,255,255,0.28);border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Log in</a>
+      <a href="#start" style="color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;background:#B80FB5;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Get started</a>
+    </div>
+  <details class="mnav" style="width:100%"><summary style="list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;font-weight:700;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</summary><div style="margin-top:10px;padding:10px;border-radius:16px;background:#1E1229;border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column"><a class="mnav-link" href="index.html">Home</a><span class="mnav-link" style="color:#BBAFC2;font-size:13px;letter-spacing:0.08em">PRODUCTS</span><a class="mnav-sub" href="products.html">All products</a><a class="mnav-sub" href="cloud.html">Kasse Cloud</a><a class="mnav-sub" href="buz.html">Kasse Buz</a><a class="mnav-sub" href="dots.html">Kasse Dots</a><span class="mnav-link" style="color:#BBAFC2;font-size:13px;letter-spacing:0.08em">SOLUTIONS</span><a class="mnav-sub" href="solutions.html">All solutions</a><a class="mnav-sub" href="signals-to-trade.html">Signals → Trade</a><a class="mnav-sub" href="advises-to-trade.html">Advises → Trade</a><a class="mnav-sub" href="idea-to-trade.html">Idea → Trade</a><a class="mnav-link" href="agent-workplace.html">Agent Workplace</a><a class="mnav-link" href="about.html">About</a><a class="mnav-link" href="community.html">Community</a><a class="mnav-link" href="resources.html">Resources</a></div></details>
+  </nav>
+
+  <div class="wrap" style="position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:64px;padding-bottom:96px">
+    <div style="flex:1 1 520px;min-width:0">
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid rgba(242,123,239,0.45);background:rgba(184,15,181,0.16);font-size:13px;font-weight:600;color:#F7B6F5">
+        <span class="pulse" style="width:8px;height:8px;border-radius:50%;background:#F27BEF"></span>
+        Trade Orchestration + Trade Automation Framework
+      </div>
+      <h1 class="h hero-title" style="margin:24px 0 0;font-size:112px;line-height:0.92;font-weight:700;color:#FFFFFF">YOUR TRADE<br><span style="color:#F27BEF">ECOSYSTEM.</span></h1>
+      <div class="h" style="margin-top:14px;font-size:30px;color:#E3D6E8;letter-spacing:0.02em">SIGNALS · ADVISES · IDEAS — TRADED.</div>
+      <p style="margin:26px 0 0;font-size:20px;line-height:1.55;color:#D9CCDF;max-width:560px">Kasse is your trade ecosystem: AI agents that capture what moves you to trade, check it against your rules, and execute it across your brokers — all visible on one screen.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px">
+        <a href="agent-workplace.html" style="color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;background:#B80FB5;border-radius:12px;min-height:52px;display:inline-flex;align-items:center;gap:10px">Explore agents
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="products.html" style="color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;padding:16px 26px;border:1px solid rgba(255,255,255,0.3);border-radius:12px;min-height:52px;display:inline-flex;align-items:center">See the products</a>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:40px">
+        <sc-for list="{{ assets }}" as="a" hint-placeholder-count="7">
+          <span style="font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:#E3D6E8">{{ a }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Glassmorphic hero visual -->
+    <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div style="position:relative;width:100%;max-width:580px;aspect-ratio:1">
+        <div aria-hidden="true" style="position:absolute;width:52%;height:52%;left:8%;top:10%;border-radius:50%;background:#B80FB5;filter:blur(70px);opacity:0.6"></div>
+        <div aria-hidden="true" style="position:absolute;width:46%;height:46%;right:4%;top:34%;border-radius:50%;background:#3FB8EE;filter:blur(70px);opacity:0.45"></div>
+        <div aria-hidden="true" style="position:absolute;width:36%;height:36%;left:30%;bottom:4%;border-radius:50%;background:#7B2FF2;filter:blur(60px);opacity:0.5"></div>
+        <div aria-hidden="true" style="position:absolute;left:12.5%;top:12.5%;width:75%;height:75%;border-radius:50%;border:1px dashed rgba(255,255,255,0.22)"></div>
+        <div aria-hidden="true" style="position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;border:1px solid rgba(255,255,255,0.12)"></div>
+        <div class="pulse" style="position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:24%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+          <img src="assets/kasse-k-mark.png" alt="Kasse" style="height:42%;width:auto;display:block">
+          <span class="h" style="font-size:22px;color:#FFFFFF;letter-spacing:0.12em">KASSE</span>
+          <span style="font-size:10px;font-weight:600;color:#E3D6E8;letter-spacing:0.1em">TRADE ECOSYSTEM</span>
+        </div>
+        <div style="position:absolute;left:50.00%;top:12.50%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:0.0s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#E040DC;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-7 4 14 3-7h7"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">Signals</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:79.32%;top:26.62%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:0.6s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#9B6BF2;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">Advises</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:86.56%;top:58.34%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:1.2s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">Ideas</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:66.27%;top:83.79%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:1.8s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#E040DC;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 4v4M9 13h.01M15 13h.01M10 16h4"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">AI Agents</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:33.73%;top:83.79%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:2.4s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"></path><path d="M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">Brokers</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:13.44%;top:58.34%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:3.0s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#9B6BF2;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="10" r="2.5"></circle><path d="M3 19c0-3 3-5 6-5s6 2 6 5"></path><path d="M14 19c0-2 1.5-3.5 3-3.5s3 1.5 3 3.5"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">Community</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:20.68%;top:26.62%;transform:translate(-50%,-50%)">
+          <div class="float" style="animation-delay:3.6s;width:112px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px">
+            <span style="width:48px;height:48px;border-radius:15px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="5" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle><path d="M6.5 10.5l4-4M13.5 6.5l4 4M17.5 13.5l-4 4"></path></svg></span>
+            <span style="font-size:13px;font-weight:700;color:#FFFFFF;text-align:center">Kasse Dots</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);font-size:13px;font-weight:700;color:#7EE2A8"><span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#7EE2A8"></span>Agents online</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);font-size:13px;font-weight:700;color:#F7B6F5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F7B6F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path></svg>Trade Orchestration</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);font-size:13px;font-weight:700;color:#FFE0A3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFE0A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"></path><path d="M9 11h6M9 15h6"></path></svg>Paper mode</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px rgba(0,0,0,0.35);font-size:13px;font-weight:700;color:#9EDDF8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9EDDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 8v4l3 2"></path></svg>Back testing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- marquee -->
+  <div style="position:relative;border-top:1px solid rgba(255,255,255,0.1);background:#10081A;overflow:hidden;padding:20px 0">
+    <div class="marquee">
+      <sc-for list="{{ marquee }}" as="m" hint-placeholder-count="12">
+        <span style="display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#E3D6E8;white-space:nowrap"><span style="width:6px;height:6px;border-radius:50%;background:#F27BEF"></span>{{ m }}</span>
+      </sc-for>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ECOSYSTEM (glimpse) ================= -->
+<section style="padding:72px 0">
+  <div class="wrap">
+    <a href="about.html" style="text-decoration:none;color:#1E1428;display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:32px 36px;border-radius:26px;background:#FFFFFF;border:1px solid #EADFEE">
+      <div style="flex:1 1 360px;min-width:0">
+        <div class="eyebrow">THE KASSE ECOSYSTEM</div>
+        <div class="h" style="margin-top:10px;font-size:40px;line-height:1.02">KASSE MEANS “CASH REGISTER” — THE REGISTER OF EVERY TRADE YOU MAKE.</div>
+      </div>
+      <div style="flex:1 1 420px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+        <span style="font-size:14px;font-weight:700;padding:10px 14px;border-radius:12px;background:#F5EAF7;color:#6E0A6C">Trade Orchestration</span>
+        <span class="h" aria-hidden="true" style="font-size:26px;color:#B80FB5">+</span>
+        <span style="font-size:14px;font-weight:700;padding:10px 14px;border-radius:12px;background:#E6F5FC;color:#0B5A80">Trade Automation Framework</span>
+        <span class="h" aria-hidden="true" style="font-size:26px;color:#B80FB5">=</span>
+        <span style="font-size:14px;font-weight:700;padding:10px 14px;border-radius:12px;background:#1E1428;color:#FFFFFF">One ecosystem</span>
+      </div>
+      <span style="flex:0 0 auto;font-weight:700;font-size:15px;color:#FFFFFF;background:#B80FB5;padding:13px 20px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Discover the ecosystem →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= VALUE CHAINS (interactive) ================= -->
+<section id="chains" style="padding:100px 0;background:#140A1E;color:#F6EEF8">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#F7B6F5">THREE VALUE CHAINS</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px"><h2 class="h sec-title" style="margin:14px 0 0;font-size:52px;line-height:1.04;font-weight:700;color:#FFFFFF;max-width:820px">Wherever a trade begins, Kasse carries it to execution.</h2><a href="solutions.html" style="color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:13px 20px;border:1px solid rgba(255,255,255,0.3);border-radius:10px;min-height:44px;display:inline-flex;align-items:center">All solutions →</a></div>
+    <p style="margin:18px 0 0;font-size:18px;line-height:1.6;color:#D9CCDF;max-width:820px">Kasse has three ways into a trade. <strong style="color:#FFFFFF">Signals → Trade</strong> turns machine and app signals into orders automatically. <strong style="color:#FFFFFF">Advises → Trade</strong> lets a SEBI-registered advisor’s call be executed by every follower’s agent. <strong style="color:#FFFFFF">Idea → Trade</strong> turns your own logic into a Kasse Dots flow that an agent runs. Each one ends the same way: a checked, logged order at your broker.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px">
+      <sc-for list="{{ chainTabs }}" as="t" hint-placeholder-count="3">
+        <a href="{{ t.href }}" style="{{ t.style }}">
+          <span class="mono" style="font-size:12px;opacity:0.85">CHAIN {{ t.num }}</span>
+          <span class="h" style="font-size:34px;line-height:1">{{ t.title }}</span>
+          <span style="font-size:15px;line-height:1.45;opacity:0.92">{{ t.summary }}</span>
+          <span style="margin-top:auto;padding-top:14px;font-size:14px;font-weight:700">Learn more →</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTIONS ================= -->
+<section id="solutions" style="padding:108px 0">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div style="max-width:720px">
+        <div class="eyebrow">SOLUTIONS</div>
+        <h2 class="h sec-title" style="margin:14px 0 0;font-size:52px;line-height:1.04;font-weight:700">Three products. One ecosystem.</h2>
+      </div>
+      <a href="products.html" style="font-weight:600;font-size:16px;text-decoration:none;padding:13px 20px;border:1px solid #D9C6DF;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;color:#1E1428">All product details →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:48px">
+      <sc-for list="{{ solutions }}" as="p" hint-placeholder-count="3">
+        <article style="{{ p.cardStyle }}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <span class="mono" style="font-size:12px;letter-spacing:0.08em;color:{{ p.muted }}">{{ p.kicker }}</span>
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;padding:5px 10px;border-radius:999px;background:{{ p.badgeBg }};color:{{ p.badgeFg }}">{{ p.badge }}</span>
+          </div>
+          <h3 class="h" style="margin:14px 0 0;font-size:34px;font-weight:700">{{ p.name }}</h3>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:{{ p.muted }}">{{ p.desc }}</p>
+          <ul style="margin:18px 0 0;padding:0 0 0 18px;font-size:15px;line-height:1.85">
+            <sc-for list="{{ p.points }}" as="pt" hint-placeholder-count="4"><li>{{ pt }}</li></sc-for>
+          </ul>
+          
+          <a href="{{ p.href }}" style="margin-top:22px;font-weight:700;font-size:15px;text-decoration:none;color:{{ p.link }}">Explore {{ p.name }} →</a>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENT WORKPLACE GLIMPSE ================= -->
+<section style="padding:100px 0;background:#FFFFFF;border-top:1px solid #EFE6F2;border-bottom:1px solid #EFE6F2">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div style="max-width:700px">
+        <div class="eyebrow">AGENT WORKPLACE</div>
+        <h2 class="h sec-title" style="margin:14px 0 0;font-size:52px;line-height:1.04;font-weight:700">Hire an agent in minutes.</h2>
+        <p style="margin:14px 0 0;font-size:17px;line-height:1.6;color:#54465E">Trade Advise, Trade Signal and Trade Agents — by asset, exchange, broker and country. Paper trade them first, then go live.</p>
+      </div>
+      <a href="agent-workplace.html" style="color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;background:#B80FB5;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Open the workplace →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px">
+      <sc-for list="{{ agents }}" as="ag" hint-placeholder-count="4">
+        <article style="border:1px solid #EADFEE;border-radius:20px;overflow:hidden;background:#FBF8FC;display:flex;flex-direction:column">
+          <div style="height:92px;position:relative;background:{{ ag.band }}">
+            <span style="position:absolute;right:12px;top:12px;font-size:10px;font-weight:700;letter-spacing:0.1em;padding:5px 9px;border-radius:6px;background:#FFFFFF;color:#1E1428">{{ ag.type }}</span>
+            <span style="position:absolute;left:18px;bottom:-22px;width:52px;height:52px;border-radius:14px;background:#FFFFFF;box-shadow:0 6px 16px rgba(30,20,40,0.14);display:flex;align-items:center;justify-content:center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B80FB5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 4v4M9 13h.01M15 13h.01M10 16h4"></path></svg>
+            </span>
+          </div>
+          <div style="padding:34px 20px 20px;display:flex;flex-direction:column;flex:1">
+            <h3 class="h" style="margin:0;font-size:20px;font-weight:700">{{ ag.name }}</h3>
+            <div style="font-size:14px;color:#6A5A74;margin-top:4px">{{ ag.desc }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
+              <sc-for list="{{ ag.tags }}" as="tg" hint-placeholder-count="3">
+                <span style="font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;background:#F5EAF7;color:#6E0A6C">{{ tg }}</span>
+              </sc-for>
+            </div>
+            <div style="margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end">
+              <div><div class="h" style="font-size:22px;font-weight:700">{{ ag.price }}</div><div style="font-size:12px;color:#6A5A74">per month</div></div>
+              <a href="agent-workplace.html" style="color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;background:#B80FB5;border-radius:9px;min-height:44px;display:inline-flex;align-items:center">Hire now</a>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KASSE DOTS ================= -->
+<section id="dots" style="background:#140A1E;color:#F6EEF8;padding:88px 0;position:relative;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.10) 1.2px,transparent 1.2px);background-size:28px 28px"></div>
+  <div class="wrap" style="position:relative">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between">
+      <div style="flex:1 1 520px;min-width:0">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;padding:7px 12px;border-radius:999px;background:#FFE0A3;color:#3D2A00">PATENTED</span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);color:#E3D6E8">ADVANCED TRADE AUTOMATION BUILDER</span>
+        </div>
+        <h2 class="h" style="margin:22px 0 0;font-size:84px;line-height:0.95;font-weight:700;color:#FFFFFF">Kasse Dots.<br><span style="color:#F27BEF">Connect the dots.</span></h2>
+      </div>
+      <div style="flex:1 1 360px">
+        <p style="margin:0;font-size:18px;line-height:1.6;color:#D9CCDF">A visual, low-code builder that turns your trading logic into a working flow. Test it safely, run it on a Kasse agent, or call it from TAG AI, Claude and ChatGPT through MCP.</p>
+        <a href="dots.html" style="margin-top:20px;color:#140A1E;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;background:#FFFFFF;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Discover Kasse Dots</a>
+      </div>
+    </div>
+    <div style="margin-top:48px;padding:32px;border-radius:26px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+      <div style="flex:1 1 340px;min-width:0">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;padding:5px 10px;border-radius:999px;background:#B80FB5;color:#FFFFFF">BUILD YOUR OWN AGENTS</span>
+        <div class="h" style="margin-top:14px;font-size:44px;line-height:1;color:#FFFFFF">CAN’T FIND THE AGENT YOU NEED? BUILD IT WITH DOTS.</div>
+        <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#D9CCDF">Turn any Dot Flow into your own Kasse agent — for the asset, exchange, broker and country you trade.</p>
+        <a href="dots.html#build-agent" style="margin-top:18px;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;background:#B80FB5;border-radius:10px;min-height:44px;display:inline-flex;align-items:center">Build your own agent →</a>
+      </div>
+      <div style="flex:1 1 460px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <div style="padding:20px;border-radius:18px;background:#2A1838;border:1px solid rgba(242,123,239,0.4)"><div class="h" style="font-size:40px;color:#F27BEF;line-height:1">1</div><div class="h" style="font-size:22px;color:#FFFFFF;margin-top:8px">DESIGN THE FLOW</div><div style="font-size:13px;color:#C9BBD0;margin-top:4px">Wire dots on the canvas</div></div>
+        <div style="padding:20px;border-radius:18px;background:#13202B;border:1px solid rgba(63,184,238,0.45)"><div class="h" style="font-size:40px;color:#9EDDF8;line-height:1">2</div><div class="h" style="font-size:22px;color:#FFFFFF;margin-top:8px">CHOOSE THE MARKET</div><div style="font-size:13px;color:#C9BBD0;margin-top:4px">Asset, exchange, broker, country</div></div>
+        <div style="padding:20px;border-radius:18px;background:#2A2311;border:1px solid rgba(255,214,120,0.5)"><div class="h" style="font-size:40px;color:#FFE0A3;line-height:1">3</div><div class="h" style="font-size:22px;color:#FFFFFF;margin-top:8px">TEST &amp; DEPLOY</div><div style="font-size:13px;color:#C9BBD0;margin-top:4px">Paper first, then your agent runs it</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOTS + AI ASSISTANTS ================= -->
+<section id="dots-ai" style="padding:104px 0;background:#FFFFFF;border-bottom:1px solid #EFE6F2">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0">
+      <div class="eyebrow">KASSE DOTS × AI ASSISTANTS</div>
+      <h2 class="h sec-title" style="margin:14px 0 0;font-size:60px;line-height:0.98">CONNECT DOTS TO CHATGPT OR CLAUDE.</h2>
+      <p style="margin:16px 0 0;font-size:18px;line-height:1.6;color:#54465E">The Dots MCP server lets your AI assistant list, run and inspect your flows — so you can drive your trading logic from a chat. Your broker keys stay encrypted and are never shown to the assistant.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+        <div style="display:flex;gap:12px;align-items:center;font-size:16px"><span class="mono" style="width:30px;height:30px;border-radius:9px;background:#F5EAF7;color:#A30DA0;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 30px">1</span>Add the Kasse Dots MCP server to ChatGPT or Claude</div>
+        <div style="display:flex;gap:12px;align-items:center;font-size:16px"><span class="mono" style="width:30px;height:30px;border-radius:9px;background:#F5EAF7;color:#A30DA0;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 30px">2</span>Ask it to list, run or inspect a flow</div>
+        <div style="display:flex;gap:12px;align-items:center;font-size:16px"><span class="mono" style="width:30px;height:30px;border-radius:9px;background:#F5EAF7;color:#A30DA0;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 30px">3</span>Approve any order-capable step yourself</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+        <a href="dots.html" style="color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;background:#B80FB5;border-radius:12px;min-height:48px;display:inline-flex;align-items:center">Connect your assistant</a>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#54465E">Works with <strong style="color:#1E1428">ChatGPT</strong> · <strong style="color:#1E1428">Claude</strong> · <strong style="color:#1E1428">TAG AI</strong></span>
+      </div>
+    </div>
+    <div style="flex:1 1 460px;min-width:0;background:#140A1E;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px rgba(20,10,30,0.25)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:12px;color:#BBAFC2;letter-spacing:0.08em">AI ASSISTANT · DOTS MCP</span><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(126,226,168,0.14);color:#7EE2A8">Connected</span></div>
+      <div style="align-self:flex-end;max-width:85%;padding:14px 16px;border-radius:16px 16px 4px 16px;background:#B80FB5;color:#FFFFFF;font-size:15px">Run my “RSI pullback” flow on NIFTY 50 in test mode.</div>
+      <div class="mono" style="align-self:flex-start;padding:10px 14px;border-radius:10px;background:#1E1229;border:1px solid rgba(255,255,255,0.12);font-size:12px;color:#F7B6F5">dots.run_flow(flow="RSI pullback", mode="test")</div>
+      <div style="align-self:flex-start;max-width:90%;padding:14px 16px;border-radius:16px 16px 16px 4px;background:#2A1838;color:#F6EEF8;font-size:15px;line-height:1.5">Done — all 6 dots passed. RSI is 28.4, below your 30 threshold, and news context is neutral. The order step is waiting for your approval.</div>
+      <div style="align-self:flex-end;max-width:85%;padding:14px 16px;border-radius:16px 16px 4px 16px;background:#B80FB5;color:#FFFFFF;font-size:15px">Show me each dot’s output.</div>
+      <div class="mono" style="align-self:flex-start;padding:10px 14px;border-radius:10px;background:#1E1229;border:1px solid rgba(255,255,255,0.12);font-size:12px;color:#9EDDF8">dots.inspect_run(run_id="[run]")</div>
+      <div style="font-size:12px;color:#BBAFC2">Illustrative conversation</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BROKERS ================= -->
+<section id="brokers" style="padding:108px 0">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div style="flex:1 1 400px;min-width:0">
+      <div class="eyebrow">BROKERS</div>
+      <h2 class="h sec-title" style="margin:14px 0 0;font-size:52px;line-height:1.04;font-weight:700">Bring your broker. Or bring all of them.</h2>
+      <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#54465E">Connect agents to several brokers and route each trade where you want it. Kasse never holds your money — orders go through your own trading account.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px">
+        <div style="display:flex;gap:12px;align-items:center;font-size:16px"><span style="width:28px;height:28px;border-radius:8px;background:#F5EAF7;color:#A30DA0;display:flex;align-items:center;justify-content:center;font-weight:700">1</span>Link your broker account once</div>
+        <div style="display:flex;gap:12px;align-items:center;font-size:16px"><span style="width:28px;height:28px;border-radius:8px;background:#F5EAF7;color:#A30DA0;display:flex;align-items:center;justify-content:center;font-weight:700">2</span>Choose which agents may use it</div>
+        <div style="display:flex;gap:12px;align-items:center;font-size:16px"><span style="width:28px;height:28px;border-radius:8px;background:#F5EAF7;color:#A30DA0;display:flex;align-items:center;justify-content:center;font-weight:700">3</span>See every broker’s trades on one screen</div>
+      </div>
+      <a href="#request-broker" style="margin-top:28px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;min-height:44px;align-items:center">Don’t see your broker? Request it →</a>
+    </div>
+    <div style="flex:1 1 520px;min-width:0">
+      <div class="carousel fade-x" style="overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:4px 0">
+        <div class="marquee" style="gap:14px;animation-duration:30s">
+          <sc-for list="{{ brokersA }}" as="b" hint-placeholder-count="12">
+            <div style="flex:0 0 150px;height:120px;border-radius:18px;background:#FFFFFF;border:1px solid #EADFEE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+              <span style="width:48px;height:48px;border-radius:14px;background:{{ b.bg }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">{{ b.i }}</span>
+              <span style="font-size:13px;font-weight:600;color:#54465E">{{ b.n }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div class="marquee marquee-rev" style="gap:14px;animation-duration:34s">
+          <sc-for list="{{ brokersB }}" as="b" hint-placeholder-count="12">
+            <div style="flex:0 0 150px;height:120px;border-radius:18px;background:#FFFFFF;border:1px solid #EADFEE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+              <span style="width:48px;height:48px;border-radius:14px;background:{{ b.bg }};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">{{ b.i }}</span>
+              <span style="font-size:13px;font-weight:600;color:#54465E">{{ b.n }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        <span style="font-size:13px;font-weight:600;color:#54465E">Exchanges:</span>
+        <span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E6F5FC;color:#0B5A80">NSE</span>
+        <span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E6F5FC;color:#0B5A80">BSE</span>
+        <span style="font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E6F5FC;color:#0B5A80">[More exchanges]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTEGRATIONS ================= -->
+<section id="integrations" style="padding:104px 0;background:#FFFFFF;border-top:1px solid #EFE6F2;border-bottom:1px solid #EFE6F2">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div style="max-width:720px">
+        <div class="eyebrow">INTEGRATIONS</div>
+        <h2 class="h sec-title" style="margin:14px 0 0;font-size:52px;line-height:1.04;font-weight:700">Plugs into where your trades come from.</h2>
+      </div>
+      <p style="margin:0;max-width:380px;font-size:17px;line-height:1.6;color:#54465E">Signal apps, messaging channels, charts, AI assistants and your own systems — all feeding one ecosystem.</p>
+    </div>
+    <div class="carousel fade-x" style="overflow:hidden;display:flex;flex-direction:column;gap:16px;margin-top:44px;padding:4px 0">
+        <div class="marquee" style="gap:16px;animation-duration:40s">
+          <sc-for list="{{ toolsA }}" as="g" hint-placeholder-count="10">
+            <div style="flex:0 0 200px;padding:20px;border-radius:20px;background:#FBF8FC;border:1px solid #EADFEE;display:flex;flex-direction:column;gap:12px">
+              <span style="width:52px;height:52px;border-radius:15px;background:{{ g.bg }};color:{{ g.fg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">{{ g.icon }}</span>
+              <div><div style="font-size:16px;font-weight:700">{{ g.name }}</div><div style="font-size:12px;color:#6A5A74;margin-top:2px">{{ g.cat }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div class="marquee marquee-rev" style="gap:16px;animation-duration:44s">
+          <sc-for list="{{ toolsB }}" as="g" hint-placeholder-count="10">
+            <div style="flex:0 0 200px;padding:20px;border-radius:20px;background:#FBF8FC;border:1px solid #EADFEE;display:flex;flex-direction:column;gap:12px">
+              <span style="width:52px;height:52px;border-radius:15px;background:{{ g.bg }};color:{{ g.fg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">{{ g.icon }}</span>
+              <div><div style="font-size:16px;font-weight:700">{{ g.name }}</div><div style="font-size:12px;color:#6A5A74;margin-top:2px">{{ g.cat }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section id="community" style="padding:100px 0">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0">
+      <div class="eyebrow">KASSE COMMUNITY · MVP READY</div>
+      <h2 class="h sec-title" style="margin:14px 0 0;font-size:60px;line-height:0.98">TRADE TOGETHER.</h2>
+      <p style="margin:16px 0 0;font-size:18px;line-height:1.6;color:#54465E">Connect with traders, SEBI-registered advisors and builders. Share Dots flows, join sessions, and turn shared market insight into actionable opportunities.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px">
+        <div style="padding:14px 16px;border-radius:14px;background:#FFFFFF;border:1px solid #EADFEE"><div style="font-weight:700">Discuss markets</div><div style="font-size:13px;color:#6A5A74;margin-top:2px">Setups, news and ideas</div></div>
+        <div style="padding:14px 16px;border-radius:14px;background:#FFFFFF;border:1px solid #EADFEE"><div style="font-weight:700">Share flows</div><div style="font-size:13px;color:#6A5A74;margin-top:2px">Learn how others build</div></div>
+        <div style="padding:14px 16px;border-radius:14px;background:#FFFFFF;border:1px solid #EADFEE"><div style="font-weight:700">Learn from advisors</div><div style="font-size:13px;color:#6A5A74;margin-top:2px">Sessions and Q&amp;A</div></div>
+        <div style="padding:14px 16px;border-radius:14px;background:#FFFFFF;border:1px solid #EADFEE"><div style="font-weight:700">Events</div><div style="font-size:13px;color:#6A5A74;margin-top:2px">Online and offline meetups</div></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+        <a href="community.html" style="color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;background:#B80FB5;border-radius:12px;min-height:48px;display:inline-flex;align-items:center">Join the community</a>
+        <a href="community.html#events" style="text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border:1px solid #D9C6DF;color:#1E1428;border-radius:12px;min-height:48px;display:inline-flex;align-items:center">See events</a>
+      </div>
+    </div>
+    <div style="flex:1 1 440px;min-width:0;background:#140A1E;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:12px;color:#BBAFC2;letter-spacing:0.08em"># strategy-lab</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#7EE2A8"><span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#7EE2A8"></span>Live</span></div>
+      <div style="padding:14px;border-radius:14px;background:#2A1838"><div style="font-size:13px;font-weight:700;color:#F7B6F5">[Member]</div><div style="font-size:14px;color:#F6EEF8;margin-top:4px">Shared a Dot Flow: “RSI pullback + news check”. Paper results in the thread.</div></div>
+      <div style="padding:14px;border-radius:14px;background:#13202B"><div style="font-size:13px;font-weight:700;color:#9EDDF8">[Advisor · SEBI registered]</div><div style="font-size:14px;color:#F6EEF8;margin-top:4px">Live session on structural pivots this week — questions welcome.</div></div>
+      <div style="padding:14px;border-radius:14px;background:#2A2311"><div style="font-size:13px;font-weight:700;color:#FFE0A3">[Builder]</div><div style="font-size:14px;color:#F6EEF8;margin-top:4px">New custom dot: options chain snapshot. Feedback?</div></div>
+      <div style="font-size:12px;color:#BBAFC2">Illustrative conversation · placeholder names</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARDRAILS + PRICING ================= -->
+<section id="guardrails" style="padding:72px 0;background:#FFFFFF;border-top:1px solid #EFE6F2">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+      <sc-for list="{{ guards }}" as="gd" hint-placeholder-count="4">
+        <div style="padding:20px 22px;border-radius:16px;background:#1E1428;color:#FFFFFF"><div style="font-weight:700;font-size:16px">{{ gd.t }}</div><div style="font-size:14px;color:#D9CCDF;margin-top:6px;line-height:1.5">{{ gd.d }}</div></div>
+      </sc-for>
+    </div>
+    
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section id="start" style="padding:96px 0">
+  <div class="wrap">
+    <div style="background:#B80FB5;border-radius:32px;padding:60px 52px;color:#FFFFFF;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 460px;min-width:0">
+        <h2 class="h" style="margin:0;font-size:52px;line-height:1.02;font-weight:700">Plan your trade.<br>Trade your plan.</h2>
+        <p style="margin:16px 0 0;font-size:18px;line-height:1.55;color:#FBE3FA;max-width:520px">Start with a paper-trading agent today. Go live only when you’re ready.</p>
+      </div>
+      <form style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:10px">
+        <label for="cta-email" style="font-size:14px;font-weight:600;color:#FBE3FA">Email address</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="cta-email" type="email" placeholder="you@example.com" style="flex:1 1 220px;min-height:52px;border-radius:12px;border:0;padding:0 16px;font-size:16px;font-family:Inter,sans-serif;color:#1E1428">
+          <button type="button" style="min-height:52px;padding:0 24px;border-radius:12px;border:0;background:#140A1E;color:#FFFFFF;font-size:16px;font-weight:700;font-family:Inter,sans-serif;cursor:pointer">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer style="background:#140A1E;color:#D9CCDF;padding:64px 0 40px">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+      <div style="flex:1 1 300px;max-width:380px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="assets/kasse-logo-reverse.png" alt="Kasse" style="height:36px;width:auto;display:block">
+        </div>
+        <p style="margin:14px 0 0;font-size:14px;line-height:1.6">A product of Zio Businesses — Thrissur, Kerala and Bangalore, Karnataka, India.</p>
+        <p style="margin:10px 0 0;font-size:14px"><a href="mailto:info@zio.org.in" style="color:#F7B6F5">info@zio.org.in</a> · +91 97399 14012</p>
+      </div>
+      <div style="display:flex;gap:56px;flex-wrap:wrap;font-size:14px">
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:#FFFFFF">Products</span><a href="cloud.html" style="color:#D9CCDF;text-decoration:none">Kasse Cloud</a><a href="buz.html" style="color:#D9CCDF;text-decoration:none">Kasse Buz</a><a href="dots.html" style="color:#D9CCDF;text-decoration:none">Kasse Dots</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:#FFFFFF">Platform</span><a href="agent-workplace.html" style="color:#D9CCDF;text-decoration:none">Agent Workplace</a><a href="solutions.html" style="color:#D9CCDF;text-decoration:none">Solutions</a><a href="#brokers" style="color:#D9CCDF;text-decoration:none">Brokers</a><a href="#integrations" style="color:#D9CCDF;text-decoration:none">Integrations</a></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:#FFFFFF">Company</span><a href="about.html" style="color:#D9CCDF;text-decoration:none">About Kasse</a><a href="community.html" style="color:#D9CCDF;text-decoration:none">Community</a><a href="resources.html" style="color:#D9CCDF;text-decoration:none">Resources</a><a href="#legal" style="color:#D9CCDF;text-decoration:none">Terms &amp; risk</a></div>
+      </div>
+    </div>
+    <p style="margin:48px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.12);font-size:12px;line-height:1.6;color:#BBAFC2">Kasse is a technology platform, not a broker or financial intermediary. Agent and flow outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss; test strategies in paper mode before trading live. © 2026 Zio Businesses.</p>
+  </div>
+</footer>
+
 </div>
-<aside class="notes">Kasse brand guidelines. Built from the live landing-page system.</aside>
-</section></div></div>
-<div class="frame" data-id="essence"><div class="stage"><section id="essence" class="light">
-<p class="eyebrow">01 · BRAND ESSENCE</p>
-<h2>The register of <span class="hl">every trade</span> you make.</h2>
-<p class="lead">Kasse is an AI-powered trade ecosystem: Trade Orchestration plus a Trade Automation Framework. Every signal, advice and idea becomes a disciplined, executed trade.</p>
-<div class="row">
-<div class="card in" style="--i:0"><p class="k">THE NAME</p><h3>Kasse</h3><p class="d">German for “cash register.” Written Kasse in text; KASSE only in the wordmark and Anton headings.</p></div>
-<div class="card in" style="--i:1"><p class="k">THE TAGLINE</p><h3>Plan your trade. Trade your plan.</h3><p class="d">Used on covers, CTAs and closing moments.</p></div>
-<div class="card in" style="--i:2"><p class="k">THE PROMISE</p><h3>You stay in control.</h3><p class="d">Paper first, approvals first, your own broker account.</p></div>
-</div>
-<aside class="notes">Lead with the name meaning and the tagline. The promise is what every screen must protect.</aside>
-</section></div></div>
-<div class="frame" data-id="chains"><div class="stage"><section id="chains" class="dark">
-<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-2)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-2)"/></svg>
-<p class="eyebrow">02 · THREE VALUE CHAINS</p>
-<h2 style="color:#FFFFFF">Three ways <span class="hl">into a trade.</span></h2>
-<p class="lead">Each chain has its own colour, used on its cards, agent bands and pages.</p>
-<div class="row" style="margin-top:64px">
-<div class="chain in" style="--i:0;background:#B80FB5"><p class="k">CHAIN 01 · #B80FB5</p><h3>Signals → Trade</h3><p class="d">Machine and app signals become orders automatically.</p></div>
-<div class="chain in" style="--i:1;background:#5B1A8C"><p class="k">CHAIN 02 · #5B1A8C</p><h3>Advises → Trade</h3><p class="d">A SEBI-registered advisor’s call, executed by every follower’s agent.</p></div>
-<div class="chain in" style="--i:2;background:#0B6C99"><p class="k">CHAIN 03 · #0B6C99</p><h3>Idea → Trade</h3><p class="d">Your own logic, built in Kasse Dots, run by an agent.</p></div>
-</div>
-<aside class="notes">Always write the chains with the arrow. Colours map one-to-one to chains and agent categories.</aside>
-</section></div></div>
-<div class="frame" data-id="products"><div class="stage"><section id="products" class="white">
-<p class="eyebrow">03 · PRODUCT FAMILY</p>
-<h2>One ecosystem, <span class="hl">four names.</span></h2>
-<div class="row" style="margin-top:72px">
-<div class="card in" style="--i:0"><p class="pill" style="align-self:flex-start;background:#F5EAF7;color:#6E0A6C">CLOUD</p><h3>Kasse Cloud</h3><p class="d">AI-powered trade ecosystem · web</p></div>
-<div class="card in" style="--i:1;background:#1E1428;border-color:#1E1428"><p class="pill" style="align-self:flex-start;background:#13202B;color:#BDEBFF">BUZ</p><h3 style="color:#FFFFFF">Kasse Buz</h3><p class="d" style="color:#D9CCDF">Trade Automation Framework · desktop</p></div>
-<div class="card in" style="--i:2;background:#B80FB5;border-color:#B80FB5"><p class="pill" style="align-self:flex-start;background:#FFE0A3;color:#3D2A00">PATENTED</p><h3 style="color:#FFFFFF">Kasse Dots</h3><p class="d" style="color:#FBE3FA">Advanced trade automation builder</p></div>
-<div class="card in" style="--i:3"><p class="pill" style="align-self:flex-start;background:#E6F5FC;color:#0B5A80">MARKETPLACE</p><h3>Agent Workplace</h3><p class="d">Trade Advise, Trade Signal and Trade Agents</p></div>
-</div>
-<p class="small" style="margin-top:40px">Each product keeps the Kasse prefix. Buz agents: Lead Buzz, Vendor Buzz, Trade Buzz, Go Buzz.</p>
-<aside class="notes">Confirm the patent status of Kasse Dots before external use.</aside>
-</section></div></div>
-<div class="frame" data-id="logo"><div class="stage"><section id="logo" class="light">
-<p class="eyebrow">04 · LOGO</p>
-<h2>Three versions. <span class="hl">One mark.</span></h2>
-<div class="row" style="margin-top:56px">
-<div class="grow in" style="--i:0;display:flex;flex-direction:column;gap:20px"><div style="height:400px;border-radius:28px;background:#FFFFFF;border:2px solid #EADFEE;display:flex;align-items:center;justify-content:center"><img src="assets/kasse-logo-full-colour.png" alt="Kasse full-colour logo" style="width:382px;height:160px;object-fit:contain"></div><h3>Full colour</h3><p class="small">White and light backgrounds.</p></div>
-<div class="grow in" style="--i:1;display:flex;flex-direction:column;gap:20px"><div style="height:400px;border-radius:28px;background:#140A1E;display:flex;align-items:center;justify-content:center"><img src="assets/kasse-logo-reverse.png" alt="Kasse reverse logo" style="width:382px;height:160px;object-fit:contain"></div><h3>Reverse</h3><p class="small">Dark backgrounds: nav, footer, hero.</p></div>
-<div class="grow in" style="--i:2;display:flex;flex-direction:column;gap:20px"><div style="height:400px;border-radius:28px;background:#1E1428;display:flex;align-items:center;justify-content:center"><div style="width:220px;height:220px;border-radius:52px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><img src="assets/kasse-k-mark.png" alt="Kasse K-mark" style="width:120px;height:140px;object-fit:contain"></div></div><h3>K-mark</h3><p class="small">App icons, favicons, hero centres.</p></div>
-</div>
-<aside class="notes">Use the supplied files only. Never retype the wordmark.</aside>
-</section></div></div>
-<div class="frame" data-id="logo-rules"><div class="stage"><section id="logo-rules" class="white">
-<p class="eyebrow">05 · LOGO RULES</p>
-<h2>Give it room. <span class="hl">Keep it intact.</span></h2>
-<div class="row" style="margin-top:56px;gap:56px">
-<div style="flex:1;display:flex;flex-direction:column;gap:28px">
-<div style="height:340px;border-radius:28px;background:#FBF8FC;border:2px dashed #C9A9D3;display:flex;align-items:center;justify-content:center"><div style="padding:48px;border:2px dashed #F27BEF;border-radius:12px;background:#FFFFFF"><img src="assets/kasse-logo-full-colour.png" alt="Kasse logo with clear space marked" style="width:310px;height:130px;object-fit:contain"></div></div>
-<p class="small"><b style="color:#1E1428">Clear space</b> = height of the magenta petal, on every side.</p>
-<p class="small"><b style="color:#1E1428">Minimum size</b> = 96 px wide on screen · 25 mm in print · K-mark 24 px.</p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:22px">
-<h3>Don’t</h3>
-<p><span class="dont">✕</span>  Recolour the mark or swap its petals</p>
-<p><span class="dont">✕</span>  Put full colour on dark or busy backgrounds</p>
-<p><span class="dont">✕</span>  Stretch, rotate, outline or add shadows</p>
-<p><span class="dont">✕</span>  Rebuild the wordmark in another font</p>
-<p><span class="dont">✕</span>  Place it on a magenta fill</p>
-</div>
-</div>
-<aside class="notes">The reverse version exists for dark backgrounds; use it instead of the full-colour logo there.</aside>
-</section></div></div>
-<div class="frame" data-id="palette"><div class="stage"><section id="palette" class="light">
-<p class="eyebrow">06 · BRAND PALETTE</p>
-<h2>Magenta on <span class="hl">deep night.</span></h2>
-<div class="row" style="margin-top:36px;gap:20px"><div class="sw in" style="--i:0"><div class="chip" style="height:120px;background:#B80FB5;"></div><div class="meta"><p class="nm">Kasse Magenta</p><p class="hx">#B80FB5</p><p class="use">Primary buttons, Signals → Trade</p></div></div><div class="sw in" style="--i:1"><div class="chip" style="height:120px;background:#F27BEF;"></div><div class="meta"><p class="nm">Glow Pink</p><p class="hx">#F27BEF</p><p class="use">Highlights and eyebrows on dark</p></div></div><div class="sw in" style="--i:2"><div class="chip" style="height:120px;background:#A30DA0;"></div><div class="meta"><p class="nm">Link Magenta</p><p class="hx">#A30DA0</p><p class="use">Links and eyebrows on light</p></div></div><div class="sw in" style="--i:3"><div class="chip" style="height:120px;background:#3FB8EE;"></div><div class="meta"><p class="nm">Logo Blue</p><p class="hx">#3FB8EE</p><p class="use">K-mark petal, glows, accents</p></div></div></div>
-<div class="row" style="margin-top:20px;gap:20px"><div class="sw in" style="--i:4"><div class="chip" style="height:120px;background:#140A1E;"></div><div class="meta"><p class="nm">Deep Night</p><p class="hx">#140A1E</p><p class="use">Hero, nav, footer, dark sections</p></div></div><div class="sw in" style="--i:5"><div class="chip" style="height:120px;background:#1E1428;"></div><div class="meta"><p class="nm">Aubergine</p><p class="hx">#1E1428</p><p class="use">Headings, body text, dark cards</p></div></div><div class="sw in" style="--i:6"><div class="chip" style="height:120px;background:#FBF8FC;border-bottom:2px solid #EADFEE;"></div><div class="meta"><p class="nm">Mist</p><p class="hx">#FBF8FC</p><p class="use">Default page background</p></div></div><div class="sw in" style="--i:7"><div class="chip" style="height:120px;background:#FFFFFF;border-bottom:2px solid #EADFEE;"></div><div class="meta"><p class="nm">White</p><p class="hx">#FFFFFF</p><p class="use">Cards, light sections</p></div></div></div>
-<aside class="notes">One magenta primary action per view. Alternate Mist, White and Deep Night sections.</aside>
-</section></div></div>
-<div class="frame" data-id="palette-system"><div class="stage"><section id="palette-system" class="dark">
-<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-7" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-7" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-7)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-7)"/></svg>
-<p class="eyebrow">07 · SUPPORTING COLOURS</p>
-<h2 style="color:#FFFFFF">Colour with <span class="hl">a job.</span></h2>
-<div class="row" style="margin-top:56px;gap:56px"><div class="in" style="--i:0;flex:1;display:flex;flex-direction:column;gap:22px"><h3 style="font-size:36px;color:#F27BEF">Value chains</h3><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#B80FB5;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Kasse Magenta</p><p class="mono" style="color:#BBAFC2">#B80FB5 · Signals</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#5B1A8C;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Advise Purple</p><p class="mono" style="color:#BBAFC2">#5B1A8C · Advises</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#0B6C99;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Idea Blue</p><p class="mono" style="color:#BBAFC2">#0B6C99 · Ideas · Buz</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#3A1258;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Deep Plum</p><p class="mono" style="color:#BBAFC2">#3A1258 · 4th tone</p></div></div></div><div class="in" style="--i:1;flex:1;display:flex;flex-direction:column;gap:22px"><h3 style="font-size:36px;color:#F27BEF">Neutrals</h3><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#54465E;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Body Grey</p><p class="mono" style="color:#BBAFC2">#54465E</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#6A5A74;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Muted Grey</p><p class="mono" style="color:#BBAFC2">#6A5A74</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#EADFEE;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Lilac Line</p><p class="mono" style="color:#BBAFC2">#EADFEE</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#F5EAF7;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Soft Lilac</p><p class="mono" style="color:#BBAFC2">#F5EAF7</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#D9CCDF;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Light on Dark</p><p class="mono" style="color:#BBAFC2">#D9CCDF</p></div></div></div><div class="in" style="--i:2;flex:1;display:flex;flex-direction:column;gap:24px"><h3 style="font-size:36px;color:#F27BEF">Status</h3>
-<p class="pill" style="align-self:flex-start;background:#E3F7EC;color:#14653A">LIVE · #14653A on #E3F7EC</p>
-<p class="pill" style="align-self:flex-start;background:#FFF1D1;color:#6B4A00">PAPER · SOON · #6B4A00</p>
-<p class="pill" style="align-self:flex-start;background:#FFE0A3;color:#3D2A00">PATENTED · #3D2A00</p>
-<p class="small" style="margin-top:12px">On dark, status text uses #7EE2A8 (live) and #FFE0A3 (paper). Body text on Deep Night is #D9CCDF, never magenta.</p>
-</div></div>
-<aside class="notes">Status always carries a word, never colour alone.</aside>
-</section></div></div>
-<div class="frame" data-id="type"><div class="stage"><section id="type" class="light">
-<p class="eyebrow">08 · TYPOGRAPHY</p>
-<h2>Anton shouts. <span class="hl">Inter explains.</span></h2>
-<div class="row" style="margin-top:56px">
-<div class="card in" style="--i:0;background:#140A1E;border-color:#140A1E"><p class="k" style="color:#BBAFC2">DISPLAY · ANTON 400</p><p style="font-family:'Anton',Impact,sans-serif;font-size:160px;line-height:1;color:#F27BEF">AA</p><p style="font-family:'Anton',Impact,sans-serif;font-size:40px;color:#FFFFFF;text-transform:uppercase">Your trade ecosystem.</p><p class="d" style="color:#D9CCDF">H1, section titles, card titles, big numbers. Uppercase, never fake-bold.</p></div>
-<div class="card in" style="--i:1"><p class="k">TEXT · INTER 400–700</p><p style="font-family:'Inter',Arial,sans-serif;font-size:160px;line-height:1;font-weight:700;color:#B80FB5">Aa</p><p style="font-size:32px;font-weight:600">Each agent includes paper trading.</p><p class="d">Body, buttons, navigation, chips. Sentence case.</p></div>
-<div class="card in" style="--i:2"><p class="k">LABELS · JETBRAINS MONO 500</p><p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:140px;line-height:1.1;color:#0B6C99">{}</p><p class="mono" style="font-size:28px">CHAIN 02 · ADVISES</p><p class="d">Kickers, step numbers, code and agent logs.</p></div>
-</div>
-<aside class="notes">Three families from Google Fonts. One highlight colour per heading.</aside>
-</section></div></div>
-<div class="frame" data-id="type-scale"><div class="stage"><section id="type-scale" class="white">
-<p class="eyebrow">09 · TYPE SCALE</p>
-<h2>Sizes that <span class="hl">carry the hierarchy.</span></h2>
-<div style="display:flex;flex-direction:column;gap:18px;margin-top:44px">
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">HERO H1 · 100–132</p><p style="font-family:'Anton',Impact,sans-serif;font-size:88px;line-height:1;text-transform:uppercase">Your trade ecosystem.</p></div>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">SECTION H2 · 52–60</p><p style="font-family:'Anton',Impact,sans-serif;font-size:56px;line-height:1;text-transform:uppercase">Trade together.</p></div>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">CARD TITLE · 24–34</p><p style="font-family:'Anton',Impact,sans-serif;font-size:34px;line-height:1;text-transform:uppercase">Kasse Buz</p></div>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">LEAD · INTER 18–20</p><p style="font-size:30px;color:#54465E">Kasse is your trade ecosystem.</p></div>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">BODY · INTER 15–17</p><p style="font-size:26px;color:#54465E">Each agent includes paper trading.</p></div>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">EYEBROW · INTER 700</p><p style="font-size:24px;font-weight:700;letter-spacing:3px;color:#A30DA0">THE KASSE ECOSYSTEM</p></div>
-<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">KICKER · MONO 11–13</p><p class="mono" style="color:#1E1428">CHAIN 02 · HUMAN EXPERTISE</p></div>
-</div>
-<p class="small" style="margin-top:36px">Web sizes in px. Mobile below 900 px: H1 54, H2 38.</p>
-<aside class="notes">Sizes shown are scaled for the slide; the labels give the web values.</aside>
-</section></div></div>
-<div class="frame" data-id="glass"><div class="stage"><section id="glass" class="dark">
-<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-10" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-10" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-10)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-10)"/></svg>
-<p class="eyebrow">10 · ICONS &amp; GLASS</p>
-<h2 style="color:#FFFFFF">Frosted glass <span class="hl">over colour.</span></h2>
-<div class="row" style="margin-top:56px;gap:64px">
-<div style="flex:1;display:flex;flex-direction:column;gap:22px">
-<p class="small"><b style="color:#FFFFFF">Icons</b> · line style, 24 px grid, 1.8–2 px stroke, round caps. White icon in a coloured 48 px tile on dark.</p>
-<p class="small"><b style="color:#FFFFFF">Glass</b> · white 8% fill, 1 px white 22% border, 18 px blur, inner highlight, soft drop shadow, 22–24 px radius.</p>
-<p class="small"><b style="color:#FFFFFF">Behind it</b> · one to three blurred glows: magenta, logo blue, violet #7B2FF2. Never glass on plain white.</p>
-<p class="small"><b style="color:#FFFFFF">Patterns</b> · 56 px grid at 5%, 28 px dot grid for Dots, animated dashed flow lines.</p>
-<p class="small"><b style="color:#FFFFFF">Motion</b> · float 8 px, pulsing status dots, slow carousels; off for reduced motion.</p>
-</div>
-<div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px"><div class="glass in" style="--i:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#E040DC;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Signals</p></div><div class="glass in" style="--i:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#9B6BF2;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Advises</p></div><div class="glass in" style="--i:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Ideas</p></div><div class="glass in" style="--i:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#E040DC;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">AI Agents</p></div><div class="glass in" style="--i:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#9B6BF2;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Community</p></div><div class="glass in" style="--i:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Kasse Dots</p></div></div>
-</div>
-<aside class="notes">The hero visual places seven glass tiles evenly around the Kasse card.</aside>
-</section></div></div>
-<div class="frame" data-id="components"><div class="stage"><section id="components" class="white">
-<p class="eyebrow">11 · UI COMPONENTS</p>
-<h2>Rounded, generous, <span class="hl">high contrast.</span></h2>
-<div class="row" style="margin-top:48px;gap:48px">
-<div style="flex:1;display:flex;flex-direction:column;gap:28px">
-<p class="k mono" style="color:#6A5A74">BUTTONS · 44–52 PX HIGH</p>
-<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><p class="btn" style="background:#B80FB5;color:#FFFFFF">Explore agents</p><p class="btn" style="border:2px solid #D9C6DF;color:#1E1428">See products</p><p style="font-size:28px;font-weight:700;color:#A30DA0">Learn more →</p></div>
-<div style="display:flex;gap:16px;align-items:center;padding:24px;border-radius:20px;background:#140A1E"><p class="btn" style="background:#FFFFFF;color:#140A1E">Discover Dots</p><p class="btn" style="border:2px solid #6C5A7A;color:#FFFFFF">Log in</p></div>
-<p class="k mono" style="color:#6A5A74;margin-top:12px">CHIPS &amp; BADGES</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><p class="pill" style="background:#E3F7EC;color:#14653A">LIVE</p><p class="pill" style="background:#FFF1D1;color:#6B4A00">SOON</p><p class="pill" style="background:#FFE0A3;color:#3D2A00">PATENTED</p><p class="pill" style="background:#F5EAF7;color:#6E0A6C">Multi-broker</p><p class="pill" style="background:#E6F5FC;color:#0B5A80">NSE</p></div>
-</div>
-<div style="flex:1;display:flex;gap:24px">
-<div style="flex:1;border-radius:24px;padding:32px;background:#5B1A8C;color:#FFFFFF;display:flex;flex-direction:column;gap:14px"><p class="mono" style="color:#EADCF7">CHAIN 02</p><h3 style="font-size:48px">Advises → Trade</h3><p style="font-size:24px">Advisor’s call → every follower executes</p><p style="margin-top:auto;font-size:24px;font-weight:700">Learn more →</p></div>
-<div style="flex:1;border-radius:24px;overflow:hidden;border:2px solid #EADFEE;display:flex;flex-direction:column"><div style="height:110px;background:#B80FB5;padding:18px;display:flex;justify-content:flex-end"><p style="font-size:24px;font-weight:700;background:#FFFFFF;color:#1E1428;padding:4px 12px;border-radius:8px;align-self:flex-start">TRADE SIGNAL</p></div><div style="padding:24px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:36px">BANKNIFTY Agent</h3><p style="font-size:24px;color:#6A5A74">Indices · NSE · India</p><p style="font-family:'Anton',Impact,sans-serif;font-size:36px">₹999</p><p class="btn" style="background:#B80FB5;color:#FFFFFF;text-align:center;padding:14px 20px;font-size:24px">Hire now</p></div></div>
-</div>
-</div>
-<aside class="notes">Content max width 1,240 px; radius 8–10 small, 16–20 medium, 24–32 large.</aside>
-</section></div></div>
-<div class="frame" data-id="voice"><div class="stage"><section id="voice" class="light">
-<p class="eyebrow">12 · VOICE &amp; TONE</p>
-<h2>A disciplined <span class="hl">trading partner.</span></h2>
-<div class="row" style="margin-top:44px;gap:24px">
-<div class="card in" style="--i:0;gap:12px"><p class="k" style="color:#14653A">WE ARE</p><p style="font-size:30px;font-weight:600">Confident and direct</p><p style="font-size:30px;font-weight:600">Disciplined and precise</p><p style="font-size:30px;font-weight:600">Empowering — you stay in control</p></div>
-<div class="card in" style="--i:1;gap:12px"><p class="k" style="color:#B3261E">WE ARE NOT</p><p style="font-size:30px;font-weight:600;color:#54465E">Boastful or salesy</p><p style="font-size:30px;font-weight:600;color:#54465E">Vague or jargon-heavy</p><p style="font-size:30px;font-weight:600;color:#54465E">Promising outcomes</p></div>
-</div>
-<p class="k mono" style="margin-top:40px;color:#6A5A74">MESSAGING PILLARS</p>
-<div class="row" style="margin-top:16px;gap:16px">
-<div class="card in" style="--i:2;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">01</p><h3 style="font-size:32px">One ecosystem</h3></div>
-<div class="card in" style="--i:3;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">02</p><h3 style="font-size:32px">Three ways in</h3></div>
-<div class="card in" style="--i:4;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">03</p><h3 style="font-size:32px">Build your own</h3></div>
-<div class="card in" style="--i:5;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">04</p><h3 style="font-size:32px">Control &amp; safety</h3></div>
-<div class="card in" style="--i:6;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">05</p><h3 style="font-size:32px">Grow together</h3></div>
-</div>
-<aside class="notes">Never hype. Lead with control and discipline.</aside>
-</section></div></div>
-<div class="frame" data-id="naming"><div class="stage"><section id="naming" class="white">
-<p class="eyebrow">13 · NAMING</p>
-<h2>Say it <span class="hl">the same way.</span></h2>
-<table class="tbl" style="margin-top:44px;font-size:28px">
-<tr><th style="width:55%;text-align:left">Write</th><th style="text-align:left">Not</th></tr>
-<tr><td>Kasse · Kasse Cloud · Kasse Buz · Kasse Dots</td><td style="color:#6A5A74">KASSE in body text, Kasse dots</td></tr>
-<tr><td>Lead Buzz · Vendor Buzz · Trade Buzz · Go Buzz</td><td style="color:#6A5A74">Lead Buz, lead buzz</td></tr>
-<tr><td>Signals → Trade · Advises → Trade · Idea → Trade</td><td style="color:#6A5A74">Signal to Trade, Ideas → Trade</td></tr>
-<tr><td>Trade Advise · Trade Signal · Trade Agents</td><td style="color:#6A5A74">Pre-configured or signal-trap agents</td></tr>
-<tr><td>Agent Workplace</td><td style="color:#6A5A74">Agent market place, agent store</td></tr>
-<tr><td>Dot · Dot Flow · Dot Builder · Dot Connect · Dot Debug</td><td style="color:#6A5A74">dot flow, DotFlow</td></tr>
-<tr><td>Trade Orchestration · Paper mode · Back testing</td><td style="color:#6A5A74">Trading bot, demo mode, simulation</td></tr>
-</table>
-<p class="small" style="margin-top:32px">Sentence case in body and buttons. “SEBI-registered” with a hyphen. In sentences say “trade advice”.</p>
-<aside class="notes">Product and category names are fixed. Use them exactly.</aside>
-</section></div></div>
-<div class="frame" data-id="compliance"><div class="stage"><section id="compliance" class="dark">
-<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-14" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-14" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-14)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-14)"/></svg>
-<p class="eyebrow">14 · COMPLIANCE &amp; ACCESS</p>
-<h2 style="color:#FFFFFF">Truthful about risk. <span class="hl">Readable by all.</span></h2>
-<div class="row" style="margin-top:52px;gap:40px">
-<div class="card in" style="--i:0;gap:14px"><h3 style="color:#FFFFFF">Never</h3><p class="d">Promise returns, profit percentages or “low risk”</p><p class="d">Show sample agents or chats without “Sample” or “Illustrative”</p><p class="d">Say “Patented” unless granted [confirm status]</p></div>
-<div class="card in" style="--i:1;gap:14px"><h3 style="color:#FFFFFF">Always</h3><p class="d">Text contrast 4.5:1 (3:1 at 24 px+)</p><p class="d">A word with every status colour</p><p class="d">44 px tap targets and labelled icons</p></div>
-</div>
-<p class="small in" style="--i:2;margin-top:36px;padding:22px 28px;border-radius:18px;border:2px solid #3A2A48">Footer disclaimer: Kasse is a technology platform, not a broker or financial intermediary. Outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss.</p>
-<aside class="notes">The disclaimer goes on every page and in all product collateral.</aside>
-</section></div></div>
-<div class="frame" data-id="close"><div class="stage"><section id="close" class="accent">
-<div style="align-self:flex-start;padding:24px 32px;border-radius:24px;background:#FFFFFF"><img src="assets/kasse-logo-full-colour.png" alt="Kasse logo" style="width:262px;height:110px;object-fit:contain"></div>
-<div style="flex:1"></div>
-<p class="eyebrow in" style="--i:0">KASSE · A PRODUCT OF ZIO BUSINESSES</p>
-<h1 class="in" style="--i:1;margin-top:24px;color:#FFFFFF">Plan your trade.<br>Trade your plan.</h1>
-<p class="lead in" style="--i:2;color:#FBE3FA">Questions about the brand: info@zio.org.in · +91 97399 14012</p>
-<aside class="notes">Close on the tagline.</aside>
-</section></div></div>
-</main>
-<script>
-const frames=[...document.querySelectorAll('.frame')];
-const fit=()=>frames.forEach(f=>{f.firstElementChild.style.transform='scale('+(f.clientWidth/1920)+')'});
-addEventListener('resize',fit);fit();
-const cur=()=>{let b=0,d=1e9;frames.forEach((f,i)=>{const t=Math.abs(f.getBoundingClientRect().top);if(t<d){d=t;b=i}});return b};
-addEventListener('keydown',e=>{const k=e.key;let i=null;
- if(['ArrowRight','ArrowDown','PageDown',' '].includes(k))i=Math.min(cur()+1,frames.length-1);
- if(['ArrowLeft','ArrowUp','PageUp'].includes(k))i=Math.max(cur()-1,0);
- if(i!==null){e.preventDefault();frames[i].scrollIntoView({behavior:'smooth'})}});
+</template>
+<div id="dc-root"></div>
+<script id="dc-logic" type="text/plain">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { chain: 0 }; }
+  renderVals() {
+    const P = '#B80FB5', V = '#5B1A8C', B = '#0B6C99';
+    const chains = [
+      { num: '01', title: 'Signals → Trade', summary: 'Machine & app signals → automatic orders', color: P, light: '#F7B6F5',
+        kicker: 'CHAIN 01 · MACHINE & APP SIGNALS',
+        headline: 'Signals fire. Agents trade.',
+        body: 'Machine-generated signals from charting alerts, scanners, indicator engines, algo and AI models, and signal apps are trapped the moment they fire — then turned into checked orders automatically.',
+        sourcesLabel: 'SIGNAL SOURCES',
+        sources: ['Charting alerts', 'Webhooks', 'Scanners & screeners', 'Indicator engines', 'Algo / AI models', 'Signal apps & bots', 'Telegram channels'],
+        steps: [
+          { n: '1', t: 'Signal fires', d: 'An app, alert or model emits a buy/sell signal.' },
+          { n: '2', t: 'Trapped', d: 'A Signal Trap agent captures it from the webhook or channel.' },
+          { n: '3', t: 'Parsed & validated', d: 'Side, asset, entry, stop-loss and target are read and checked.' },
+          { n: '4', t: 'Rule check', d: 'Allowed assets, broker, position size, paper or live.' },
+          { n: '5', t: 'Executed & logged', d: 'Order routed to your broker; visible in Orchestration.' }
+        ],
+        sample: 'POST /trap  {"side":"BUY","symbol":"[Asset]","entry":"[price]","sl":"[price]","tgt":"[price]"}',
+        poweredBy: 'Signal Trap agents · Lead Buzz' },
+      { num: '02', title: 'Advises → Trade', summary: 'Advisor’s call → every follower executes', color: V, light: '#D7B8F5',
+        kicker: 'CHAIN 02 · HUMAN EXPERTISE',
+        headline: 'One advisor. Every follower executes.',
+        body: 'SEBI-registered advisors publish trade advice once. Each subscribed or referred user’s agent executes it on their own broker — privately — and the trade log flows back to both panels.',
+        sourcesLabel: 'ADVICE CHANNELS',
+        sources: ['Vendor Panel', 'Buz Messenger', 'Telegram', 'WhatsApp', 'Referral links'],
+        steps: [
+          { n: '1', t: 'Advisor creates', d: 'Trade advice written in the Vendor Panel.' },
+          { n: '2', t: 'Shared', d: 'Sent to Buz Messenger, Telegram or WhatsApp.' },
+          { n: '3', t: 'Received privately', d: 'Members stay invisible to one another.' },
+          { n: '4', t: 'Executed', d: 'Each user’s agent trades on their own broker.' },
+          { n: '5', t: 'Tracked', d: 'Logs return to user and advisor panels.' }
+        ],
+        sample: 'BUY [Asset] · Entry [price] · Stop-loss [price] · Target [price]',
+        poweredBy: 'Vendor Buzz · Referrals' },
+      { num: '03', title: 'Idea → Trade', summary: 'Your logic in Dots → an agent runs it', color: B, light: '#9EDDF8',
+        kicker: 'CHAIN 03 · YOUR OWN LOGIC',
+        headline: 'Draw your idea. Run your strategy.',
+        body: 'Turn your own trading logic into a working flow on the Kasse Dots canvas — no code — then debug it, paper trade it, and bind it to an agent or your AI assistant.',
+        sourcesLabel: 'BUILD WITH',
+        sources: ['Candles', 'Indicators', 'Chart patterns', 'Math & values', 'LLMs / AI', 'Approvals', 'Your own dots'],
+        steps: [
+          { n: '1', t: 'Build', d: 'Place dots on the canvas.' },
+          { n: '2', t: 'Connect', d: 'Wire them into a Dot Flow.' },
+          { n: '3', t: 'Debug', d: 'Inspect every dot’s input and output in test mode.' },
+          { n: '4', t: 'Approve', d: 'Order-capable outputs sit behind an approval dot.' },
+          { n: '5', t: 'Run', d: 'On a Kasse agent, or via MCP from Claude, ChatGPT or TAG AI.' }
+        ],
+        sample: 'Candles → RSI(14) → Value < 30 → Approval → Trade advise',
+        poweredBy: 'Kasse Dots · Trade Buzz · Go Buzz' }
+    ];
+    const brokers = Array.from({ length: 12 }, (_, i) => ({ i: 'B' + (i + 1), n: '[Broker ' + (i + 1) + ']', bg: ['#B80FB5', '#5B1A8C', '#0B6C99', '#3A1258'][i % 4] }));
+    const T = (icon, name, cat, bg, fg) => ({ icon, name, cat, bg, fg });
+    const tools = [
+      T('TG', 'Telegram', 'Signals & advice', '#DDF2FC', '#0B5A80'),
+      T('WA', 'WhatsApp', 'Signals & advice', '#E3F7EC', '#14653A'),
+      T('BM', 'Buz Messenger', 'Advice delivery', '#FBE3FA', '#7A0878'),
+      T('WH', 'Webhooks', 'Machine signals', '#EEE5F7', '#4A1574'),
+      T('TV', 'TradingView', 'Charts & alerts', '#F0ECF2', '#1E1428'),
+      T('SC', 'Scanners', 'Machine signals', '#FFF1D1', '#6B4A00'),
+      T('CL', 'Claude', 'AI via MCP', '#FBE8DD', '#8A3A12'),
+      T('GPT', 'ChatGPT', 'AI via MCP', '#E3F7EC', '#14653A'),
+      T('MCP', 'Dots MCP server', 'AI assistants', '#FBE3FA', '#7A0878'),
+      T('TAG', 'TAG AI', 'AI agents', '#DDF2FC', '#0B5A80'),
+      T('API', 'Custom APIs', 'Dot Builder', '#EEE5F7', '#4A1574'),
+      T('RSS', 'News & data feeds', 'Market data', '#FFF1D1', '#6B4A00')
+    ];
+    const sel = this.state.chain;
+    const hrefs = ['signals-to-trade.html', 'advises-to-trade.html', 'idea-to-trade.html'];
+    const chainTabs = chains.map((c, i) => ({
+      num: c.num, title: c.title, summary: c.summary, href: hrefs[i],
+      style: 'display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:200px;padding:26px;border-radius:22px;text-decoration:none;color:#FFFFFF;background:' + c.color + ';'
+    }));
+    const chip = (k) => ({
+      s: { label: 'Signals → Trade', bg: '#FBE3FA', fg: '#7A0878' },
+      a: { label: 'Advises → Trade', bg: '#EEE5F7', fg: '#4A1574' },
+      i: { label: 'Idea → Trade', bg: '#DDF2FC', fg: '#0B5A80' }
+    })[k];
+    return {
+      assets: ['Stocks', 'Options', 'Futures', 'Indices', 'Commodities', 'Forex', 'Crypto'],
+      heroInputs: [
+        { name: 'Signals', from: 'Apps · alerts · AI models' },
+        { name: 'Advises', from: 'SEBI-registered advisors' },
+        { name: 'Ideas', from: 'Your logic in Kasse Dots' }
+      ],
+      heroLog: [
+        { text: 'webhook · BUY [Asset] @ [price]', tag: 'trapped', style: 'color:#7EE2A8' },
+        { text: 'rules · asset ✓ broker ✓ size ✓', tag: 'checked', style: 'color:#FFE0A3' },
+        { text: 'route → Broker A · paper', tag: 'executed', style: 'color:#BDEBFF' },
+        { text: 'orchestration · 1 view, all brokers', tag: 'logged', style: 'color:#F7B6F5' }
+      ],
+      marquee: ['Signal Traps', 'Trade Orchestration', 'Multi-broker', 'Paper trading', 'Telegram', 'WhatsApp', 'Webhooks', 'TradingView charts', 'Kasse Dots', 'MCP · Claude · ChatGPT', 'TAG AI', 'AI Prediction',
+                'Signal Traps', 'Trade Orchestration', 'Multi-broker', 'Paper trading', 'Telegram', 'WhatsApp', 'Webhooks', 'TradingView charts', 'Kasse Dots', 'MCP · Claude · ChatGPT', 'TAG AI', 'AI Prediction'],
+      chainTabs,
+      solutions: [
+        { href: 'cloud.html', kicker: 'WEB · ECOSYSTEM', badge: 'CLOUD', name: 'Kasse Cloud', desc: 'The AI-powered financial ecosystem in your browser — agents, advisor, marketplace, learning and community.',
+          points: ['Agent Workplace & Marketplace', 'AI Advisor insights', 'Trade Orchestration across brokers', 'Learning Hub, Community, Magazine'],
+          chains: [chip('s'), chip('a'), chip('i')],
+          cardStyle: 'background:#FFFFFF;border:1px solid #EADFEE;border-radius:26px;padding:32px;display:flex;flex-direction:column;color:#1E1428',
+          muted: '#54465E', rule: '#EADFEE', link: '#A30DA0', badgeBg: '#F5EAF7', badgeFg: '#6E0A6C' },
+        { href: 'buz.html', kicker: 'DESKTOP · AUTOMATION', badge: 'BUZ', name: 'Kasse Buz', desc: 'The Trade Automation Framework on your desktop — a team of Buz agents, each with one job, running round the clock.',
+          points: ['Lead Buzz & Vendor Buzz — live', 'Trade Buzz & Go Buzz — coming soon', 'Leads → Strategy → Execution → Monitoring', 'Paper trading at every stage'],
+          chains: [chip('s'), chip('a')],
+          cardStyle: 'background:#1E1428;border:1px solid #1E1428;border-radius:26px;padding:32px;display:flex;flex-direction:column;color:#FFFFFF',
+          muted: '#D9CCDF', rule: 'rgba(255,255,255,0.14)', link: '#F7B6F5', badgeBg: 'rgba(63,184,238,0.18)', badgeFg: '#BDEBFF' },
+        { href: 'dots.html', kicker: 'BUILDER · PATENTED', badge: 'DOTS', name: 'Kasse Dots', desc: 'The visual, low-code trade automation builder. Connect dots into a flow, debug it, then run it anywhere.',
+          points: ['Dot · Flow · Builder · Connect · Debug', 'Test mode by default, approvals first', 'Dots MCP server for Claude & ChatGPT', 'Flows as tools on TAG AI'],
+          chains: [chip('i'), chip('s')],
+          cardStyle: 'background:#FFFFFF;border:2px solid #B80FB5;border-radius:26px;padding:32px;display:flex;flex-direction:column;color:#1E1428',
+          muted: '#54465E', rule: '#EADFEE', link: '#A30DA0', badgeBg: '#FFE0A3', badgeFg: '#3D2A00' }
+      ],
+      agents: [
+        { name: 'NIFTY 50 Options – Basic', desc: 'NIFTY 50 options trading agent', type: 'TRADE AGENT', tags: ['Trading', 'NIFTY 50', 'Paper'], price: '₹1,499', band: '#5B1A8C' },
+        { name: 'BANKNIFTY Agent', desc: 'Traps BANKNIFTY signals from Telegram', type: 'TRADE SIGNAL', tags: ['Signal scraping', 'BANKNIFTY', 'NSE'], price: '₹999', band: '#B80FB5' },
+        { name: 'NIFTY 50 Agent', desc: 'Traps NIFTY 50 signals from Telegram', type: 'TRADE SIGNAL', tags: ['Indices', 'NIFTY 50', 'NSE'], price: '₹999', band: '#B80FB5' },
+        { name: 'SENSEX Options – Basic', desc: 'SENSEX options trading agent', type: 'TRADE AGENT', tags: ['Trading', 'SENSEX', 'BSE'], price: '₹1,499', band: '#3A1258' }
+      ],
+      dots: [
+        { k: 'CANDLES', t: 'NIFTY 50 · 15m', o: 'out → ohlc[]', bg: '#2A1838', border: 'rgba(242,123,239,0.5)', kicker: '#F7B6F5', line: true },
+        { k: 'INDICATOR', t: 'RSI (14)', o: 'out → 28.4', bg: '#2A1838', border: 'rgba(242,123,239,0.5)', kicker: '#F7B6F5', line: true },
+        { k: 'VALUES', t: 'RSI < 30', o: 'out → true', bg: '#13202B', border: 'rgba(63,184,238,0.5)', kicker: '#9EDDF8', line: true },
+        { k: 'LLM / AI', t: 'News context', o: 'out → neutral', bg: '#13202B', border: 'rgba(63,184,238,0.5)', kicker: '#9EDDF8', line: true },
+        { k: 'APPROVAL', t: 'Human check', o: 'waiting…', bg: '#2A2311', border: 'rgba(255,214,120,0.55)', kicker: '#FFE0A3', line: true },
+        { k: 'OUTPUT', t: 'Trade advise', o: '→ Kasse Agent', bg: '#B80FB5', border: '#B80FB5', kicker: '#FBE3FA', line: false }
+      ],
+      dotParts: [
+        { t: 'Dot', d: 'One input, one job, one output.' },
+        { t: 'Dot Flow', d: 'The canvas — your strategy at a glance.' },
+        { t: 'Dot Builder', d: 'Turn an API or your code into a dot.' },
+        { t: 'Dot Connect', d: 'Link to a Kasse agent, Claude or ChatGPT.' },
+        { t: 'Dot Debug', d: 'Inspect every step before going live.' }
+      ],
+      brokersA: [...brokers.slice(0, 6), ...brokers.slice(0, 6)],
+      brokersB: [...brokers.slice(6), ...brokers.slice(6)],
+      toolsA: [...tools.slice(0, 6), ...tools.slice(0, 6)],
+      toolsB: [...tools.slice(6), ...tools.slice(6)],
+      eco: [
+        { t: 'AI Advisor', d: 'Intelligent insights for trading and investing.', s: '2027', bg: '#F0ECF2', fg: '#3A2E42' },
+        { t: 'Marketplace', d: 'Agents, tools, strategies and financial products.', s: '2027', bg: '#F0ECF2', fg: '#3A2E42' },
+        { t: 'Learning Hub', d: 'An academy to build skills and confidence.', s: '2027', bg: '#F0ECF2', fg: '#3A2E42' },
+        { t: 'Community', d: 'Turn shared insights into opportunities.', s: 'MVP READY', bg: '#E3F7EC', fg: '#14653A' },
+        { t: 'Magazine', d: 'Curated news, expert insights and blogs.', s: '2027', bg: '#F0ECF2', fg: '#3A2E42' },
+        { t: 'Events', d: 'Online and offline meetups for traders.', s: '2027', bg: '#F0ECF2', fg: '#3A2E42' }
+      ],
+      guards: [
+        { t: 'Paper trade first', d: 'Simulated orders before any live account.' },
+        { t: 'Approvals first', d: 'Going live is always a deliberate step.' },
+        { t: 'Keys stay private', d: 'Encrypted; never shown to AI assistants.' },
+        { t: 'Your account, your money', d: 'Orders go through your own broker.' }
+      ],
+      plans: [
+        { n: 'Lead Buzz', p: 'US$29', f: '1 channel · 1 asset · 1 broker · paper trading', s: 'LIVE', sbg: '#E3F7EC', sfg: '#14653A', style: 'padding:26px;border-radius:20px;border:2px solid #B80FB5;background:#FFFFFF' },
+        { n: 'Vendor Buzz', p: 'US$29', f: '1 asset · 1 direct lead · 1 broker · paper trading', s: 'LIVE', sbg: '#E3F7EC', sfg: '#14653A', style: 'padding:26px;border-radius:20px;border:1px solid #EADFEE;background:#FFFFFF' },
+        { n: 'Trade Buzz', p: 'US$39', f: '1 strategy · 1 asset · 1 broker · paper trading', s: 'SOON', sbg: '#FFF1D1', sfg: '#6B4A00', style: 'padding:26px;border-radius:20px;border:1px solid #EADFEE;background:#FBF8FC' },
+        { n: 'Go Buzz', p: 'US$49', f: '1 expert strategy · 1 asset · 1 broker · paper trading', s: 'SOON', sbg: '#FFF1D1', sfg: '#6B4A00', style: 'padding:26px;border-radius:20px;border:1px solid #EADFEE;background:#FBF8FC' }
+      ]
+    };
+  }
+}
 </script>
+<script src="assets/dc-lite.js"></script>
 </body>
 </html>
