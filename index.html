@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse Brand Guidelines</title>
+<meta name="description" content="How Kasse looks, sounds and behaves: logo, palette, type, motifs, components and voice.">
+<link rel="icon" type="image/png" href="assets/kasse-k-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--magenta:#B80FB5;--pink:#F27BEF;--link:#A30DA0;--blue:#3FB8EE;--night:#140A1E;--aub:#1E1428;--mist:#FBF8FC;--purple:#5B1A8C;--ideablue:#0B6C99;--plum:#3A1258;--body:#54465E;--muted:#6A5A74;--line:#EADFEE;--lilac:#F5EAF7;--ondark:#D9CCDF;--mutedark:#BBAFC2}
+body{font-family:'Inter',Arial,sans-serif;color:#1E1428}
+section{padding:128px;box-sizing:border-box;background:#FBF8FC;color:#1E1428;display:flex;flex-direction:column}
+section.dark{background:#140A1E;color:#F6EEF8}
+section.white{background:#FFFFFF}
+section.accent{background:#B80FB5;color:#FFFFFF}
+.backdrop{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.eyebrow{font-family:'Inter',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:3px;color:#A30DA0;margin:0}
+.dark .eyebrow{color:#F27BEF}
+.accent .eyebrow{color:#FBE3FA}
+h1,h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;letter-spacing:1px}
+h1{font-size:140px;line-height:0.95}
+h2{font-size:88px;line-height:1;margin-top:20px}
+h3{font-size:40px;line-height:1.05}
+.hl{color:#B80FB5}
+.dark .hl{color:#F27BEF}
+p{margin:0;font-size:28px;line-height:1.45}
+.lead{font-size:32px;line-height:1.45;color:#54465E;margin-top:24px;max-width:1300px}
+.dark .lead{color:#D9CCDF}
+.small{font-size:24px;line-height:1.45;color:#54465E}
+.dark .small{color:#D9CCDF}
+.mono{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;letter-spacing:1px}
+.row{display:flex;gap:32px;margin-top:56px}
+.grow{flex:1}
+.card{flex:1;background:#FFFFFF;border:2px solid #EADFEE;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.dark .card{background:#1E1229;border:2px solid #3A2A48}
+.card .k{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#6A5A74}
+.dark .card .k{color:#BBAFC2}
+.card .d{font-size:26px;line-height:1.45;color:#54465E}
+.dark .card .d{color:#D9CCDF}
+.chain{flex:1;border-radius:28px;padding:44px;color:#FFFFFF;display:flex;flex-direction:column;gap:18px}
+.chain .k{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#FBE3FA}
+.chain h3{font-size:56px;color:#FFFFFF}
+.chain .d{font-size:28px;line-height:1.45;color:#FFFFFF}
+.sw{flex:1;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:2px solid #EADFEE;background:#FFFFFF}
+.sw .chip{height:230px}
+.sw .meta{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.sw .nm{font-size:26px;font-weight:700;color:#1E1428}
+.sw .hx{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#54465E}
+.sw .use{font-size:24px;line-height:1.35;color:#6A5A74}
+.pill{font-size:24px;font-weight:700;padding:12px 22px;border-radius:999px;margin:0}
+.btn{font-size:28px;font-weight:700;padding:20px 34px;border-radius:14px;margin:0}
+.glass{background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.24);border-radius:32px;box-shadow:0 24px 48px rgba(0,0,0,0.35)}
+.tbl{font-size:26px;color:#1E1428;width:100%}
+.dark .tbl{color:#F6EEF8}
+.do{color:#14653A;font-weight:700}
+.dont{color:#B3261E;font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.in{animation:rise 600ms ease-out both;animation-delay:calc(var(--i) * 120ms)}
+
+/* ---- static viewer ---- */
+html,body{margin:0;background:#0C0612}
+main{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 64px}
+.frame{width:100%;max-width:1600px;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);scroll-margin-top:24px}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.stage>section{position:relative;width:1920px;height:1080px;overflow:hidden}
+.stage>section>*{position:relative}
+.stage>section>.backdrop{position:absolute}
+.notes{display:none}
+.tbl th,.tbl td{padding:14px 0;border-bottom:2px solid #EADFEE}
+.tbl{border-collapse:collapse}
+@media (prefers-reduced-motion:reduce){.in{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="frame" data-id="cover"><div class="stage"><section id="cover" class="dark" data-transition="fade">
+<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-0" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-0" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-0)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-0)"/></svg>
+<img src="assets/kasse-logo-reverse.png" alt="Kasse logo" style="width:286px;height:120px;object-fit:contain">
+<div style="flex:1"></div>
+<p class="eyebrow in" style="--i:0">BRAND GUIDELINES · 2026</p>
+<h1 class="in" style="--i:1;margin-top:24px;color:#FFFFFF">Plan your trade.<br><span class="hl">Trade your plan.</span></h1>
+<p class="lead in" style="--i:2;max-width:1100px">How Kasse looks, sounds and behaves — logo, palette, type, motifs, components and voice for the AI-powered trade ecosystem.</p>
+<div class="in" style="--i:3;display:flex;gap:16px;margin-top:48px">
+<div style="width:72px;height:72px;border-radius:36px;background:#B80FB5"></div>
+<div style="width:72px;height:72px;border-radius:36px;background:#F27BEF"></div>
+<div style="width:72px;height:72px;border-radius:36px;background:#3FB8EE"></div>
+<div style="width:72px;height:72px;border-radius:36px;background:#5B1A8C"></div>
+<div style="width:72px;height:72px;border-radius:36px;background:#0B6C99"></div>
+<div style="width:72px;height:72px;border-radius:36px;background:#FBF8FC"></div>
+</div>
+<aside class="notes">Kasse brand guidelines. Built from the live landing-page system.</aside>
+</section></div></div>
+<div class="frame" data-id="essence"><div class="stage"><section id="essence" class="light">
+<p class="eyebrow">01 · BRAND ESSENCE</p>
+<h2>The register of <span class="hl">every trade</span> you make.</h2>
+<p class="lead">Kasse is an AI-powered trade ecosystem: Trade Orchestration plus a Trade Automation Framework. Every signal, advice and idea becomes a disciplined, executed trade.</p>
+<div class="row">
+<div class="card in" style="--i:0"><p class="k">THE NAME</p><h3>Kasse</h3><p class="d">German for “cash register.” Written Kasse in text; KASSE only in the wordmark and Anton headings.</p></div>
+<div class="card in" style="--i:1"><p class="k">THE TAGLINE</p><h3>Plan your trade. Trade your plan.</h3><p class="d">Used on covers, CTAs and closing moments.</p></div>
+<div class="card in" style="--i:2"><p class="k">THE PROMISE</p><h3>You stay in control.</h3><p class="d">Paper first, approvals first, your own broker account.</p></div>
+</div>
+<aside class="notes">Lead with the name meaning and the tagline. The promise is what every screen must protect.</aside>
+</section></div></div>
+<div class="frame" data-id="chains"><div class="stage"><section id="chains" class="dark">
+<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-2)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-2)"/></svg>
+<p class="eyebrow">02 · THREE VALUE CHAINS</p>
+<h2 style="color:#FFFFFF">Three ways <span class="hl">into a trade.</span></h2>
+<p class="lead">Each chain has its own colour, used on its cards, agent bands and pages.</p>
+<div class="row" style="margin-top:64px">
+<div class="chain in" style="--i:0;background:#B80FB5"><p class="k">CHAIN 01 · #B80FB5</p><h3>Signals → Trade</h3><p class="d">Machine and app signals become orders automatically.</p></div>
+<div class="chain in" style="--i:1;background:#5B1A8C"><p class="k">CHAIN 02 · #5B1A8C</p><h3>Advises → Trade</h3><p class="d">A SEBI-registered advisor’s call, executed by every follower’s agent.</p></div>
+<div class="chain in" style="--i:2;background:#0B6C99"><p class="k">CHAIN 03 · #0B6C99</p><h3>Idea → Trade</h3><p class="d">Your own logic, built in Kasse Dots, run by an agent.</p></div>
+</div>
+<aside class="notes">Always write the chains with the arrow. Colours map one-to-one to chains and agent categories.</aside>
+</section></div></div>
+<div class="frame" data-id="products"><div class="stage"><section id="products" class="white">
+<p class="eyebrow">03 · PRODUCT FAMILY</p>
+<h2>One ecosystem, <span class="hl">four names.</span></h2>
+<div class="row" style="margin-top:72px">
+<div class="card in" style="--i:0"><p class="pill" style="align-self:flex-start;background:#F5EAF7;color:#6E0A6C">CLOUD</p><h3>Kasse Cloud</h3><p class="d">AI-powered trade ecosystem · web</p></div>
+<div class="card in" style="--i:1;background:#1E1428;border-color:#1E1428"><p class="pill" style="align-self:flex-start;background:#13202B;color:#BDEBFF">BUZ</p><h3 style="color:#FFFFFF">Kasse Buz</h3><p class="d" style="color:#D9CCDF">Trade Automation Framework · desktop</p></div>
+<div class="card in" style="--i:2;background:#B80FB5;border-color:#B80FB5"><p class="pill" style="align-self:flex-start;background:#FFE0A3;color:#3D2A00">PATENTED</p><h3 style="color:#FFFFFF">Kasse Dots</h3><p class="d" style="color:#FBE3FA">Advanced trade automation builder</p></div>
+<div class="card in" style="--i:3"><p class="pill" style="align-self:flex-start;background:#E6F5FC;color:#0B5A80">MARKETPLACE</p><h3>Agent Workplace</h3><p class="d">Trade Advise, Trade Signal and Trade Agents</p></div>
+</div>
+<p class="small" style="margin-top:40px">Each product keeps the Kasse prefix. Buz agents: Lead Buzz, Vendor Buzz, Trade Buzz, Go Buzz.</p>
+<aside class="notes">Confirm the patent status of Kasse Dots before external use.</aside>
+</section></div></div>
+<div class="frame" data-id="logo"><div class="stage"><section id="logo" class="light">
+<p class="eyebrow">04 · LOGO</p>
+<h2>Three versions. <span class="hl">One mark.</span></h2>
+<div class="row" style="margin-top:56px">
+<div class="grow in" style="--i:0;display:flex;flex-direction:column;gap:20px"><div style="height:400px;border-radius:28px;background:#FFFFFF;border:2px solid #EADFEE;display:flex;align-items:center;justify-content:center"><img src="assets/kasse-logo-full-colour.png" alt="Kasse full-colour logo" style="width:382px;height:160px;object-fit:contain"></div><h3>Full colour</h3><p class="small">White and light backgrounds.</p></div>
+<div class="grow in" style="--i:1;display:flex;flex-direction:column;gap:20px"><div style="height:400px;border-radius:28px;background:#140A1E;display:flex;align-items:center;justify-content:center"><img src="assets/kasse-logo-reverse.png" alt="Kasse reverse logo" style="width:382px;height:160px;object-fit:contain"></div><h3>Reverse</h3><p class="small">Dark backgrounds: nav, footer, hero.</p></div>
+<div class="grow in" style="--i:2;display:flex;flex-direction:column;gap:20px"><div style="height:400px;border-radius:28px;background:#1E1428;display:flex;align-items:center;justify-content:center"><div style="width:220px;height:220px;border-radius:52px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><img src="assets/kasse-k-mark.png" alt="Kasse K-mark" style="width:120px;height:140px;object-fit:contain"></div></div><h3>K-mark</h3><p class="small">App icons, favicons, hero centres.</p></div>
+</div>
+<aside class="notes">Use the supplied files only. Never retype the wordmark.</aside>
+</section></div></div>
+<div class="frame" data-id="logo-rules"><div class="stage"><section id="logo-rules" class="white">
+<p class="eyebrow">05 · LOGO RULES</p>
+<h2>Give it room. <span class="hl">Keep it intact.</span></h2>
+<div class="row" style="margin-top:56px;gap:56px">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div style="height:340px;border-radius:28px;background:#FBF8FC;border:2px dashed #C9A9D3;display:flex;align-items:center;justify-content:center"><div style="padding:48px;border:2px dashed #F27BEF;border-radius:12px;background:#FFFFFF"><img src="assets/kasse-logo-full-colour.png" alt="Kasse logo with clear space marked" style="width:310px;height:130px;object-fit:contain"></div></div>
+<p class="small"><b style="color:#1E1428">Clear space</b> = height of the magenta petal, on every side.</p>
+<p class="small"><b style="color:#1E1428">Minimum size</b> = 96 px wide on screen · 25 mm in print · K-mark 24 px.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<h3>Don’t</h3>
+<p><span class="dont">✕</span>  Recolour the mark or swap its petals</p>
+<p><span class="dont">✕</span>  Put full colour on dark or busy backgrounds</p>
+<p><span class="dont">✕</span>  Stretch, rotate, outline or add shadows</p>
+<p><span class="dont">✕</span>  Rebuild the wordmark in another font</p>
+<p><span class="dont">✕</span>  Place it on a magenta fill</p>
+</div>
+</div>
+<aside class="notes">The reverse version exists for dark backgrounds; use it instead of the full-colour logo there.</aside>
+</section></div></div>
+<div class="frame" data-id="palette"><div class="stage"><section id="palette" class="light">
+<p class="eyebrow">06 · BRAND PALETTE</p>
+<h2>Magenta on <span class="hl">deep night.</span></h2>
+<div class="row" style="margin-top:36px;gap:20px"><div class="sw in" style="--i:0"><div class="chip" style="height:120px;background:#B80FB5;"></div><div class="meta"><p class="nm">Kasse Magenta</p><p class="hx">#B80FB5</p><p class="use">Primary buttons, Signals → Trade</p></div></div><div class="sw in" style="--i:1"><div class="chip" style="height:120px;background:#F27BEF;"></div><div class="meta"><p class="nm">Glow Pink</p><p class="hx">#F27BEF</p><p class="use">Highlights and eyebrows on dark</p></div></div><div class="sw in" style="--i:2"><div class="chip" style="height:120px;background:#A30DA0;"></div><div class="meta"><p class="nm">Link Magenta</p><p class="hx">#A30DA0</p><p class="use">Links and eyebrows on light</p></div></div><div class="sw in" style="--i:3"><div class="chip" style="height:120px;background:#3FB8EE;"></div><div class="meta"><p class="nm">Logo Blue</p><p class="hx">#3FB8EE</p><p class="use">K-mark petal, glows, accents</p></div></div></div>
+<div class="row" style="margin-top:20px;gap:20px"><div class="sw in" style="--i:4"><div class="chip" style="height:120px;background:#140A1E;"></div><div class="meta"><p class="nm">Deep Night</p><p class="hx">#140A1E</p><p class="use">Hero, nav, footer, dark sections</p></div></div><div class="sw in" style="--i:5"><div class="chip" style="height:120px;background:#1E1428;"></div><div class="meta"><p class="nm">Aubergine</p><p class="hx">#1E1428</p><p class="use">Headings, body text, dark cards</p></div></div><div class="sw in" style="--i:6"><div class="chip" style="height:120px;background:#FBF8FC;border-bottom:2px solid #EADFEE;"></div><div class="meta"><p class="nm">Mist</p><p class="hx">#FBF8FC</p><p class="use">Default page background</p></div></div><div class="sw in" style="--i:7"><div class="chip" style="height:120px;background:#FFFFFF;border-bottom:2px solid #EADFEE;"></div><div class="meta"><p class="nm">White</p><p class="hx">#FFFFFF</p><p class="use">Cards, light sections</p></div></div></div>
+<aside class="notes">One magenta primary action per view. Alternate Mist, White and Deep Night sections.</aside>
+</section></div></div>
+<div class="frame" data-id="palette-system"><div class="stage"><section id="palette-system" class="dark">
+<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-7" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-7" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-7)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-7)"/></svg>
+<p class="eyebrow">07 · SUPPORTING COLOURS</p>
+<h2 style="color:#FFFFFF">Colour with <span class="hl">a job.</span></h2>
+<div class="row" style="margin-top:56px;gap:56px"><div class="in" style="--i:0;flex:1;display:flex;flex-direction:column;gap:22px"><h3 style="font-size:36px;color:#F27BEF">Value chains</h3><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#B80FB5;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Kasse Magenta</p><p class="mono" style="color:#BBAFC2">#B80FB5 · Signals</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#5B1A8C;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Advise Purple</p><p class="mono" style="color:#BBAFC2">#5B1A8C · Advises</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#0B6C99;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Idea Blue</p><p class="mono" style="color:#BBAFC2">#0B6C99 · Ideas · Buz</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#3A1258;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Deep Plum</p><p class="mono" style="color:#BBAFC2">#3A1258 · 4th tone</p></div></div></div><div class="in" style="--i:1;flex:1;display:flex;flex-direction:column;gap:22px"><h3 style="font-size:36px;color:#F27BEF">Neutrals</h3><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#54465E;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Body Grey</p><p class="mono" style="color:#BBAFC2">#54465E</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#6A5A74;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Muted Grey</p><p class="mono" style="color:#BBAFC2">#6A5A74</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#EADFEE;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Lilac Line</p><p class="mono" style="color:#BBAFC2">#EADFEE</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#F5EAF7;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Soft Lilac</p><p class="mono" style="color:#BBAFC2">#F5EAF7</p></div></div><div style="display:flex;align-items:center;gap:20px"><div style="width:64px;height:64px;border-radius:18px;background:#D9CCDF;border:2px solid #3A2A48;flex:0 0 64px"></div><div style="display:flex;flex-direction:column;gap:2px"><p style="font-size:26px;font-weight:700;color:#FFFFFF">Light on Dark</p><p class="mono" style="color:#BBAFC2">#D9CCDF</p></div></div></div><div class="in" style="--i:2;flex:1;display:flex;flex-direction:column;gap:24px"><h3 style="font-size:36px;color:#F27BEF">Status</h3>
+<p class="pill" style="align-self:flex-start;background:#E3F7EC;color:#14653A">LIVE · #14653A on #E3F7EC</p>
+<p class="pill" style="align-self:flex-start;background:#FFF1D1;color:#6B4A00">PAPER · SOON · #6B4A00</p>
+<p class="pill" style="align-self:flex-start;background:#FFE0A3;color:#3D2A00">PATENTED · #3D2A00</p>
+<p class="small" style="margin-top:12px">On dark, status text uses #7EE2A8 (live) and #FFE0A3 (paper). Body text on Deep Night is #D9CCDF, never magenta.</p>
+</div></div>
+<aside class="notes">Status always carries a word, never colour alone.</aside>
+</section></div></div>
+<div class="frame" data-id="type"><div class="stage"><section id="type" class="light">
+<p class="eyebrow">08 · TYPOGRAPHY</p>
+<h2>Anton shouts. <span class="hl">Inter explains.</span></h2>
+<div class="row" style="margin-top:56px">
+<div class="card in" style="--i:0;background:#140A1E;border-color:#140A1E"><p class="k" style="color:#BBAFC2">DISPLAY · ANTON 400</p><p style="font-family:'Anton',Impact,sans-serif;font-size:160px;line-height:1;color:#F27BEF">AA</p><p style="font-family:'Anton',Impact,sans-serif;font-size:40px;color:#FFFFFF;text-transform:uppercase">Your trade ecosystem.</p><p class="d" style="color:#D9CCDF">H1, section titles, card titles, big numbers. Uppercase, never fake-bold.</p></div>
+<div class="card in" style="--i:1"><p class="k">TEXT · INTER 400–700</p><p style="font-family:'Inter',Arial,sans-serif;font-size:160px;line-height:1;font-weight:700;color:#B80FB5">Aa</p><p style="font-size:32px;font-weight:600">Each agent includes paper trading.</p><p class="d">Body, buttons, navigation, chips. Sentence case.</p></div>
+<div class="card in" style="--i:2"><p class="k">LABELS · JETBRAINS MONO 500</p><p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:140px;line-height:1.1;color:#0B6C99">{}</p><p class="mono" style="font-size:28px">CHAIN 02 · ADVISES</p><p class="d">Kickers, step numbers, code and agent logs.</p></div>
+</div>
+<aside class="notes">Three families from Google Fonts. One highlight colour per heading.</aside>
+</section></div></div>
+<div class="frame" data-id="type-scale"><div class="stage"><section id="type-scale" class="white">
+<p class="eyebrow">09 · TYPE SCALE</p>
+<h2>Sizes that <span class="hl">carry the hierarchy.</span></h2>
+<div style="display:flex;flex-direction:column;gap:18px;margin-top:44px">
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">HERO H1 · 100–132</p><p style="font-family:'Anton',Impact,sans-serif;font-size:88px;line-height:1;text-transform:uppercase">Your trade ecosystem.</p></div>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">SECTION H2 · 52–60</p><p style="font-family:'Anton',Impact,sans-serif;font-size:56px;line-height:1;text-transform:uppercase">Trade together.</p></div>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">CARD TITLE · 24–34</p><p style="font-family:'Anton',Impact,sans-serif;font-size:34px;line-height:1;text-transform:uppercase">Kasse Buz</p></div>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">LEAD · INTER 18–20</p><p style="font-size:30px;color:#54465E">Kasse is your trade ecosystem.</p></div>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">BODY · INTER 15–17</p><p style="font-size:26px;color:#54465E">Each agent includes paper trading.</p></div>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">EYEBROW · INTER 700</p><p style="font-size:24px;font-weight:700;letter-spacing:3px;color:#A30DA0">THE KASSE ECOSYSTEM</p></div>
+<div style="display:flex;align-items:baseline;gap:40px"><p class="mono" style="width:320px;color:#6A5A74">KICKER · MONO 11–13</p><p class="mono" style="color:#1E1428">CHAIN 02 · HUMAN EXPERTISE</p></div>
+</div>
+<p class="small" style="margin-top:36px">Web sizes in px. Mobile below 900 px: H1 54, H2 38.</p>
+<aside class="notes">Sizes shown are scaled for the slide; the labels give the web values.</aside>
+</section></div></div>
+<div class="frame" data-id="glass"><div class="stage"><section id="glass" class="dark">
+<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-10" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-10" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-10)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-10)"/></svg>
+<p class="eyebrow">10 · ICONS &amp; GLASS</p>
+<h2 style="color:#FFFFFF">Frosted glass <span class="hl">over colour.</span></h2>
+<div class="row" style="margin-top:56px;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<p class="small"><b style="color:#FFFFFF">Icons</b> · line style, 24 px grid, 1.8–2 px stroke, round caps. White icon in a coloured 48 px tile on dark.</p>
+<p class="small"><b style="color:#FFFFFF">Glass</b> · white 8% fill, 1 px white 22% border, 18 px blur, inner highlight, soft drop shadow, 22–24 px radius.</p>
+<p class="small"><b style="color:#FFFFFF">Behind it</b> · one to three blurred glows: magenta, logo blue, violet #7B2FF2. Never glass on plain white.</p>
+<p class="small"><b style="color:#FFFFFF">Patterns</b> · 56 px grid at 5%, 28 px dot grid for Dots, animated dashed flow lines.</p>
+<p class="small"><b style="color:#FFFFFF">Motion</b> · float 8 px, pulsing status dots, slow carousels; off for reduced motion.</p>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px"><div class="glass in" style="--i:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#E040DC;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Signals</p></div><div class="glass in" style="--i:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#9B6BF2;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Advises</p></div><div class="glass in" style="--i:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Ideas</p></div><div class="glass in" style="--i:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#E040DC;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">AI Agents</p></div><div class="glass in" style="--i:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#9B6BF2;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Community</p></div><div class="glass in" style="--i:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 12px"><div style="width:96px;height:96px;border-radius:28px;background:#3FB8EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,0.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFFFFF;width:48px;height:48px" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><p style="font-size:26px;font-weight:700;color:#FFFFFF">Kasse Dots</p></div></div>
+</div>
+<aside class="notes">The hero visual places seven glass tiles evenly around the Kasse card.</aside>
+</section></div></div>
+<div class="frame" data-id="components"><div class="stage"><section id="components" class="white">
+<p class="eyebrow">11 · UI COMPONENTS</p>
+<h2>Rounded, generous, <span class="hl">high contrast.</span></h2>
+<div class="row" style="margin-top:48px;gap:48px">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<p class="k mono" style="color:#6A5A74">BUTTONS · 44–52 PX HIGH</p>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><p class="btn" style="background:#B80FB5;color:#FFFFFF">Explore agents</p><p class="btn" style="border:2px solid #D9C6DF;color:#1E1428">See products</p><p style="font-size:28px;font-weight:700;color:#A30DA0">Learn more →</p></div>
+<div style="display:flex;gap:16px;align-items:center;padding:24px;border-radius:20px;background:#140A1E"><p class="btn" style="background:#FFFFFF;color:#140A1E">Discover Dots</p><p class="btn" style="border:2px solid #6C5A7A;color:#FFFFFF">Log in</p></div>
+<p class="k mono" style="color:#6A5A74;margin-top:12px">CHIPS &amp; BADGES</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><p class="pill" style="background:#E3F7EC;color:#14653A">LIVE</p><p class="pill" style="background:#FFF1D1;color:#6B4A00">SOON</p><p class="pill" style="background:#FFE0A3;color:#3D2A00">PATENTED</p><p class="pill" style="background:#F5EAF7;color:#6E0A6C">Multi-broker</p><p class="pill" style="background:#E6F5FC;color:#0B5A80">NSE</p></div>
+</div>
+<div style="flex:1;display:flex;gap:24px">
+<div style="flex:1;border-radius:24px;padding:32px;background:#5B1A8C;color:#FFFFFF;display:flex;flex-direction:column;gap:14px"><p class="mono" style="color:#EADCF7">CHAIN 02</p><h3 style="font-size:48px">Advises → Trade</h3><p style="font-size:24px">Advisor’s call → every follower executes</p><p style="margin-top:auto;font-size:24px;font-weight:700">Learn more →</p></div>
+<div style="flex:1;border-radius:24px;overflow:hidden;border:2px solid #EADFEE;display:flex;flex-direction:column"><div style="height:110px;background:#B80FB5;padding:18px;display:flex;justify-content:flex-end"><p style="font-size:24px;font-weight:700;background:#FFFFFF;color:#1E1428;padding:4px 12px;border-radius:8px;align-self:flex-start">TRADE SIGNAL</p></div><div style="padding:24px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:36px">BANKNIFTY Agent</h3><p style="font-size:24px;color:#6A5A74">Indices · NSE · India</p><p style="font-family:'Anton',Impact,sans-serif;font-size:36px">₹999</p><p class="btn" style="background:#B80FB5;color:#FFFFFF;text-align:center;padding:14px 20px;font-size:24px">Hire now</p></div></div>
+</div>
+</div>
+<aside class="notes">Content max width 1,240 px; radius 8–10 small, 16–20 medium, 24–32 large.</aside>
+</section></div></div>
+<div class="frame" data-id="voice"><div class="stage"><section id="voice" class="light">
+<p class="eyebrow">12 · VOICE &amp; TONE</p>
+<h2>A disciplined <span class="hl">trading partner.</span></h2>
+<div class="row" style="margin-top:44px;gap:24px">
+<div class="card in" style="--i:0;gap:12px"><p class="k" style="color:#14653A">WE ARE</p><p style="font-size:30px;font-weight:600">Confident and direct</p><p style="font-size:30px;font-weight:600">Disciplined and precise</p><p style="font-size:30px;font-weight:600">Empowering — you stay in control</p></div>
+<div class="card in" style="--i:1;gap:12px"><p class="k" style="color:#B3261E">WE ARE NOT</p><p style="font-size:30px;font-weight:600;color:#54465E">Boastful or salesy</p><p style="font-size:30px;font-weight:600;color:#54465E">Vague or jargon-heavy</p><p style="font-size:30px;font-weight:600;color:#54465E">Promising outcomes</p></div>
+</div>
+<p class="k mono" style="margin-top:40px;color:#6A5A74">MESSAGING PILLARS</p>
+<div class="row" style="margin-top:16px;gap:16px">
+<div class="card in" style="--i:2;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">01</p><h3 style="font-size:32px">One ecosystem</h3></div>
+<div class="card in" style="--i:3;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">02</p><h3 style="font-size:32px">Three ways in</h3></div>
+<div class="card in" style="--i:4;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">03</p><h3 style="font-size:32px">Build your own</h3></div>
+<div class="card in" style="--i:5;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">04</p><h3 style="font-size:32px">Control &amp; safety</h3></div>
+<div class="card in" style="--i:6;padding:26px;gap:8px"><p class="mono" style="color:#B80FB5">05</p><h3 style="font-size:32px">Grow together</h3></div>
+</div>
+<aside class="notes">Never hype. Lead with control and discipline.</aside>
+</section></div></div>
+<div class="frame" data-id="naming"><div class="stage"><section id="naming" class="white">
+<p class="eyebrow">13 · NAMING</p>
+<h2>Say it <span class="hl">the same way.</span></h2>
+<table class="tbl" style="margin-top:44px;font-size:28px">
+<tr><th style="width:55%;text-align:left">Write</th><th style="text-align:left">Not</th></tr>
+<tr><td>Kasse · Kasse Cloud · Kasse Buz · Kasse Dots</td><td style="color:#6A5A74">KASSE in body text, Kasse dots</td></tr>
+<tr><td>Lead Buzz · Vendor Buzz · Trade Buzz · Go Buzz</td><td style="color:#6A5A74">Lead Buz, lead buzz</td></tr>
+<tr><td>Signals → Trade · Advises → Trade · Idea → Trade</td><td style="color:#6A5A74">Signal to Trade, Ideas → Trade</td></tr>
+<tr><td>Trade Advise · Trade Signal · Trade Agents</td><td style="color:#6A5A74">Pre-configured or signal-trap agents</td></tr>
+<tr><td>Agent Workplace</td><td style="color:#6A5A74">Agent market place, agent store</td></tr>
+<tr><td>Dot · Dot Flow · Dot Builder · Dot Connect · Dot Debug</td><td style="color:#6A5A74">dot flow, DotFlow</td></tr>
+<tr><td>Trade Orchestration · Paper mode · Back testing</td><td style="color:#6A5A74">Trading bot, demo mode, simulation</td></tr>
+</table>
+<p class="small" style="margin-top:32px">Sentence case in body and buttons. “SEBI-registered” with a hyphen. In sentences say “trade advice”.</p>
+<aside class="notes">Product and category names are fixed. Use them exactly.</aside>
+</section></div></div>
+<div class="frame" data-id="compliance"><div class="stage"><section id="compliance" class="dark">
+<svg class="backdrop" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g1-14" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#B80FB5" stop-opacity="0.55"/><stop offset="1" stop-color="#B80FB5" stop-opacity="0"/></radialGradient><radialGradient id="g2-14" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3FB8EE" stop-opacity="0.35"/><stop offset="1" stop-color="#3FB8EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="#140A1E"/><path d="M0 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M64 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M128 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M192 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M256 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M320 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M384 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M448 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M512 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M576 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M640 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M704 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M768 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M832 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M896 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M960 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1024 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1088 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1152 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1216 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1280 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1344 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1408 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1472 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1536 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1600 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1664 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1728 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1792 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1856 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M1920 0V1080" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 0H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 64H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 128H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 192H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 256H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 320H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 384H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 448H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 512H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 576H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 640H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 704H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 768H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 832H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 896H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 960H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><path d="M0 1024H1920" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/><circle cx="1560" cy="260" r="620" fill="url(#g1-14)"/><circle cx="1700" cy="900" r="460" fill="url(#g2-14)"/></svg>
+<p class="eyebrow">14 · COMPLIANCE &amp; ACCESS</p>
+<h2 style="color:#FFFFFF">Truthful about risk. <span class="hl">Readable by all.</span></h2>
+<div class="row" style="margin-top:52px;gap:40px">
+<div class="card in" style="--i:0;gap:14px"><h3 style="color:#FFFFFF">Never</h3><p class="d">Promise returns, profit percentages or “low risk”</p><p class="d">Show sample agents or chats without “Sample” or “Illustrative”</p><p class="d">Say “Patented” unless granted [confirm status]</p></div>
+<div class="card in" style="--i:1;gap:14px"><h3 style="color:#FFFFFF">Always</h3><p class="d">Text contrast 4.5:1 (3:1 at 24 px+)</p><p class="d">A word with every status colour</p><p class="d">44 px tap targets and labelled icons</p></div>
+</div>
+<p class="small in" style="--i:2;margin-top:36px;padding:22px 28px;border-radius:18px;border:2px solid #3A2A48">Footer disclaimer: Kasse is a technology platform, not a broker or financial intermediary. Outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss.</p>
+<aside class="notes">The disclaimer goes on every page and in all product collateral.</aside>
+</section></div></div>
+<div class="frame" data-id="close"><div class="stage"><section id="close" class="accent">
+<div style="align-self:flex-start;padding:24px 32px;border-radius:24px;background:#FFFFFF"><img src="assets/kasse-logo-full-colour.png" alt="Kasse logo" style="width:262px;height:110px;object-fit:contain"></div>
+<div style="flex:1"></div>
+<p class="eyebrow in" style="--i:0">KASSE · A PRODUCT OF ZIO BUSINESSES</p>
+<h1 class="in" style="--i:1;margin-top:24px;color:#FFFFFF">Plan your trade.<br>Trade your plan.</h1>
+<p class="lead in" style="--i:2;color:#FBE3FA">Questions about the brand: info@zio.org.in · +91 97399 14012</p>
+<aside class="notes">Close on the tagline.</aside>
+</section></div></div>
+</main>
+<script>
+const frames=[...document.querySelectorAll('.frame')];
+const fit=()=>frames.forEach(f=>{f.firstElementChild.style.transform='scale('+(f.clientWidth/1920)+')'});
+addEventListener('resize',fit);fit();
+const cur=()=>{let b=0,d=1e9;frames.forEach((f,i)=>{const t=Math.abs(f.getBoundingClientRect().top);if(t<d){d=t;b=i}});return b};
+addEventListener('keydown',e=>{const k=e.key;let i=null;
+ if(['ArrowRight','ArrowDown','PageDown',' '].includes(k))i=Math.min(cur()+1,frames.length-1);
+ if(['ArrowLeft','ArrowUp','PageUp'].includes(k))i=Math.max(cur()-1,0);
+ if(i!==null){e.preventDefault();frames[i].scrollIntoView({behavior:'smooth'})}});
+</script>
+</body>
+</html>
