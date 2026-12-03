@@ -2,31 +2,35 @@
   {
     "folder": "kasse-landing",
     "title": "Kasse Landing Page",
-    "description": "Marketing site for the Kasse AI-powered trade ecosystem: home, products, solutions, Agent Workplace and more.",
+    "description": "Marketing site for the Kasse AI-powered trade ecosystem: products, value chains, the Agent Workplace marketplace and community.",
     "tag": "Website",
+    "color": "#B80FB5",
     "pages": [
-      { "file": "index.html", "title": "Home" },
-      { "file": "about.html", "title": "About Kasse" },
-      { "file": "products.html", "title": "Products" },
-      { "file": "cloud.html", "title": "Kasse Cloud" },
-      { "file": "buz.html", "title": "Kasse Buz" },
-      { "file": "dots.html", "title": "Kasse Dots" },
-      { "file": "solutions.html", "title": "Solutions" },
-      { "file": "signals-to-trade.html", "title": "Signals → Trade" },
-      { "file": "advises-to-trade.html", "title": "Advises → Trade" },
-      { "file": "idea-to-trade.html", "title": "Idea → Trade" },
-      { "file": "agent-workplace.html", "title": "Agent Workplace" },
-      { "file": "community.html", "title": "Community" },
-      { "file": "resources.html", "title": "Resources" }
+      { "file": "index.html", "title": "Home", "desc": "Hero, value chains, products, agents, Dots, brokers and integrations.",
+        "sections": [["chains","Value chains"],["solutions","Products"],["dots","Kasse Dots"],["dots-ai","Dots + AI"],["brokers","Brokers"],["integrations","Integrations"],["community","Community"],["guardrails","Guardrails"],["start","Get started"]] },
+      { "file": "about.html", "title": "About Kasse", "desc": "The name, the mission and the team behind Kasse." },
+      { "file": "products.html", "title": "Products", "desc": "Overview of Kasse Cloud, Kasse Buz and Kasse Dots." },
+      { "file": "cloud.html", "title": "Kasse Cloud", "desc": "The AI trade ecosystem in your browser." },
+      { "file": "buz.html", "title": "Kasse Buz", "desc": "Desktop trade automation with Buz agents.", "sections": [["pricing","Pricing"],["download","Download"]] },
+      { "file": "dots.html", "title": "Kasse Dots", "desc": "The patented visual automation builder.", "sections": [["how","How it works"],["build-agent","Build an agent"]] },
+      { "file": "solutions.html", "title": "Solutions", "desc": "The three value chains that end in an executed trade." },
+      { "file": "signals-to-trade.html", "title": "Signals → Trade", "desc": "Machine and app signals become automatic orders." },
+      { "file": "advises-to-trade.html", "title": "Advises → Trade", "desc": "One advisor’s call, executed by every follower." },
+      { "file": "idea-to-trade.html", "title": "Idea → Trade", "desc": "Your own logic in Dots, run by an agent." },
+      { "file": "agent-workplace.html", "title": "Agent Workplace", "desc": "Browse and filter agents by type, asset, broker and country." },
+      { "file": "community.html", "title": "Community", "desc": "Traders, advisors and builders trading together.", "sections": [["events","Events"],["join","Join"]] },
+      { "file": "resources.html", "title": "Resources", "desc": "Learning, guides, magazine, downloads and FAQ.", "sections": [["learn","Learn"],["guides","Guides"],["magazine","Magazine"],["downloads","Downloads"],["faq","FAQ"]] }
     ]
   },
   {
     "folder": "kasse-brand",
     "title": "Kasse Brand Guidelines",
-    "description": "Logo, palette, typography, motifs, UI components, voice and compliance rules, as a 16-slide guide.",
+    "description": "How Kasse looks, sounds and behaves: logo, palette, typography, motifs, UI components, voice and compliance in 16 slides.",
     "tag": "Brand",
+    "color": "#5B1A8C",
     "pages": [
-      { "file": "index.html", "title": "Brand guidelines" }
+      { "file": "index.html", "title": "Brand guidelines", "desc": "The full 16-slide guide on one scrolling page.",
+        "sections": [["cover","Cover"],["essence","Brand essence"],["chains","Value chains"],["products","Product family"],["logo","Logo"],["logo-rules","Logo rules"],["palette","Brand palette"],["palette-system","Supporting colours"],["type","Typography"],["type-scale","Type scale"],["glass","Icons & glass"],["components","UI components"],["voice","Voice & tone"],["naming","Naming"],["compliance","Compliance"],["close","Close"]] }
     ]
   }
 ]
