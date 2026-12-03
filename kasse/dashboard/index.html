@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse · Market day dashboard</title>
+<link rel="icon" type="image/png" href="assets/kasse-k-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#FBF8FC}
+a{color:#A30DA0}a:hover{color:#B80FB5}
+button{font-family:Inter,sans-serif;cursor:pointer}
+.tile{background:#fff;border:1px solid #EADFEE;border-radius:22px;padding:20px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(30,20,40,.04)}
+.th{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kk{font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#6A5A74;text-transform:uppercase}
+.tt{font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase;color:#1E1428;margin:4px 0 0;letter-spacing:.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.4 Inter,sans-serif;white-space:nowrap}
+.pos{background:#E3F7EC;color:#14653A}.neg{background:#FDE7E4;color:#9B1C13}.neu{background:#F5EAF7;color:#5B1A8C}.amb{background:#FFF1D6;color:#6B4A00}.blu{background:#E1F1F9;color:#0B5A80}
+.up{color:#14653A}.dn{color:#9B1C13}.fl{color:#54465E}
+.th{order:-2}.help{order:-1;margin:0;font-size:13px;line-height:1.5;color:#3A1258;background:#F5EAF7;border-radius:12px;padding:8px 12px}
+.ts{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;margin-top:auto;padding-top:4px}
+.hd{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;text-transform:uppercase}
+.rw{display:grid;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid #F5EAF7;font-size:13px;color:#1E1428}
+.n{font-variant-numeric:tabular-nums;text-align:right}
+.seg{display:inline-flex;background:#F5EAF7;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.sb{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#54465E;min-height:32px}
+.sb.on{background:#fff;color:#A30DA0;box-shadow:0 1px 3px rgba(30,20,40,.12)}
+.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media (max-width:1200px){.tile[data-span="4"]{grid-column:span 6 !important}}
+@media (max-width:900px){.tile{grid-column:span 12 !important}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root" data-main="Main"></div>
+<template id="dc-tpl-Main">
+
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8FC; font-family: Inter, sans-serif; color: #1E1428">
+
+<div style="flex: 1 1 232px; display: flex"><dc-import name="Sidebar" active="market" sub="{{mdSecKey}}" on-sub="{{pickSection}}" hint-size="100%,1100px"></dc-import></div>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 20px 28px 32px; display: flex; flex-direction: column; gap: 18px">
+
+<header style="background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 18px; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-left: 8px">
+<div style="flex: 1 1 240px; min-width: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h1 style="margin: 0; font: 400 24px/1.1 Anton, sans-serif; text-transform: uppercase; white-space: nowrap">Market day</h1>
+<span style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .06em; color: #6A5A74; text-transform: uppercase; white-space: nowrap">{{topKicker}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span title="{{hdrClockTip}}" style="font: 500 13px/1 'JetBrains Mono', monospace; padding: 8px 10px; background: #F5EAF7; border-radius: 10px">{{hdrClock}} <span style="color: #6A5A74; font-size: 10px">{{hdrTz}}</span></span>
+<span class="chip {{hdrStCls}}" style="font-size: 12px; padding: 4px 9px"><span style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{hdrSt}}</span>
+<sc-for list="{{topChips}}" as="c" hint-placeholder-count="3"><span title="{{c.tip}}" style="padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}; white-space: nowrap">{{c.t}}</span></sc-for>
+<a href="Connections.dc.html" title="Dhan is logged out. Live bots on Dhan can’t place orders." style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; min-height: 28px; box-sizing: border-box; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FDE7E4; color: #9B1C13; text-decoration: none; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>Log in to Dhan</a>
+<div role="group" aria-label="View" style="display: inline-flex; background: #F5EAF7; border-radius: 999px; padding: 2px; gap: 2px">
+<button onClick="{{goGuided}}" aria-pressed="{{gOn}}" title="Essentials only, with tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; background: {{gBg}}; color: {{gFg}}">Simple</button>
+<button onClick="{{goPro}}" aria-pressed="{{pOn}}" title="Every tile, no tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; background: {{pBg}}; color: {{pFg}}">Detailed</button>
+</div>
+<button aria-label="Account menu · Abhilash MV" title="Abhilash MV" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: #B80FB5; color: #FFFFFF; font: 600 13px Inter, sans-serif">AM</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; border-top: 1px solid #F5EAF7; padding-top: 8px">
+<div role="tablist" aria-label="Country" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 520px; min-width: 0">
+<sc-for list="{{mkTabs}}" as="m" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{m.sel}}" onClick="{{m.pick}}" title="{{m.tip}}" style="flex: 1 1 170px; display: flex; align-items: center; gap: 10px; border: 2px solid {{m.bd}}; background: {{m.bg}}; border-radius: 12px; padding: 6px 12px; min-height: 48px; font-family: Inter, sans-serif; text-align: left">
+<span aria-hidden="true" style="width: 26px; height: 18px; flex: none; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: block">
+<sc-if value="{{m.fAll}}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" fill="#F5EAF7"></rect><circle cx="13" cy="9" r="6.5" fill="none" stroke="#5B1A8C" stroke-width="1.4"></circle><path d="M6.5 9h13M13 2.5c-2.6 2.8-2.6 10.2 0 13M13 2.5c2.6 2.8 2.6 10.2 0 13" fill="none" stroke="#5B1A8C" stroke-width="1.2"></path></svg></sc-if>
+<sc-if value="{{m.fIn}}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width=".9"></circle><circle cx="13" cy="9" r=".6" fill="#000080"></circle></svg></sc-if>
+<sc-if value="{{m.fUs}}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect><path d="M2 2h.01M5 2h.01M8 2h.01M3.5 4.2h.01M6.5 4.2h.01M2 6.4h.01M5 6.4h.01M8 6.4h.01" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{m.fAe}}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span>
+<span style="display: flex; flex-direction: column; min-width: 0; flex: 1"><b style="font-size: 14px; color: #1E1428; white-space: nowrap">{{m.name}}</b><span style="font-size: 11px; color: #54465E; white-space: nowrap; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{m.dot}}"></span>{{m.short}}</span></span>
+<b class="{{m.pcls}}" style="font-size: 13px; white-space: nowrap">{{m.pnl}}</b>
+</button>
+</sc-for>
+</div>
+<label style="display: flex; align-items: center; gap: 6px; padding: 0 4px; font: 500 11px 'JetBrains Mono', monospace; color: #6A5A74; text-transform: uppercase">Totals in
+<select value="{{dispCur}}" onChange="{{onCur}}" style="min-height: 36px; border: 1px solid #EADFEE; border-radius: 10px; padding: 0 8px; font: 600 13px Inter, sans-serif; color: #1E1428; background: #FFFFFF; text-transform: none"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="AED">AED</option></select>
+</label>
+</div>
+</header>
+
+
+
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 2px solid #F27BEF; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<div class="seg" role="tablist" aria-label="Market day" style="background: #3A1258">
+<sc-for list="{{secTabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="border: 0; border-radius: 999px; padding: 8px 18px; min-height: 44px; font: 700 14px Inter, sans-serif; background: {{t.bg}}; color: {{t.fg}}; line-height: 1.2; text-align: left">{{t.l}}<br><span style="font: 500 10px 'JetBrains Mono', monospace; opacity: .85">{{t.s}}</span></button></sc-for>
+</div>
+<sc-if value="{{isAnalysis}}" hint-placeholder-val="{{ true }}">
+<div class="seg" role="group" aria-label="Analysis phase">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="2">
+<button class="sb {{p.cls}}" onClick="{{p.pick}}" style="padding: 8px 16px; min-height: 44px; text-align: left; line-height: 1.2">{{p.label}}<br><span style="font: 500 10px 'JetBrains Mono', monospace; color: #6A5A74">{{p.time}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+<button class="chip {{autoCls}}" onClick="{{goAuto}}" style="border: 0; min-height: 36px">{{autoText}}</button>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span class="chip amb">Sample data · illustrative</span>
+<sc-if value="{{cfgVisible}}" hint-placeholder-val="{{ true }}"><button onClick="{{toggleCfg}}" style="display: inline-flex; align-items: center; gap: 8px; background: #B80FB5; color: #fff; border: 0; border-radius: 14px; padding: 0 18px; min-height: 46px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>{{cfgBtn}}</button></sc-if>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 0 4px">
+<span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; color: {{phaseCol}}">{{phaseKicker}}</span>
+<span style="font-size: 15px; color: #54465E">{{phaseGoal}}</span>
+</div>
+</div>
+</sc-if>
+
+<section aria-label="Live trade monitor" style="background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
+<button onClick="{{toggleMon}}" aria-expanded="{{monExp}}" aria-controls="mon-body" style="border: 0; background: transparent; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center; min-height: 44px; color: #1E1428">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 10px; background: #F5EAF7; color: #A30DA0; display: grid; place-items: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{monRot}}deg)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span><span class="kk" style="display: block">Live trade monitor · {{monName}}</span><span class="tt" style="display: block; font-size: 24px">Open positions and agent log</span></span>
+</button>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><span class="chip pos"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: currentColor"></span>Streaming · {{monClock}}</span><span class="chip neu">{{monSummary}}</span><a href="Terminal.dc.html" style="font-size: 13px; font-weight: 600">Open Trading terminal →</a></div>
+</div>
+<sc-if value="{{monOpen}}" hint-placeholder-val="{{ true }}">
+<div id="mon-body" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div class="hd">Open positions · unrealised <span class="{{monCls}}" style="font-weight: 700">{{monTot}}</span></div>
+<div style="overflow-x: auto"><div style="min-width: 640px">
+<div class="rw hd" style="grid-template-columns: 2.2fr .6fr .8fr .9fr .8fr .8fr 1fr 64px"><span>Position · bot</span><span class="n">Qty</span><span class="n">Entry</span><span class="n">LTP</span><span class="n">SL</span><span class="n">Target</span><span class="n">P&amp;L</span><span></span></div>
+<sc-for list="{{monPos}}" as="p" hint-placeholder-count="2">
+<div class="rw" style="grid-template-columns: 2.2fr .6fr .8fr .9fr .8fr .8fr 1fr 64px">
+<span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" title="{{p.mkName}}" style="width: 18px; height: 12px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: inline-block; vertical-align: middle">
+<sc-if value="{{p.fIn}}" hint-placeholder-val="{{ true }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{p.fUs}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{p.fAe}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span><b>{{p.sym}}</b></span><span style="font-size: 11px; color: {{p.col}}; font-weight: 600">{{p.chain}}</span><span style="font-size: 11px; color: #6A5A74"> · {{p.bot}} · {{p.mode}}{{p.mk}}</span></span>
+<span class="n">{{p.qty}}</span><span class="n">{{p.entry}}</span><span class="n" style="font-weight: 700">{{p.ltp}}</span><span class="n dn">{{p.sl}}</span><span class="n up">{{p.tg}}</span><span class="n {{p.cls}}" style="font-weight: 700">{{p.pnl}}</span>
+<span class="n"><a href="Terminal.dc.html" style="display: inline-flex; align-items: center; border: 1px solid #EADFEE; border-radius: 10px; min-height: 32px; padding: 0 10px; font-size: 12px; font-weight: 600; color: #1E1428; text-decoration: none">Exit</a></span>
+</div>
+</sc-for>
+<sc-if value="{{monNoPos}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #6A5A74; padding: 12px 4px">No open positions in {{monName}} right now.</div></sc-if>
+</div></div>
+</div>
+<div style="flex: 2 1 320px; min-width: 0; background: #140A1E; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between"><span style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">AGENT LOG</span><span style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">newest first</span></div>
+<div style="display: flex; flex-direction: column; gap: 7px; max-height: 220px; overflow-y: auto">
+<sc-for list="{{monLogs}}" as="l" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 84px 8px 1fr; gap: 8px; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #D9CCDF"><span style="color: #F27BEF">{{l.t}}</span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{l.col}}; margin-top: 5px"></span><span><b style="color: #FFFFFF">{{l.who}}</b> · {{l.msg}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Key indicators" style="background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
+<button onClick="{{toggleKi}}" aria-expanded="{{kiExp}}" aria-controls="ki-body" style="flex: 1 1 300px; min-width: 0; border: 0; background: transparent; padding: 0; text-align: left; display: flex; gap: 12px; align-items: center; min-height: 40px; color: #1E1428; font-family: Inter, sans-serif">
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 9px; background: #F5EAF7; color: #A30DA0; display: grid; place-items: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{kiRot}}deg)"><path d="M9 6l6 6-6 6"></path></svg></span>
+<span style="min-width: 0"><span class="kk" style="display: block">Key indicators · {{indMarket}} · {{indCount}}</span>
+<sc-if value="{{kiOpen}}" hint-placeholder-val="{{ true }}"><sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 13px; color: #54465E">The numbers to glance at first. Tap Edit to choose your own.</span></sc-if></sc-if>
+<sc-if value="{{kiClosed}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 2px"><sc-for list="{{kiPeek}}" as="i" hint-placeholder-count="4"><span style="white-space: nowrap"><span style="color: #54465E">{{i.n}}</span> <b>{{i.v}}</b> <span class="{{i.cls}}" style="font-weight: 600">{{i.c}}</span></span></sc-for></span></sc-if>
+</span>
+</button>
+<sc-if value="{{kiOpen}}" hint-placeholder-val="{{ true }}"><button onClick="{{toggleInd}}" aria-expanded="{{indExp}}" aria-controls="ind-editor" class="bs" style="min-height: 40px; font-size: 13px">{{indBtn}}</button></sc-if>
+</div>
+<sc-if value="{{kiOpen}}" hint-placeholder-val="{{ true }}">
+<div id="ki-body" style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{indOpen}}" hint-placeholder-val="{{ false }}">
+<div id="ind-editor" style="border: 2px solid #F27BEF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{indGroups}}" as="gr" hint-placeholder-count="2">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><legend class="hd" style="padding: 0 0 6px">{{gr.g}}</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px">
+<sc-for list="{{gr.items}}" as="i" hint-placeholder-count="4"><label style="display: flex; gap: 10px; align-items: center; border: 1px solid {{i.bd}}; background: {{i.bg}}; border-radius: 12px; padding: 8px 10px; min-height: 44px; font-size: 13px; cursor: pointer"><input type="checkbox" checked="{{i.on}}" onChange="{{i.toggle}}" style="width: 18px; height: 18px; accent-color: #B80FB5; margin: 0"><span><b>{{i.n}}</b><br><span style="font-size: 11px; color: #6A5A74">{{i.why}}</span></span></label></sc-for>
+</div></fieldset>
+</sc-for>
+<div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap"><button class="bs" onClick="{{resetInd}}">Reset to {{indMarket}} defaults</button><button class="bp" onClick="{{toggleInd}}">Done</button></div>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px">
+<sc-for list="{{indShown}}" as="i" hint-placeholder-count="6">
+<div title="{{i.why}}" style="background: #FBF8FC; border-radius: 14px; padding: 10px 12px"><div class="hd" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{i.n}}</div><div style="font: 400 20px/1.2 Anton, sans-serif">{{i.v}}</div><div class="{{i.cls}}" style="font-size: 12px; font-weight: 600">{{i.c}}</div></div>
+</sc-for>
+<sc-if value="{{indNone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #6A5A74">No indicators picked. Use Edit indicators to add some.</div></sc-if>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+<section class="tile" style="grid-column: span 4; background: #140A1E; border-color: #2A1D36; color: #D9CCDF; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #B80FB5; opacity: .3; filter: blur(70px); top: -120px; right: -60px"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 10px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">ALL MARKETS · TODAY · IN {{dispCur}}</div>
+<div class="{{totCls}}" style="font: 400 44px/1 Anton, sans-serif; color: {{totCol}}">{{totTxt}}</div>
+<div style="display: flex; flex-direction: column; font-size: 13px">
+<sc-for list="{{mkRows}}" as="r" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.12)"><span style="color: #FFFFFF; font-weight: 600">{{r.name}}</span><span style="text-align: right"><b style="color: {{r.col}}">{{r.native}}</b><br><span style="font-size: 12px">≈ {{r.conv}}</span></span></div></sc-for>
+</div>
+<div style="font: 500 11px/1.5 'JetBrains Mono', monospace; color: #D9CCDF">FX: 1 USD = ₹84.62 · 1 AED = ₹23.04 · AED pegged at 3.6725 per USD · as of 16:40 GST · sample</div>
+</div>
+</section>
+<section class="tile" style="grid-column: span 8">
+<div class="th"><div><div class="kk">Sessions in your time · Dubai (GST)</div><h3 class="tt">When each market trades</h3></div><span class="chip neu">Now {{nowLocal}} GST</span></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Your bots trade in three time zones. Light bars are pre- and post-market, solid bars are the main session. The line is now.</p></sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{tl}}" as="r" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center">
+<span style="font-size: 13px; font-weight: 700">{{r.name}}<br><span style="font-size: 11px; font-weight: 500; color: #6A5A74">{{r.next}}</span></span>
+<div style="position: relative; height: 28px; background: #FBF8FC; border-radius: 8px; overflow: hidden">
+<sc-for list="{{r.segs}}" as="g" hint-placeholder-count="3"><div title="{{g.tip}}" style="position: absolute; top: 4px; bottom: 4px; left: {{g.l}}%; width: {{g.w}}%; background: {{g.c}}; border-radius: 5px"></div></sc-for>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{nowPct}}%; width: 2px; background: #1E1428"></div>
+</div>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 10px"><span></span><div style="display: flex; justify-content: space-between; font: 500 10px 'JetBrains Mono', monospace; color: #6A5A74"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
+</div>
+</section>
+<sc-for list="{{mkCards}}" as="c" hint-placeholder-count="3">
+<section class="tile" style="grid-column: span 4; border-top: 6px solid {{c.col}}">
+<div class="th"><div><div class="kk">{{c.ex}} · {{c.cur}} · {{c.local}} local</div><h3 class="tt">{{c.name}}</h3></div><span class="chip {{c.scls}}">{{c.status}}</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<div class="box" style="padding: 10px 12px"><div class="hd">Today</div><b class="{{c.pcls}}" style="font-size: 18px">{{c.pnl}}</b><div style="font-size: 11px; color: #54465E">≈ {{c.conv}}</div></div>
+<div class="box" style="padding: 10px 12px"><div class="hd">Bias</div><b style="font-size: 18px; color: {{c.biasCol}}">{{c.bias}}</b><div style="font-size: 11px; color: #54465E">{{c.phase}}</div></div>
+</div>
+<div style="font-size: 13px; display: flex; flex-direction: column"><sc-for list="{{c.bots}}" as="b" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #F5EAF7"><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" title="{{b.mkName}}" style="width: 18px; height: 12px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: inline-block; vertical-align: middle">
+<sc-if value="{{b.fIn}}" hint-placeholder-val="{{ true }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{b.fUs}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{b.fAe}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{b.dot}}"></span>{{b.n}}</span><span class="chip {{b.mcls}}" style="font-size: 10px; padding: 1px 7px">{{b.m}}</span></div></sc-for></div>
+<button class="bp" onClick="{{c.open}}">Open {{c.name}} →</button>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+
+
+
+
+<sc-if value="{{cfgOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Customise tiles" style="background: #fff; border: 2px solid #F27BEF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div class="th">
+<div><div class="kk">Customise · {{phaseName}}</div><h2 class="tt" style="font-size: 26px">Tiles on this page</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #54465E">Show, hide, resize and reorder tiles. Each phase keeps its own layout.</p></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><span class="chip pos">Layout saved</span></sc-if>
+<button onClick="{{resetCfg}}" style="border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">Reset to default</button>
+<button onClick="{{saveCfg}}" style="border: 0; background: #B80FB5; color: #fff; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">Save layout</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px">
+<sc-for list="{{cfgList}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #EADFEE; border-radius: 14px; background: {{c.bg}}">
+<input type="checkbox" id="cf-{{c.id}}" checked="{{c.on}}" onChange="{{c.toggle}}" style="width: 20px; height: 20px; accent-color: #B80FB5; margin: 0">
+<label for="cf-{{c.id}}" style="flex: 1; font-size: 14px; font-weight: 600; color: #1E1428">{{c.name}}</label>
+<div class="seg" role="group" aria-label="Width">
+<sc-for list="{{c.sizes}}" as="z" hint-placeholder-count="4"><button class="sb {{z.cls}}" onClick="{{z.pick}}" aria-label="Width {{z.full}}" style="padding: 4px 9px">{{z.l}}</button></sc-for>
+</div>
+<button onClick="{{c.up}}" aria-label="Move {{c.name}} up" style="width: 36px; height: 36px; border: 1px solid #EADFEE; background: #fff; border-radius: 10px; display: grid; place-items: center; color: #54465E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+<button onClick="{{c.down}}" aria-label="Move {{c.name}} down" style="width: 36px; height: 36px; border: 1px solid #EADFEE; background: #fff; border-radius: 10px; display: grid; place-items: center; color: #54465E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isPlanSec}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Get ready to trade" style="background: #140A1E; color: #D9CCDF; border-radius: 22px; padding: 18px 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: #B80FB5; opacity: .3; filter: blur(80px); right: 6%; top: -170px"></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div><div style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">TRADING PLAN · {{engMarket}} · TODAY</div><h2 style="margin: 4px 0 0; font: 400 30px/1.1 Anton, sans-serif; color: #FFFFFF; text-transform: uppercase">Get ready to trade</h2><div style="font-size: 14px; margin-top: 4px">{{engLead}}</div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{engOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{disengage}}" style="border: 1px solid rgba(255,255,255,.35); background: transparent; color: #FFFFFF; border-radius: 14px; padding: 0 16px; min-height: 48px; font-weight: 600">Disengage all</button></sc-if>
+<button onClick="{{engageAll}}" disabled="{{engBlocked}}" style="border: 0; background: {{engBg}}; color: {{engFg}}; border-radius: 14px; padding: 0 22px; min-height: 52px; font: 700 15px Inter, sans-serif">{{engBtn}}</button>
+</div>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<sc-for list="{{ready}}" as="r" hint-placeholder-count="4">
+<div style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start">
+<span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 700 13px Inter, sans-serif; background: {{r.iBg}}; color: #FFFFFF">{{r.icon}}</span>
+<span style="min-width: 0"><b style="font-size: 14px; color: #FFFFFF">{{r.t}}</b><br><span style="font-size: 12px">{{r.d}}</span><sc-if value="{{r.hasLink}}" hint-placeholder-val="{{ false }}"><br><a href="{{r.href}}" style="font-size: 12px; font-weight: 700; color: #F27BEF">{{r.link}}</a></sc-if></span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{engOn}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: relative; background: rgba(126,226,168,.15); border: 1px solid rgba(126,226,168,.4); border-radius: 14px; padding: 10px 14px; font-size: 14px; color: #FFFFFF; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center"><span>{{engMsg}}</span><a href="Terminal.dc.html" style="color: #7EE2A8; font-weight: 700">Watch them in Trading terminal →</a></div></sc-if>
+</section>
+</sc-if>
+
+<!-- ============ PHASE A · PRE-MARKET ============ -->
+<sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+
+<sc-if value="{{T.summary.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.summary.span}}" style="grid-column: span {{T.summary.span}}; order: {{T.summary.order}}; background: #140A1E; border-color: #2A1D36; position: relative; overflow: hidden; color: #D9CCDF; padding: 24px">
+<div aria-hidden="true" style="position: absolute; width: 320px; height: 320px; border-radius: 50%; background: #B80FB5; opacity: .35; filter: blur(80px); top: -140px; right: 8%"></div>
+<div aria-hidden="true" style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #3FB8EE; opacity: .22; filter: blur(80px); bottom: -150px; left: 30%"></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">A6 · PRE-MARKET SUMMARY · AUTO 08:45 · NEXT REFRESH 09:10</div>
+<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+<span style="font: 500 13px Inter, sans-serif; color: #D9CCDF">Market bias</span>
+<span style="font: 400 60px/1 Anton, sans-serif; color: #7EE2A8; text-transform: uppercase">Bullish</span>
+</div>
+<ol style="margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; color: #fff">
+<li>US tech closed strong; Global Cue Score <b>+52</b> (Positive).</li>
+<li>Gift Nifty <b>+58.6 pts (+0.24%)</b> over the Nifty close, outside the ±0.15% flat band.</li>
+<li>FII index-futures long share up to <b>38.6%</b> from 35.2%.</li>
+</ol>
+<div style="font-size: 13px; color: #D9CCDF">Against it: FII cash net seller ₹1,284 cr; Brent +1.35% weighs on OMCs.</div>
+</div>
+<div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 16px; backdrop-filter: blur(18px)">
+<div style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">EXPECTED OPEN</div>
+<div style="font: 400 30px/1.1 Anton, sans-serif; color: #fff; text-transform: uppercase; margin-top: 6px">Gap up</div>
+<div style="font-size: 13px; color: #7EE2A8; margin-top: 4px">+58.6 pts · +0.24%</div>
+</div>
+<div style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 16px; backdrop-filter: blur(18px)">
+<div style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">GLOBAL CUE SCORE</div>
+<div style="font: 400 30px/1.1 Anton, sans-serif; color: #fff; margin-top: 6px">+52</div>
+<div style="position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F08A7E, #D9CCDF 50%, #7EE2A8); margin-top: 10px"><div style="position: absolute; left: 76%; top: -4px; width: 4px; height: 16px; border-radius: 2px; background: #fff"></div></div>
+<div style="display: flex; justify-content: space-between; font: 500 10px 'JetBrains Mono', monospace; color: #D9CCDF; margin-top: 4px"><span>−100</span><span>0</span><span>+100</span></div>
+</div>
+<div style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 16px; backdrop-filter: blur(18px); font-size: 13px; line-height: 1.6">
+<div style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">NIFTY 50 LEVELS</div>
+<div style="color: #fff; margin-top: 6px">R 24,156 · 24,170</div>
+<div style="color: #fff">S 23,982 · 23,968</div>
+<div style="color: #D9CCDF">CPR 24,062 – 24,076</div>
+</div>
+<div style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 16px; backdrop-filter: blur(18px); font-size: 13px; line-height: 1.6">
+<div style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">BANK NIFTY LEVELS</div>
+<div style="color: #fff; margin-top: 6px">R 52,488 · 52,545</div>
+<div style="color: #fff">S 52,019 · 51,962</div>
+<div style="color: #D9CCDF">CPR 52,225 – 52,282</div>
+</div>
+</div>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.14); padding-top: 14px">
+<span style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">Generated 08:45 IST · decision support, not investment advice</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button style="border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">See supporting numbers</button>
+<button style="border: 0; background: #fff; color: #140A1E; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">Write today's trade plan</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.global.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.global.span}}" style="grid-column: span {{T.global.span}}; order: {{T.global.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">How the world's markets closed overnight. Mostly green abroad usually means a calmer or higher open here.</p></sc-if>
+<div class="th"><div><div class="kk">A1 · Global cues</div><h3 class="tt">Global indicators</h3></div><span class="chip pos">Positive · weighted +0.52%</span></div>
+<div style="overflow-x: auto"><div style="min-width: 620px">
+<div class="rw hd" style="grid-template-columns: 1.5fr 1fr .8fr .7fr .5fr 84px 1.1fr">
+<span>Index</span><span class="n">Last</span><span class="n">Chg</span><span class="n">%</span><span class="n">Wt</span><span>5-day</span><span>Session</span></div>
+<sc-for list="{{glob}}" as="r" hint-placeholder-count="7">
+<div class="rw" style="grid-template-columns: 1.5fr 1fr .8fr .7fr .5fr 84px 1.1fr">
+<span style="font-weight: 600">{{r.name}}</span><span class="n">{{r.last}}</span><span class="n {{r.cls}}">{{r.chg}}</span><span class="n {{r.cls}}" style="font-weight: 600">{{r.pct}}</span><span class="n fl">{{r.wt}}</span>
+<svg width="80" height="24" viewBox="0 0 80 24" aria-hidden="true"><polyline points="{{r.sp}}" fill="none" stroke="{{r.col}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+<span style="font-size: 12px; color: #54465E">{{r.status}}</span>
+</div>
+</sc-for>
+</div></div>
+<div class="ts">Cut-offs ±0.50% · weights editable in Settings · licensed vendor feed · as of 08:52 IST</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.currency.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.currency.span}}" style="grid-column: span {{T.currency.span}}; order: {{T.currency.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">A weaker rupee (more ₹ per $) tends to help exporters such as IT and pharma, and hurt companies that import.</p></sc-if>
+<div class="th"><div><div class="kk">A3 · Currency</div><h3 class="tt">Currency</h3></div><span class="chip amb">Rupee soft</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="background: #FBF8FC; border-radius: 16px; padding: 12px">
+<div class="hd">DXY</div><div style="font: 400 26px/1.2 Anton, sans-serif">104.12</div><div class="dn" style="font-size: 13px; font-weight: 600">−0.19 · −0.18%</div>
+</div>
+<div style="background: #FBF8FC; border-radius: 16px; padding: 12px">
+<div class="hd">{{fxLabel}}</div><div style="font: 400 26px/1.2 Anton, sans-serif">{{fxVal}}</div><div class="{{fxCls}}" style="font-size: 13px; font-weight: 600">{{fxChg}}</div>
+</div>
+</div>
+<div class="seg" role="group" aria-label="Quote convention">
+<button class="sb {{fxA}}" onClick="{{fxMarket}}">₹ per $</button><button class="sb {{fxB}}" onClick="{{fxInverse}}">$ per ₹ (rupee strength)</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<div style="display: flex; justify-content: space-between"><span style="color: #54465E">US 10-year yield</span><span style="font-weight: 600">4.18% <span class="up">−3 bp</span></span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #54465E">India VIX</span><span style="font-weight: 600">13.42 <span class="up">−2.1%</span></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip pos">IT exporters +</span><span class="chip pos">Pharma exporters +</span><span class="chip neg">Import-heavy −</span></div>
+<div class="ts">Vendor feed · as of 08:50 IST</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.commods.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.commods.span}}" style="grid-column: span {{T.commods.span}}; order: {{T.commods.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Oil and metal prices move some Indian sectors. The tags show who usually gains or loses.</p></sc-if>
+<div class="th"><div><div class="kk">A2 · Commodities</div><h3 class="tt">Commodities</h3></div><span class="chip amb">Crude up · watch OMCs</span></div>
+<div>
+<sc-for list="{{comm}}" as="r" hint-placeholder-count="4">
+<div class="rw" style="grid-template-columns: 1.2fr 1fr .8fr 64px">
+<span style="font-weight: 600">{{r.name}}</span><span class="n">{{r.last}}</span><span class="n {{r.cls}}" style="font-weight: 600">{{r.pct}}</span>
+<svg width="64" height="24" viewBox="0 0 80 24" aria-hidden="true"><polyline points="{{r.sp}}" fill="none" stroke="{{r.col}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip neg">OMCs −</span><span class="chip neg">Paints −</span><span class="chip neg">Tyres −</span><span class="chip neg">Aviation −</span><span class="chip pos">Upstream +</span><span class="chip neu">Jewellery · gold-loan NBFCs</span></div>
+<div class="ts">Impact tags rule-based, editable · as of 08:51 IST</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.indices.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.indices.span}}" style="grid-column: span {{T.indices.span}}; order: {{T.indices.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Gift Nifty trades before India opens, so it hints at the opening gap. Pivots and CPR are levels where price often pauses or turns.</p></sc-if>
+<div class="th"><div><div class="kk">A4 · Indian indices</div><h3 class="tt">Gift Nifty and index levels</h3></div><span class="chip pos">Expected open: Gap up</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 160px; background: #FBF8FC; border-radius: 16px; padding: 12px"><div class="hd">Gift Nifty · live</div><div style="font: 400 26px/1.2 Anton, sans-serif">24,141.00</div><div class="up" style="font-size: 13px; font-weight: 600">Premium +58.6 vs close</div></div>
+<div style="flex: 1 1 160px; background: #FBF8FC; border-radius: 16px; padding: 12px"><div class="hd">Implied gap</div><div style="font: 400 26px/1.2 Anton, sans-serif" class="up">+0.24%</div><div style="font-size: 13px; color: #54465E">Flat band ±0.15%</div></div>
+<div style="flex: 1 1 160px; background: #FBF8FC; border-radius: 16px; padding: 12px"><div class="hd">India VIX</div><div style="font: 400 26px/1.2 Anton, sans-serif">13.42</div><div class="up" style="font-size: 13px; font-weight: 600">−0.29 · −2.1%</div></div>
+</div>
+<div style="overflow-x: auto"><div style="min-width: 600px">
+<div class="rw hd" style="grid-template-columns: 1.2fr repeat(6, 1fr)"><span>Index</span><span class="n">Prev close</span><span class="n">Prev high</span><span class="n">Prev low</span><span class="n">Pivot</span><span class="n">R1 / S1</span><span class="n">CPR</span></div>
+<sc-for list="{{idx}}" as="r" hint-placeholder-count="3">
+<div class="rw" style="grid-template-columns: 1.2fr repeat(6, 1fr)"><span style="font-weight: 600">{{r.name}}</span><span class="n">{{r.c}}</span><span class="n">{{r.h}}</span><span class="n">{{r.l}}</span><span class="n" style="font-weight: 600">{{r.p}}</span><span class="n">{{r.rs}}</span><span class="n fl">{{r.cpr}}</span></div>
+</sc-for>
+</div></div>
+<div class="ts">Classic pivots and CPR from previous session · exchange data via vendor · as of 08:52 IST</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.fii.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.fii.span}}" style="grid-column: span {{T.fii.span}}; order: {{T.fii.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Large foreign (FII) and domestic (DII) institutions. Their buying and selling shows where big money is flowing. These are yesterday’s figures.</p></sc-if>
+<div class="th"><div><div class="kk">A5 · Institutional flows</div><h3 class="tt">FII and DII activity</h3></div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip amb">As of 30 Nov · provisional</span><span class="chip neu">Neutral positioning</span></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 300px; overflow-x: auto">
+<div class="rw hd" style="grid-template-columns: 1fr repeat(3, 1fr) .9fr .9fr"><span>Cash · ₹ cr</span><span class="n">Buy</span><span class="n">Sell</span><span class="n">Net</span><span class="n">5D</span><span class="n">20D</span></div>
+<div class="rw" style="grid-template-columns: 1fr repeat(3, 1fr) .9fr .9fr"><span style="font-weight: 600">FII</span><span class="n">12,486</span><span class="n">13,770</span><span class="n dn" style="font-weight: 600">−1,284</span><span class="n dn">−4,820</span><span class="n dn">−11,350</span></div>
+<div class="rw" style="grid-template-columns: 1fr repeat(3, 1fr) .9fr .9fr"><span style="font-weight: 600">DII</span><span class="n">14,103</span><span class="n">12,087</span><span class="n up" style="font-weight: 600">+2,016</span><span class="n up">+6,940</span><span class="n up">+15,210</span></div>
+<div class="hd" style="margin-top: 14px">Participant net index futures · contracts</div>
+<sc-for list="{{part}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 60px 1fr 90px; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px">
+<span style="font-weight: 600">{{r.name}}</span>
+<div style="height: 10px; background: #F5EAF7; border-radius: 5px; position: relative"><div style="position: absolute; top: 0; height: 10px; border-radius: 5px; left: {{r.left}}%; width: {{r.w}}%; background: {{r.col}}"></div><div style="position: absolute; left: 50%; top: -3px; width: 1px; height: 16px; background: #6A5A74"></div></div>
+<span class="n {{r.cls}}" style="font-weight: 600">{{r.v}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 240px; background: #FBF8FC; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div class="hd">FII index futures · long share</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font: 400 34px/1 Anton, sans-serif">38.6%</span><span class="up" style="font-size: 13px; font-weight: 600">▲ 3.4 pp</span></div>
+<div style="position: relative; height: 12px; border-radius: 6px; display: flex; overflow: hidden"><div style="width: 30%; background: #F6CFC9"></div><div style="width: 40%; background: #EADFEE"></div><div style="width: 30%; background: #C9EBD6"></div></div>
+<div style="position: relative; height: 0"><div style="position: absolute; left: 38.6%; top: -16px; width: 4px; height: 20px; border-radius: 2px; background: #1E1428"></div></div>
+<div style="display: flex; justify-content: space-between; font: 500 10px 'JetBrains Mono', monospace; color: #6A5A74"><span>Bearish &lt;30</span><span>Neutral</span><span>&gt;70 Bullish</span></div>
+<div style="font-size: 13px; color: #54465E; line-height: 1.5">Long/short ratio 0.63 · 5-day trend rising. Index options: FII calls net long 45,210, puts net long 28,940. Stock futures long share 54.2%.</div>
+</div>
+</div>
+<div class="ts">NSE end-of-day publications · cash figures provisional until final release</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.events.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.events.span}}" style="grid-column: span {{T.events.span}}; order: {{T.events.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Scheduled news that can move prices today. Take extra care trading around these times.</p></sc-if>
+<div class="th"><div><div class="kk">A6 · Calendar</div><h3 class="tt">Today's events</h3></div><span class="chip neu">6 items</span></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{cal}}" as="e" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F5EAF7">
+<span style="font: 500 12px 'JetBrains Mono', monospace; color: #A30DA0">{{e.t}}</span>
+<div><div style="font-size: 13px; font-weight: 600">{{e.title}}</div><div style="font-size: 12px; color: #6A5A74">{{e.sub}}</div></div>
+</div>
+</sc-for>
+</div>
+<div class="ts">Exchange announcements and macro calendar · 08:45 IST</div>
+</section>
+</sc-if>
+
+</div>
+</sc-if>
+
+<!-- ============ PHASE B · TRADING PLAN ============ -->
+<sc-if value="{{isLive}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+
+<sc-if value="{{T.plan.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.plan.span}}" style="grid-column: span {{T.plan.span}}; order: {{T.plan.order}}; border: 2px solid {{planBorder}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Decide before the open what you will and won’t trade. Once locked, bots that follow the plan and your manual trades must stay inside it.</p></sc-if>
+<div class="th">
+<div><div class="kk">B0 · Today's trading plan · Tue 1 Dec</div><h3 class="tt" style="font-size: 28px">Plan your trade. Trade your plan.</h3></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="chip {{lockCls}}">{{lockText}}</span><button onClick="{{toggleLock}}" style="border: 0; background: #B80FB5; color: #fff; border-radius: 14px; padding: 0 18px; min-height: 44px; font-weight: 600">{{lockBtn}}</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="background: #FBF8FC; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<div class="hd">Market view · from pre-market</div>
+<div style="font: 400 28px/1.1 Anton, sans-serif; color: #14653A; text-transform: uppercase">Bullish</div>
+<div style="font-size: 13px; color: #54465E; line-height: 1.55">Gap up expected (+0.24%). Buy dips into CPR 24,062–24,076. View is wrong below 23,968, the previous day low.</div>
+<a href="#" onClick="{{goPre}}" style="font-size: 13px; font-weight: 600; margin-top: auto">Open pre-market →</a>
+</div>
+<div style="background: #FBF8FC; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div class="hd">Direction allowed</div>
+<div class="seg" role="group" aria-label="Direction allowed"><sc-for list="{{dirs}}" as="w" hint-placeholder-count="3"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div>
+<div class="hd" style="margin-top: 4px">Setups allowed</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{setupChips}}" as="x" hint-placeholder-count="5"><button class="chip {{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="border: 0; min-height: 32px">{{x.mark}} {{x.l}}</button></sc-for></div>
+</div>
+<div style="background: #FBF8FC; border-radius: 16px; padding: 14px">
+<div class="hd">Risk limits</div>
+<sc-for list="{{risk}}" as="r" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 13px; border-bottom: 1px solid #EADFEE"><span style="color: #54465E">{{r.k}}</span><b>{{r.v}}</b></div></sc-for>
+</div>
+<div style="background: #FBF8FC; border-radius: 16px; padding: 14px">
+<div class="hd">Time rules · IST</div>
+<sc-for list="{{times}}" as="r" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 5px 0; font-size: 13px; border-bottom: 1px solid #EADFEE"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #A30DA0">{{r.k}}</span><span>{{r.v}}</span></div></sc-for>
+</div>
+</div>
+<div class="ts">Bots that follow the plan take its direction, setups, risk and time rules. Manual trades are checked against the same rules.</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.align.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.align.span}}" style="grid-column: span {{T.align.span}}; order: {{T.align.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Bots trade on their own. Turn on Follow plan so each one only takes trades that match today’s plan.</p></sc-if>
+<div class="th">
+<div><div class="kk">B1 · Bot alignment</div><h3 class="tt">Align bots to the plan</h3></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="chip {{alignCls}}">{{alignText}}</span><button onClick="{{alignAll}}" style="border: 1px solid #B80FB5; background: #fff; color: #A30DA0; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">Align all to plan</button></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{align}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; border: 1px solid #EADFEE; border-left: 5px solid {{a.col}}; border-radius: 14px; padding: 10px 14px">
+<div style="flex: 2 1 200px; min-width: 0"><div class="kk" style="color: {{a.col}}">{{a.chain}} · {{a.mode}}</div><div style="font-size: 14px; font-weight: 700">{{a.name}}</div><div style="font-size: 12px; color: #54465E">{{a.trades}} trades today · <span class="{{a.pcls}}" style="font-weight: 700">{{a.pnl}}</span></div></div>
+<div style="flex: 1 1 130px; font-size: 12px; color: #54465E; line-height: 1.6">Direction <b style="color: #1E1428">{{a.dirL}}</b><br>Setup <b style="color: #1E1428">{{a.setup}}</b></div>
+<div style="flex: 2 1 180px"><span class="chip {{a.scls}}" style="white-space: normal">{{a.stxt}}</span></div>
+<div style="display: flex; gap: 8px; align-items: center">
+<label style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; min-height: 44px"><input type="checkbox" checked="{{a.follow}}" onChange="{{a.toggle}}" style="width: 20px; height: 20px; accent-color: #B80FB5; margin: 0">Follow plan</label>
+<button onClick="{{a.pause}}" style="border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 10px; min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 600">{{a.pauseL}}</button>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="ts">Follow plan filters each bot's orders by direction, setup, risk per trade and time rules. Pausing stops new orders and keeps open positions.</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.manual.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.manual.span}}" style="grid-column: span {{T.manual.span}}; order: {{T.manual.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Placing a trade yourself? Enter entry, stop and target. Kasse sizes it from your risk limit and checks it against the plan before it goes anywhere.</p></sc-if>
+<div class="th">
+<div><div class="kk">B2 · Manual trading bot</div><h3 class="tt">Manual trade</h3></div>
+<div class="seg" role="group" aria-label="Mode"><sc-for list="{{mmodes}}" as="w" hint-placeholder-count="2"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-ins" class="hd">Instrument</label>
+<select id="mt-ins" value="{{insVal}}" onChange="{{onIns}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #1E1428; background: #fff">
+<option value="0">NIFTY 01 Dec 24200 CE · lot 65</option>
+<option value="1">NIFTY 01 Dec 24100 PE · lot 65</option>
+<option value="2">BANKNIFTY 30 Dec 52500 CE · lot 30</option>
+<option value="3">INFY Dec FUT · lot 400</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-broker" class="hd">Broker</label>
+<select id="mt-broker" value="{{mbroker}}" onChange="{{onBroker}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #1E1428; background: #fff">
+<option value="Zerodha">Zerodha · default · logged in</option>
+<option value="Dhan">Dhan · logged out</option>
+</select>
+<span style="font-size: 12px; color: #54465E">Change the default in <a href="Connections.dc.html">Connection setup</a>.</span>
+</div>
+<div class="seg" role="group" aria-label="Side" style="align-self: flex-start"><sc-for list="{{msides}}" as="w" hint-placeholder-count="2"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="padding: 6px 22px">{{w.l}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="mt-en" class="hd">Entry trigger</label><input id="mt-en" type="number" step="0.05" value="{{entry}}" onChange="{{onEntry}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="mt-sl" class="hd">Stop</label><input id="mt-sl" type="number" step="0.05" value="{{stop}}" onChange="{{onStop}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="mt-tg" class="hd">Target</label><input id="mt-tg" type="number" step="0.05" value="{{target}}" onChange="{{onTarget}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-setup" class="hd">Setup tag</label>
+<select id="mt-setup" value="{{msetup}}" onChange="{{onSetup}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #1E1428; background: #fff">
+<option value="ORB">ORB</option><option value="Pullback to VWAP">Pullback to VWAP</option><option value="Breakout">Breakout</option><option value="Gap fill">Gap fill</option><option value="Advisor call">Advisor call</option>
+</select>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Size by risk</div><div style="font-size: 14px; font-weight: 700">{{lotsTxt}}</div></div>
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Max loss</div><div style="font-size: 14px; font-weight: 700">{{maxLoss}}</div></div>
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Reward to risk</div><div style="font-size: 14px; font-weight: 700">{{rrTxt}}</div></div>
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Direction</div><div class="{{mdirCls}}" style="font-size: 14px; font-weight: 700">{{mdirTxt}}</div></div>
+</div>
+<div>
+<div class="hd" style="margin-bottom: 4px">Plan check</div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; border-bottom: 1px solid #F5EAF7"><span>{{c.t}}</span><span class="chip {{c.cls}}" style="font-size: 11px; padding: 2px 8px">{{c.txt}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-note" class="hd">Pre-trade note · thesis and plan</label>
+<textarea id="mt-note" value="{{note}}" onChange="{{onNote}}" rows="2" placeholder="Why this trade, and what makes you exit early?" style="border: 1px solid #EADFEE; border-radius: 12px; padding: 10px; font: 400 13px/1.5 Inter, sans-serif; resize: vertical"></textarea>
+</div>
+<span class="chip {{blockCls}}" style="white-space: normal; align-self: flex-start">{{blockMsg}}</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{arm}}" disabled="{{blocked}}" style="flex: 1 1 140px; border: 0; background: {{armBg}}; color: {{armFg}}; border-radius: 14px; padding: 0 14px; min-height: 46px; font-weight: 600">Arm bot on trigger</button>
+<button onClick="{{placeNow}}" disabled="{{blocked}}" style="flex: 1 1 100px; border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 14px; padding: 0 14px; min-height: 46px; font-weight: 600">Place now</button>
+</div>
+<sc-if value="{{hasArmed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="hd">Manual bot orders</div>
+<sc-for list="{{armed}}" as="o" hint-placeholder-count="1"><div style="border: 1px solid #EADFEE; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 1.5">{{o.txt}}</span><div style="display: flex; justify-content: space-between; align-items: center"><span class="chip {{o.cls}}" style="font-size: 11px; padding: 2px 8px">{{o.st}}</span><button onClick="{{o.cancel}}" style="border: 0; background: transparent; color: #A30DA0; font-size: 12px; font-weight: 600; min-height: 32px">Cancel</button></div></div></sc-for>
+</div>
+</sc-if>
+<div class="ts">Paper first. Live orders go to your own broker account.</div>
+</section>
+</sc-if>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="Terminal.dc.html" style="grid-column: span 12; order: 99; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #140A1E; border-radius: 22px; padding: 18px 22px; color: #D9CCDF">
+<span><span style="display: block; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">LIVE TRADE MONITOR</span><span style="display: block; font: 400 24px/1.2 Anton, sans-serif; color: #FFFFFF; text-transform: uppercase">Watch the market and your bots live</span><span style="font-size: 13px">Momentum, sectors, scanners, event feed, open positions and today’s P&amp;L are in the Trading terminal.</span></span>
+<span style="background: #B80FB5; color: #FFFFFF; border-radius: 14px; padding: 12px 18px; font-weight: 600; font-size: 14px">Open Trading terminal →</span>
+</a>
+</div>
+</sc-if>
+
+<!-- ============ PHASE C · REVIEW ============ -->
+<sc-if value="{{isPost}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+
+<sc-if value="{{T.closing.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.closing.span}}" style="grid-column: span {{T.closing.span}}; order: {{T.closing.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">How the day ended, and the levels to watch tomorrow.</p></sc-if>
+<div class="th"><div><div class="kk">C1 · Close 15:30 IST</div><h3 class="tt">Closing snapshot</h3></div><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip neu">VIX 12.96 ▼3.4%</span><span class="chip neu">PCR 1.12</span><span class="chip pos">A/D 34 : 16</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{close}}" as="c" hint-placeholder-count="3">
+<div style="background: #FBF8FC; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<div class="hd">{{c.name}}</div>
+<div style="font: 400 28px/1.1 Anton, sans-serif">{{c.c}}</div>
+<div class="up" style="font-size: 13px; font-weight: 600">{{c.chg}}</div>
+<div style="font: 500 11px/1.6 'JetBrains Mono', monospace; color: #54465E">O {{c.o}} · H {{c.h}}<br>L {{c.l}} · {{c.vol}}</div>
+<div style="font-size: 12px; color: #54465E; border-top: 1px solid #EADFEE; padding-top: 6px; margin-top: 4px">Next: P {{c.p}} · R1 {{c.r1}} · S1 {{c.s1}}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 13px; line-height: 1.6"><b class="up">Sector leaders:</b> IT +1.61%, Auto +1.18%, Pharma +0.92% · <b class="dn">Laggards:</b> Realty −1.38%, Metal −1.02%, PSU Bank −0.71%</div>
+<div class="ts">Exchange close · 15:45 IST</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.report.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.report.span}}" style="grid-column: span {{T.report.span}}; order: {{T.report.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Your day in numbers. A profit factor above 1 means winners outweighed losers.</p></sc-if>
+<div class="th"><div><div class="kk">C3 · Auto-generated 15:45</div><h3 class="tt">Daily report</h3></div><span class="chip pos">Net positive</span></div>
+<div style="font: 400 40px/1 Anton, sans-serif" class="up">+₹1,683.50</div>
+<div style="display: flex; flex-direction: column; font-size: 13px">
+<sc-for list="{{rep}}" as="r" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">{{r.k}}</span><b>{{r.v}}</b></div></sc-for>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto">
+<button style="border: 0; background: #B80FB5; color: #fff; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">Download report</button>
+<button style="border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600">Share to desk</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.movers.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.movers.span}}" style="grid-column: span {{T.movers.span}}; order: {{T.movers.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">The biggest moves of the day. High delivery % means buyers held shares overnight instead of trading them intraday.</p></sc-if>
+<div class="th"><div><div class="kk">C2 · Movers</div><h3 class="tt">Gainers and losers</h3></div>
+<div class="seg" role="group" aria-label="Universe"><sc-for list="{{unis}}" as="w" hint-placeholder-count="3"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div><div class="hd up" style="padding: 0 4px 4px">Top gainers</div>
+<div class="rw hd" style="grid-template-columns: 1.3fr .8fr .6fr .7fr 1.2fr"><span>Symbol</span><span class="n">%</span><span class="n">Vol ×</span><span class="n">Deliv</span><span>Flags</span></div>
+<sc-for list="{{gain}}" as="r" hint-placeholder-count="4"><div class="rw" style="grid-template-columns: 1.3fr .8fr .6fr .7fr 1.2fr"><span style="font-weight: 700">{{r.sym}}</span><span class="n up" style="font-weight: 600">{{r.pct}}</span><span class="n">{{r.vol}}</span><span class="n">{{r.del}}</span><span style="font-size: 11px; color: #5B1A8C; font-weight: 600">{{r.flag}}</span></div></sc-for>
+</div>
+<div><div class="hd dn" style="padding: 0 4px 4px">Top losers</div>
+<div class="rw hd" style="grid-template-columns: 1.3fr .8fr .6fr .7fr 1.2fr"><span>Symbol</span><span class="n">%</span><span class="n">Vol ×</span><span class="n">Deliv</span><span>Flags</span></div>
+<sc-for list="{{lose}}" as="r" hint-placeholder-count="4"><div class="rw" style="grid-template-columns: 1.3fr .8fr .6fr .7fr 1.2fr"><span style="font-weight: 700">{{r.sym}}</span><span class="n dn" style="font-weight: 600">{{r.pct}}</span><span class="n">{{r.vol}}</span><span class="n">{{r.del}}</span><span style="font-size: 11px; color: #5B1A8C; font-weight: 600">{{r.flag}}</span></div></sc-for>
+</div>
+</div>
+<div class="ts">Delivery % from exchange bhavcopy · bulk and block deals after 17:00 IST</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.flows.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.flows.span}}" style="grid-column: span {{T.flows.span}}; order: {{T.flows.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Institutional flows for today arrive in the evening. Kasse fills them into tomorrow’s pre-market view.</p></sc-if>
+<div class="th"><div><div class="kk">C3 · Evening data</div><h3 class="tt">Evening FII and DII</h3></div><span class="chip amb">Awaiting data</span></div>
+<div style="border: 1px dashed #E5C98F; background: #FFF8EA; border-radius: 16px; padding: 12px; font-size: 13px; line-height: 1.5; color: #6B4A00">Provisional cash flows for 1 Dec are not published yet (usually after 18:00 IST). Showing 30 Nov until they arrive.</div>
+<div style="display: flex; flex-direction: column; font-size: 13px">
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">FII cash net · 30 Nov</span><b class="dn">−₹1,284 cr</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">DII cash net · 30 Nov</span><b class="up">+₹2,016 cr</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">Participant-wise OI</span><b>Expected ~19:00 IST</b></div>
+</div>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 13px; min-height: 44px"><input type="checkbox" checked="{{appendFlows}}" onChange="{{toggleAppend}}" style="width: 20px; height: 20px; accent-color: #B80FB5; margin: 0">Append to tomorrow's pre-market view</label>
+<div class="ts">Checked 17:20 IST · next check 17:35</div>
+</section>
+</sc-if>
+
+
+
+<sc-if value="{{T.board.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.board.span}}" style="grid-column: span {{T.board.span}}; order: {{T.board.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Your strategies ranked by average result per trade, so one lucky day doesn’t top the table.</p></sc-if>
+<div class="th"><div><div class="kk">B5 · Ranked by expectancy</div><h3 class="tt">Leaderboard</h3></div><span class="chip neu">Desk sharing: off</span></div>
+<div>
+<div class="rw hd" style="grid-template-columns: 20px 1.6fr .6fr .9fr"><span>#</span><span>Strategy</span><span class="n">PF</span><span class="n">₹ / trade</span></div>
+<sc-for list="{{lb}}" as="r" hint-placeholder-count="5"><div class="rw" style="grid-template-columns: 20px 1.6fr .6fr .9fr"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #A30DA0">{{r.rk}}</span><span><b>{{r.name}}</b><br><span style="font-size: 11px; color: #6A5A74">{{r.meta}}</span></span><span class="n">{{r.pf}}</span><span class="n {{r.cls}}" style="font-weight: 700">{{r.exp}}</span></div></sc-for>
+</div>
+<div class="ts">Last 30 sessions · not ranked on raw P&amp;L · opt-in to share</div>
+</section>
+</sc-if>
+
+<sc-if value="{{T.watch.on}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="{{T.watch.span}}" style="grid-column: span {{T.watch.span}}; order: {{T.watch.order}}">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Names to look at first tomorrow, with the reason each one is here.</p></sc-if>
+<div class="th"><div><div class="kk">C3 · Wed 2 Dec</div><h3 class="tt">Next-day watchlist</h3></div><span class="chip blu">5 names</span></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{wl}}" as="w" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #F5EAF7; font-size: 13px"><b>{{w.sym}}</b><span style="color: #54465E; text-align: right">{{w.why}}</span></div></sc-for>
+</div>
+<div class="hd">Tomorrow's calendar</div>
+<div style="font-size: 13px; line-height: 1.6; color: #54465E">10:30 Services PMI (Nov) · [Company] ex-dividend · [IPO name] closes</div>
+<button style="border: 0; background: #B80FB5; color: #fff; border-radius: 14px; padding: 0 16px; min-height: 44px; font-weight: 600; margin-top: auto">Set alerts for watchlist</button>
+</section>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{showMore}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{goDetailed}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border: 1px dashed #DCCDE3; background: #FFFFFF; border-radius: 16px; padding: 12px 16px; min-height: 52px; font-family: Inter, sans-serif; text-align: left">
+<span style="font-size: 14px; color: #1E1428"><b>Simple view</b> · {{hiddenTxt}}</span><span style="font-size: 13px; font-weight: 700; color: #A30DA0">Show all tiles →</span>
+</button>
+</sc-if>
+
+<!-- ============ OTHER MARKETS · GENERIC PACK ============ -->
+<sc-if value="{{isGen}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+<sc-if value="{{gPre}}" hint-placeholder-val="{{ true }}">
+<section class="tile" style="grid-column: span 12; background: #140A1E; border-color: #2A1D36; color: #D9CCDF; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: {{g.col}}; opacity: .35; filter: blur(80px); top: -150px; right: 10%"></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">{{g.name}} · PRE-MARKET SUMMARY · {{g.cur}}</div>
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 13px">Market bias</span><span style="font: 400 52px/1 Anton, sans-serif; text-transform: uppercase; color: {{g.biasCol}}">{{g.bias}}</span></div>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; color: #FFFFFF"><sc-for list="{{g.reasons}}" as="r" hint-placeholder-count="3"><li>{{r}}</li></sc-for></ol>
+</div>
+<div style="flex: 1 1 360px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<sc-for list="{{g.cards}}" as="c" hint-placeholder-count="3"><div style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 14px; backdrop-filter: blur(18px)"><div style="font: 500 11px 'JetBrains Mono', monospace">{{c.k}}</div><div style="font: 400 24px/1.15 Anton, sans-serif; color: #FFFFFF; margin-top: 4px">{{c.v}}</div><div style="font-size: 12px; margin-top: 2px">{{c.sub}}</div></div></sc-for>
+</div>
+</div>
+</section>
+<section class="tile" style="grid-column: span 8">
+<div class="th"><div><div class="kk">{{g.name}} · indices and futures</div><h3 class="tt">Market cues</h3></div><span class="chip neu">{{g.cur}}</span></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">{{g.cueHelp}}</p></sc-if>
+<div style="overflow-x: auto"><div style="min-width: 520px">
+<div class="rw hd" style="grid-template-columns: 1.6fr 1fr .8fr 1.4fr"><span>Instrument</span><span class="n">Last</span><span class="n">%</span><span>Note</span></div>
+<sc-for list="{{g.cues}}" as="r" hint-placeholder-count="5"><div class="rw" style="grid-template-columns: 1.6fr 1fr .8fr 1.4fr"><b>{{r.n}}</b><span class="n">{{r.v}}</span><span class="n {{r.cls}}" style="font-weight: 600">{{r.p}}</span><span style="font-size: 12px; color: #54465E">{{r.note}}</span></div></sc-for>
+</div></div>
+<div class="ts">Vendor feed · sample data · as of {{g.asof}}</div>
+</section>
+<section class="tile" style="grid-column: span 4">
+<div class="th"><div><div class="kk">{{g.name}} · calendar · local time</div><h3 class="tt">Today’s events</h3></div></div>
+<sc-for list="{{g.events}}" as="e" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F5EAF7"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #A30DA0">{{e.t}}</span><span style="font-size: 13px"><b>{{e.n}}</b><br><span style="color: #6A5A74; font-size: 12px">{{e.d}}</span></span></div></sc-for>
+</section>
+</sc-if>
+<sc-if value="{{gPlan}}" hint-placeholder-val="{{ false }}">
+<section class="tile" style="grid-column: span 7; border: 2px solid #14653A">
+<div class="th"><div><div class="kk">{{g.name}} · today’s trading plan · {{g.cur}}</div><h3 class="tt" style="font-size: 26px">Plan your trade. Trade your plan.</h3></div><span class="chip pos">Locked</span></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Each market has its own plan, risk limits and currency. Bots in this market follow this plan, not the India plan.</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div class="box"><div class="hd">Direction and setups</div><div style="font: 400 24px/1.2 Anton, sans-serif; text-transform: uppercase">{{g.planDir}}</div><div style="font-size: 13px; color: #54465E; margin-top: 4px">{{g.planSetups}}</div></div>
+<div class="box"><div class="hd">Risk limits · {{g.cur}}</div><sc-for list="{{g.risk}}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 13px; border-bottom: 1px solid #EADFEE"><span style="color: #54465E">{{r.k}}</span><b>{{r.v}}</b></div></sc-for></div>
+<div class="box"><div class="hd">Time rules · {{g.tzName}}</div><sc-for list="{{g.times}}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 86px 1fr; gap: 8px; padding: 4px 0; font-size: 13px; border-bottom: 1px solid #EADFEE"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #A30DA0">{{r.k}}</span><span>{{r.v}}</span></div></sc-for></div>
+</div>
+</section>
+<section class="tile" style="grid-column: span 5">
+<div class="th"><div><div class="kk">{{g.name}} · bot alignment</div><h3 class="tt">Bots in this market</h3></div></div>
+<sc-for list="{{g.bots}}" as="b" hint-placeholder-count="2"><div style="border: 1px solid #EADFEE; border-left: 5px solid {{b.col}}; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" title="{{b.mkName}}" style="width: 18px; height: 12px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: inline-block; vertical-align: middle">
+<sc-if value="{{b.fIn}}" hint-placeholder-val="{{ true }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{b.fUs}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{b.fAe}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span><b style="font-size: 14px">{{b.n}}</b></span><span class="chip {{b.mcls}}" style="font-size: 11px; padding: 2px 8px">{{b.m}}</span></div><span style="font-size: 12px; color: #54465E">{{b.mkName}} · {{b.chain}} · {{b.broker}}</span><span class="chip pos" style="font-size: 11px; padding: 2px 8px; align-self: flex-start">Follows plan</span></div></sc-for>
+<a href="Terminal.dc.html" class="bp" style="display: flex; align-items: center; justify-content: center; text-decoration: none">Watch live in Trading terminal →</a>
+</section>
+</sc-if>
+<sc-if value="{{gPost}}" hint-placeholder-val="{{ false }}">
+<section class="tile" style="grid-column: span 8">
+<div class="th"><div><div class="kk">{{g.name}} · {{g.closeLabel}}</div><h3 class="tt">Closing snapshot</h3></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{g.close}}" as="c" hint-placeholder-count="3"><div class="box"><div class="hd">{{c.n}}</div><div style="font: 400 26px/1.15 Anton, sans-serif">{{c.v}}</div><div class="{{c.cls}}" style="font-size: 13px; font-weight: 600">{{c.p}}</div></div></sc-for>
+</div>
+</section>
+<section class="tile" style="grid-column: span 4">
+<div class="th"><div><div class="kk">{{g.name}} · your day</div><h3 class="tt">Daily report</h3></div></div>
+<div class="{{g.pcls}}" style="font: 400 38px/1 Anton, sans-serif">{{g.pnlTxt}}</div>
+<div style="font-size: 13px; color: #54465E">≈ {{g.pnlConv}} · {{g.trades}}</div>
+<a href="Main.dc.html" style="font-size: 13px; font-weight: 600">Journal these trades →</a>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ TRADE JOURNAL · POST-MARKET · EVERY COUNTRY ============ -->
+<sc-if value="{{jShow}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Trade journal" class="tile" style="border: 2px solid #5B1A8C">
+<div class="th">
+<div><div class="kk" style="color: #5B1A8C">C3 · Trade journal · {{jMarket}} · {{jDate}}</div><h2 class="tt" style="font-size: 28px">Journal today’s trades</h2></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip {{jDoneCls}}">{{jDoneTxt}}</span><span class="chip neu">Plan followed · {{jAdh}}</span><a href="Diary.dc.html" style="font-size: 13px; font-weight: 600; align-self: center">Open Trading diary →</a></div>
+</div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Two minutes per trade, while it’s fresh. Write why you took it and what happened, tag your mood and any mistake. Patterns appear in your weekly review.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div role="listbox" aria-label="Today’s trades" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{jTrades}}" as="j" hint-placeholder-count="5">
+<button role="option" aria-selected="{{j.sel}}" onClick="{{j.pick}}" style="text-align: left; border: 2px solid {{j.bd}}; background: {{j.bg}}; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-family: Inter, sans-serif">
+<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><b style="font-size: 13px; color: #1E1428">{{j.sym}}</b><b class="{{j.cls}}" style="font-size: 13px">{{j.pnl}}</b></span>
+<span style="font-size: 11px; color: #6A5A74">{{j.bot}} · {{j.time}}</span>
+<span class="chip {{j.scls}}" style="font-size: 11px; padding: 2px 8px; align-self: flex-start">{{j.st}}</span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 2 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px; background: #FBF8FC; border-radius: 18px; padding: 16px">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><div><div class="hd">{{je.bot}} · {{je.time}}</div><b style="font-size: 16px">{{je.sym}}</b></div><b class="{{je.cls}}" style="font: 400 24px Anton, sans-serif">{{je.pnl}}</b></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="jn-th" class="hd">Before · why I took it</label><textarea id="jn-th" value="{{je.thesis}}" onChange="{{je.onThesis}}" rows="3" placeholder="Setup, level, what would prove me wrong" style="border: 1px solid #DCCDE3; border-radius: 12px; padding: 10px; font: 400 13px/1.5 Inter, sans-serif; resize: vertical; background: #FFFFFF"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="jn-po" class="hd">After · what happened</label><textarea id="jn-po" value="{{je.post}}" onChange="{{je.onPost}}" rows="3" placeholder="Did it play out? What would I do differently?" style="border: 1px solid #DCCDE3; border-radius: 12px; padding: 10px; font: 400 13px/1.5 Inter, sans-serif; resize: vertical; background: #FFFFFF"></textarea></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="hd">Followed the plan?</span><div class="seg" role="group" aria-label="Followed the plan"><sc-for list="{{je.plans}}" as="w" hint-placeholder-count="3"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div></div>
+<button style="border: 1px dashed #DCCDE3; background: #FFFFFF; color: #5B1A8C; border-radius: 12px; padding: 0 14px; min-height: 40px; font-weight: 600; font-size: 13px">{{je.shot}}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="hd">How I felt</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{je.emos}}" as="x" hint-placeholder-count="6"><button onClick="{{x.pick}}" aria-pressed="{{x.on}}" class="chip {{x.cls}}" style="border: 0; min-height: 32px">{{x.l}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span class="hd">Mistakes, if any</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{je.mis}}" as="x" hint-placeholder-count="6"><button onClick="{{x.pick}}" aria-pressed="{{x.on}}" class="chip {{x.cls}}" style="border: 0; min-height: 32px">{{x.l}}</button></sc-for></div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><button class="bp" onClick="{{je.save}}">{{je.saveTxt}}</button><button class="bs" onClick="{{je.next}}">Next trade →</button><span style="font-size: 12px; color: #54465E">{{je.hint}}</span></div>
+</div>
+<aside style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="box"><div class="hd">This week · plan followed</div>
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: end; height: 70px; margin-top: 8px"><sc-for list="{{jWeek}}" as="w" hint-placeholder-count="5"><div title="{{w.tip}}" style="display: flex; flex-direction: column; justify-content: flex-end; height: 100%"><div style="height: {{w.h}}%; background: {{w.c}}; border-radius: 4px 4px 0 0"></div></div></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font: 500 10px 'JetBrains Mono', monospace; color: #6A5A74; text-align: center; margin-top: 4px"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span></div></div>
+<div class="box"><div class="hd">Most repeated mistakes</div><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px"><sc-for list="{{jTop}}" as="x" hint-placeholder-count="3"><span class="chip {{x.cls}}">{{x.l}}</span></sc-for></div></div>
+<a href="#" style="font-size: 13px; font-weight: 600">Open weekly review →</a>
+</aside>
+</div>
+</section>
+</sc-if>
+
+
+
+<footer style="border-top: 1px solid #EADFEE; padding-top: 14px; font-size: 12px; line-height: 1.6; color: #6A5A74">Kasse is a technology platform, not a broker or financial intermediary. Outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss. All figures on this page are sample data for illustration.</footer>
+</main>
+</div>
+</template>
+<script type="text/plain" id="dc-js-Main">
+const REG = {
+  pre: [['summary','Pre-market summary',12],['global','Global indicators',8],['currency','Currency',4],['commods','Commodities',4],['indices','Indian indices',8],['fii','FII and DII activity',8],['events','Today’s events',4]],
+  live: [['plan','Today’s trading plan',12],['align','Bot alignment',8],['manual','Manual trading bot',4]],
+  post: [['closing','Closing snapshot',8],['report','Daily report',4],['movers','Gainers and losers',8],['flows','Evening FII and DII',4],['board','Leaderboard',4],['watch','Next-day watchlist',4]]
+};
+const SIZES = [['S',4,'small · 1/3'],['M',6,'medium · 1/2'],['L',8,'large · 2/3'],['XL',12,'full width']];
+const PH = {
+  pre: { label: 'Pre-market', time: '07:30–09:15', kicker: 'PHASE A · PRE-MARKET', goal: 'Market bias within 60 seconds of opening. Shortlist ready by 09:20.', col: '#0B6C99', name: 'Phase A · Pre-market' },
+  live: { label: 'Trading plan', time: '09:15–15:30', kicker: 'PHASE B · TRADING PLAN · LIVE MARKET', goal: 'Lock the plan, align every bot to it, and trade manually only inside it.', col: '#A30DA0', name: 'Phase B · Trading plan' },
+  post: { label: 'Post-market', time: 'after 15:30', kicker: 'PHASE C · POST-MARKET REVIEW', goal: 'Journal every trade today. Set tomorrow’s watchlist before you log off.', col: '#5B1A8C', name: 'Phase C · Post-market' }
+};
+const IC = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  chart: 'M4 19h16M6 16l4-5 3 3 5-7',
+  chat: 'M4 5h16v11H9l-5 4z',
+  db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  cog: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+  term: 'M3 5h18v14H3zM7 10l3 2-3 2M12 15h5',
+  pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  tool: 'M14.5 6.5a4 4 0 005 5L13 18l-2 2-4-4 2-2 6.5-6.5zM5 19l2-2'
+};
+const NAV = [
+  ['Dashboard', [['Market day','home','subs'],['Community','chat']]],
+  ['Trade', [['Trading terminal','term','tsubs']]],
+  ['Kasse Dots', [['Dot Builder','grid'],['Configure agent','cog'],['Monitor agents','pulse']]],
+  ['Testing', [['Back testing','chart'],['Back testing logs','doc']]],
+  ['Setup', [['Connection setup','db'],['Infra setup','server'],['Signal Trap setup','cog'],['Tool setup','tool']]]
+];
+const AG = [
+  { id: 'orb', name: 'ORB Strategy V8', chain: 'Idea → Trade', col: '#0B6C99', mode: 'LIVE', dir: 'both', setup: 'ORB', trades: 3, pnl: '+₹1,236.25', pcls: 'up' },
+  { id: 'piv', name: 'Structural Pivot Strategy V2', chain: 'Idea → Trade', col: '#0B6C99', mode: 'LIVE', dir: 'long', setup: 'Breakout', trades: 2, pnl: '−₹412.75', pcls: 'dn' },
+  { id: 'bnf', name: 'BANKNIFTY Agent', chain: 'Advises → Trade', col: '#5B1A8C', mode: 'PAPER', dir: 'short', setup: 'Advisor call', trades: 1, pnl: '−₹432.00', pcls: 'dn' },
+  { id: 'trap', name: 'Signal Trap · TradingView', chain: 'Signals → Trade', col: '#B80FB5', mode: 'PAPER', dir: 'both', setup: 'Gap fill', trades: 1, pnl: '+₹1,292.00', pcls: 'up' }
+];
+const CH = {
+  sig: { n: 'Signals → Trade', k: 'CHAIN 01', col: '#B80FB5', dot: '#F27BEF', d: 'Machine and app signals become orders automatically.', add: '+ Add a Trade Signal agent' },
+  adv: { n: 'Advises → Trade', k: 'CHAIN 02', col: '#5B1A8C', dot: '#C9A2EE', d: 'A SEBI-registered advisor’s call, executed by your agent.', add: '+ Hire a Trade Advise agent' },
+  idea: { n: 'Idea → Trade', k: 'CHAIN 03', col: '#0B6C99', dot: '#3FB8EE', d: 'Your own logic, built in Kasse Dots, run by an agent.', add: '+ Build a bot in Kasse Dots' }
+};
+const BOTS = [
+  { id: 'trap', chain: 'sig', name: 'Signal Trap · TradingView', src: 'TradingView alerts · NIFTY options', mode: 'PAPER', st: 'run', trades: 1, pnl: 1292.00, last: '11:38 · exit NIFTY 24150 CE at target' },
+  { id: 'chk', chain: 'sig', name: 'Chartink breakout signals', src: 'Chartink scan · stock F&O', mode: 'LIVE', st: 'wait', trades: 0, pnl: 0, last: '11:20 · scan matched 0 names · waiting' },
+  { id: 'bnf', chain: 'adv', name: 'BANKNIFTY Agent', src: '[SEBI-registered advisor] · index options', mode: 'PAPER', st: 'run', trades: 1, pnl: -432.00, last: '10:55 · bought BANKNIFTY 52500 PE' },
+  { id: 'eqa', chain: 'adv', name: '[Advisor] equity swing calls', src: '[SEBI-registered advisor] · cash equity', mode: 'LIVE', st: 'paused', trades: 0, pnl: 0, last: '09:30 · paused by you' },
+  { id: 'orb', chain: 'idea', name: 'ORB Strategy V8', src: 'Kasse Dots · NIFTY options', mode: 'LIVE', st: 'run', trades: 3, pnl: 1236.25, last: '11:42 · trailed stop to 112.00' },
+  { id: 'piv', chain: 'idea', name: 'Structural Pivot Strategy V2', src: 'Kasse Dots · NIFTY options', mode: 'LIVE', st: 'run', trades: 2, pnl: -412.75, last: '11:41 · short signal blocked by plan' },
+  { id: 'man', chain: 'idea', name: 'Manual trading bot', src: 'Your trade tickets · plan-checked', mode: 'PAPER', st: 'wait', trades: 0, pnl: 0, last: 'No armed orders' }
+];
+const POS = [
+  { sym: 'NIFTY 01 Dec 24200 CE', chain: 'idea', bot: 'ORB Strategy V8', mode: 'LIVE', qty: 65, entry: 118.40, base: 131.25, amp: 1.8, sl: 112.00, tg: 152.00 },
+  { sym: 'BANKNIFTY 30 Dec 52500 PE', chain: 'adv', bot: 'BANKNIFTY Agent', mode: 'PAPER', qty: 30, entry: 312.50, base: 298.10, amp: 4.2, sl: 288.00, tg: 360.00 }
+];
+const PEND = [
+  { chain: 'idea', txt: 'NIFTY 01 Dec 24250 CE · buy above 96.50 · 1 lot', bot: 'ORB Strategy V8 · live', st: 'Waiting for trigger' },
+  { chain: 'sig', txt: 'Any F&O breakout · max 1 lot', bot: 'Chartink breakout signals · live', st: 'Listening' }
+];
+const LOGS = [
+  ['11:42:05', 'idea', 'ORB Strategy V8', 'NIFTY 24200 CE · trail stop 108.00 → 112.00'],
+  ['11:41:52', 'guard', 'Plan guard', 'Structural Pivot V2 · short signal on NIFTY blocked · plan is long only'],
+  ['11:38:10', 'sig', 'Signal Trap', 'NIFTY 24150 CE · exit at target 142.60 · +₹1,292.00 · paper'],
+  ['11:20:44', 'sig', 'Chartink', 'scan run · 0 F&O names matched · waiting'],
+  ['10:55:31', 'adv', 'BANKNIFTY Agent', 'advisor call received · buy 52500 PE @ 312.50 · paper fill'],
+  ['10:40:02', 'idea', 'ORB Strategy V8', 'NIFTY 24050 PE · exit · +₹555.75'],
+  ['10:12:18', 'idea', 'ORB Strategy V8', 'NIFTY 24050 PE · entry filled @ 148.15 · 65 qty'],
+  ['09:41:16', 'idea', 'Structural Pivot V2', 'NIFTY 24100 CE · stop hit · −₹1,989.00'],
+  ['09:30:00', 'you', 'You', 'paused [Advisor] equity swing calls'],
+  ['09:12:40', 'guard', 'Plan guard', 'plan locked · long only · ₹2,000 risk per trade']
+];
+const LOGCOL = { sig: '#F27BEF', adv: '#C9A2EE', idea: '#3FB8EE', guard: '#FFE0A3', you: '#D9CCDF' };
+const IND = {
+  in: [
+    ['India', 'giftnifty', 'Gift Nifty', '24,141.0', 0.24, 'Hints at the Nifty open', 1], ['India', 'nifty', 'Nifty 50', '24,082.4', null, 'Previous close', 1], ['India', 'banknifty', 'Bank Nifty', '52,310.6', null, 'Previous close', 1],
+    ['India', 'sensex', 'Sensex', '79,240.2', null, 'Previous close', 0], ['India', 'vix', 'India VIX', '13.42', -2.1, 'Expected volatility', 1], ['India', 'pcr', 'Nifty PCR', '1.12', null, 'Put-call ratio', 0],
+    ['India', 'fii', 'FII cash · 30 Nov', '−₹1,284 cr', null, 'Foreign institutions, net', 1], ['India', 'usdinr', 'USD/INR', '84.62', 0.05, 'Rupee per dollar', 1],
+    ['Commodities', 'brent', 'Brent crude', '$71.42', 1.35, 'Moves OMCs, paints, aviation', 1], ['Commodities', 'gold', 'Gold', '$2,684', -0.22, 'Jewellery, gold-loan lenders', 0],
+    ['Global', 'sp', 'S&P 500', '6,412.3', 0.78, 'Global cue · 25% weight', 1], ['Global', 'nasdaq', 'Nasdaq', '21,108.4', 1.05, 'Global cue · 25% weight', 1], ['Global', 'nikkei', 'Nikkei 225', '39,880.5', 0.62, 'Global cue · 15% weight', 1],
+    ['Global', 'dow', 'Dow Jones', '44,520.1', 0.21, 'Global cue · 10% weight', 1], ['Global', 'hangseng', 'Hang Seng', '24,215.7', -0.35, 'Global cue · 10% weight', 1], ['Global', 'dax', 'DAX', '23,860.0', -0.18, 'Global cue · 10% weight', 1], ['Global', 'asx', 'ASX 200', '8,412.6', 0.12, 'Global cue · 5% weight', 1]
+  ],
+  us: [
+    ['US futures', 'es', 'S&P 500 futures', '6,421.50', 0.12, 'Hints at the open', 1], ['US futures', 'nq', 'Nasdaq 100 futures', '21,188.25', 0.31, 'Tech direction', 1], ['US futures', 'ym', 'Dow futures', '44,560', 0.05, 'Blue chips', 0], ['US futures', 'rty', 'Russell 2000 futures', '2,412.8', -0.10, 'Small caps', 0],
+    ['Risk and rates', 'vix', 'VIX', '14.80', -3.9, 'Expected volatility', 1], ['Risk and rates', 'us10y', 'US 10-year yield', '4.18%', -0.7, 'Rates pressure on growth stocks', 1], ['Risk and rates', 'dxy', 'DXY', '104.12', -0.18, 'Dollar strength', 1],
+    ['Commodities and crypto', 'wti', 'WTI crude', '$67.88', 1.28, 'Energy stocks', 0], ['Commodities and crypto', 'gold', 'Gold', '$2,684', -0.22, 'Safe-haven demand', 0], ['Commodities and crypto', 'btc', 'Bitcoin', '[price]', null, 'Crypto-linked stocks', 0]
+  ],
+  ae: [
+    ['UAE', 'dfmgi', 'DFM General Index', '[level]', 0.42, 'Dubai market', 1], ['UAE', 'adx', 'FTSE ADX General', '[level]', null, 'Abu Dhabi market', 0], ['UAE', 'usdaed', 'USD/AED', '3.6725', 0, 'Pegged to the dollar', 1],
+    ['Global', 'brent', 'Brent crude', '$71.42', 1.35, 'Energy and banks', 1], ['Global', 'us10y', 'US 10-year yield', '4.18%', -0.7, 'Rates drive UAE bank margins', 1], ['Global', 'sp', 'S&P 500', '6,412.3', 0.78, 'Global risk mood', 0], ['Global', 'gold', 'Gold', '$2,684', -0.22, 'Safe-haven demand', 0]
+  ]
+};
+const GKEY = { 'S&P 500': 'sp', 'Nasdaq': 'nasdaq', 'Nikkei 225': 'nikkei', 'Dow Jones': 'dow', 'Hang Seng': 'hangseng', 'DAX': 'dax', 'ASX 200': 'asx' };
+const TOPCH = {
+  in: [['India VIX 13.42 ▼2.1%', 'India VIX measures expected volatility. Lower means calmer markets.', 'neu'], ['Expiry day · NIFTY', 'NIFTY weekly options expire today.', 'amb'], ['Bias: Bullish', 'From the India pre-market summary', 'pos']],
+  us: [['VIX 14.8 ▼3.9%', 'Expected volatility for US stocks.', 'neu'], ['ISM at 10:00 ET', 'Market-moving release today.', 'amb'], ['Bias: Neutral', 'From the US pre-market summary', 'neu']],
+  ae: [['Brent $71.42 ▲1.35%', 'Oil moves UAE energy and banks.', 'neu'], ['DFM 10:00–14:45 GST', 'Main session today.', 'amb'], ['Bias: Neutral', 'From the UAE pre-market summary', 'neu']],
+  all: [['3 markets · 10 bots', 'Markets from your subscribed bots.', 'neu'], ['US pre-market now', 'United States pre-market is open.', 'blu'], ['Bias: India bullish', 'Strongest view across markets.', 'pos']]
+};
+const CHC2 = { neu: ['#F5EAF7', '#5B1A8C'], amb: ['#FFF1D6', '#6B4A00'], pos: ['#E3F7EC', '#14653A'], blu: ['#E1F1F9', '#0B5A80'] };
+const MPOS = {
+  in: [{ sym: 'NIFTY 01 Dec 24200 CE', chain: 'Idea → Trade', col: '#0B6C99', bot: 'ORB Strategy V8', mode: 'LIVE', qty: 65, entry: 118.40, base: 131.25, amp: 1.8, sl: 112.00, tg: 152.00 },
+       { sym: 'BANKNIFTY 30 Dec 52500 PE', chain: 'Advises → Trade', col: '#5B1A8C', bot: 'BANKNIFTY Agent', mode: 'PAPER', qty: 30, entry: 312.50, base: 298.10, amp: 4.2, sl: 288.00, tg: 360.00 }],
+  us: [{ sym: 'AAPL · 20 shares · swing', chain: 'Advises → Trade', col: '#5B1A8C', bot: '[Advisor] US tech swing calls', mode: 'LIVE', qty: 20, entry: 232.10, base: 234.25, amp: 0.35, sl: 226.50, tg: 244.00 }],
+  ae: []
+};
+const MLOG = {
+  in: [['11:42:05 IST', 'idea', 'ORB Strategy V8', 'NIFTY 24200 CE · trail stop 108.00 → 112.00'], ['11:41:52 IST', 'guard', 'Plan guard', 'Structural Pivot V2 · short signal blocked · plan is long only'], ['11:38:10 IST', 'sig', 'Signal Trap', 'NIFTY 24150 CE · exit at target · +₹1,292.00 · paper'], ['10:55:31 IST', 'adv', 'BANKNIFTY Agent', 'advisor call · buy 52500 PE @ 312.50 · paper fill'], ['09:01:12 IST', 'sig', 'Chartink', 'order route failed · Dhan session expired']],
+  us: [['06:30:00 ET', 'idea', 'Nasdaq ORB', 'pre-market · waiting for the 09:30 open'], ['05:12:40 ET', 'adv', '[Advisor] US tech swing', 'holding AAPL · stop 226.50'], ['04:00:00 ET', 'guard', 'Plan guard', 'US plan locked · $25 risk per trade']],
+  ae: [['14:41:20 GST', 'sig', '[UAE equity signals]', 'exit [stock] · −AED 145.00 · paper'], ['10:22:05 GST', 'sig', '[UAE equity signals]', 'entry [stock] @ AED [price] · paper'], ['09:30:00 GST', 'guard', 'Plan guard', 'UAE plan locked · long only']]
+};
+const MLOGCOL = { sig: '#F27BEF', adv: '#C9A2EE', idea: '#3FB8EE', guard: '#FFE0A3' };
+const JT = {
+  in: [['in1', 'NIFTY 01 Dec 24100 CE', 'Structural Pivot V2', '09:20 → 09:41', -1989.00, 'need'], ['in2', 'NIFTY 01 Dec 24100 CE', 'ORB Strategy V8', '09:31 → 09:44', -154.75, 'done'],
+       ['in3', 'NIFTY 01 Dec 24150 CE', 'Structural Pivot V2', '10:05 → 10:52', 1576.25, 'done'], ['in4', 'NIFTY 01 Dec 24050 PE', 'ORB Strategy V8', '10:12 → 10:40', 555.75, 'need'],
+       ['in5', 'NIFTY 01 Dec 24150 CE', 'Signal Trap · paper', '10:41 → 11:38', 1292.00, 'done'], ['in6', 'BANKNIFTY 30 Dec 52500 PE', 'BANKNIFTY Agent · paper', '10:55 → open', -432.00, 'need'], ['in7', 'NIFTY 01 Dec 24200 CE', 'ORB Strategy V8', '11:08 → open', 835.25, 'open']],
+  us: [['us1', 'QQQ call [sample]', 'Nasdaq ORB · paper', '30 Nov 09:42 → 10:15 ET', 169.40, 'need'], ['us2', 'AAPL · 20 shares', '[Advisor] US tech swing', '30 Nov → open', 43.00, 'open']],
+  ae: [['ae1', '[stock] · 500 shares', '[UAE equity signals] · paper', '10:22 → 14:41 GST', -145.00, 'need']]
+};
+const JPRE = {
+  in1: { thesis: 'Break above yesterday’s pivot with volume. Wrong if back below 24,060.', post: '', plan: 'part', emo: ['FOMO'], mis: ['Early entry'] },
+  in2: { thesis: 'ORB long above 24,094.', post: 'Range failed, stopped out quickly. Fine, it was a valid setup.', plan: 'yes', emo: ['Calm'], mis: ['None'] },
+  in3: { thesis: 'Second pivot break, volume 1.8×.', post: 'Worked to target. Waited for the candle close this time.', plan: 'yes', emo: ['Confident'], mis: ['None'] },
+  in5: { thesis: 'TradingView ORB alert.', post: 'Paper trade hit target. Consider going live after 5 days.', plan: 'yes', emo: ['Calm'], mis: ['None'] },
+  in7: { thesis: 'ORB long, plan bias bullish, VIX under 18.', post: '', plan: 'yes', emo: ['Calm'], mis: [] },
+  us2: { thesis: 'Advisor swing call, stop 226.50.', post: '', plan: 'yes', emo: ['Calm'], mis: [] }
+};
+const EMOS = ['Calm', 'Confident', 'FOMO', 'Fear', 'Revenge', 'Bored'];
+const MISS = ['None', 'Early entry', 'Late exit', 'Moved stop', 'Oversized', 'No setup'];
+const g0 = (m) => ({ us: '$75 · agents stop if hit', ae: 'AED 300 · agents stop if hit' }[m] || '');
+const FX = { INR: 1, USD: 84.62, AED: 23.0415 };
+const CSYM = { INR: '₹', USD: '$', AED: 'AED ' };
+const MK = {
+  in: { name: 'India', ex: 'NSE · BSE', cur: 'INR', tz: 330, tzName: 'IST', col: '#B80FB5', pnl: 1683.50, bias: 'Bullish', biasCol: '#14653A',
+    seg: { pre: [450, 555], live: [555, 930], post: [930, 1080] }, days: [1, 2, 3, 4, 5],
+    bots: [['ORB Strategy V8', 'LIVE', '#0B6C99'], ['Structural Pivot Strategy V2', 'LIVE', '#0B6C99'], ['BANKNIFTY Agent', 'PAPER', '#5B1A8C'], ['+ 4 more', '', '#EADFEE']] },
+  us: { name: 'United States', ex: 'NYSE · Nasdaq', cur: 'USD', tz: -300, tzName: 'ET', col: '#0B6C99', pnl: 212.40, bias: 'Neutral', biasCol: '#5B1A8C',
+    seg: { pre: [240, 570], live: [570, 960], post: [960, 1200] }, days: [1, 2, 3, 4, 5],
+    bots: [['Nasdaq ORB', 'PAPER', '#0B6C99'], ['[Advisor] US tech swing calls', 'LIVE', '#5B1A8C']] },
+  ae: { name: 'UAE', ex: 'DFM', cur: 'AED', tz: 240, tzName: 'GST', col: '#5B1A8C', pnl: -145.00, bias: 'Neutral', biasCol: '#5B1A8C',
+    seg: { pre: [570, 600], live: [600, 885], post: [885, 900] }, days: [1, 2, 3, 4, 5],
+    bots: [['[UAE equity signals]', 'PAPER', '#B80FB5']] }
+};
+const GEN = {
+  us: {
+    reasons: ['S&P 500 futures +0.12% and Nasdaq futures +0.31% ahead of the open.', 'US 10-year yield eases to 4.18%.', 'ISM Manufacturing at 10:00 ET can swing the first hour.'],
+    cards: [['EXPECTED OPEN', 'Flat to up', 'S&P futures +0.12%'], ['S&P 500 LEVELS', 'R 6,440', 'S 6,385'], ['VIX', '14.8', '−0.6 · calm']],
+    cueHelp: 'US stocks trade from 09:30 to 16:00 New York time (18:30 to 01:00 in Dubai). Futures trade overnight and hint at the open.',
+    cues: [['S&P 500 futures', '6,421.50', 0.12, 'Pre-market'], ['Nasdaq 100 futures', '21,188.25', 0.31, 'Tech leads'], ['Dow futures', '44,560', 0.05, ''], ['VIX', '14.80', -3.9, 'Lower is calmer'], ['US 10-year yield', '4.18%', -0.7, '−3 bp'], ['DXY', '104.12', -0.18, 'Dollar softer']],
+    events: [['10:00', 'ISM Manufacturing (Nov)', 'Macro · market-moving'], ['16:05', '[Company] earnings', 'After the close'], ['All day', 'Thin volume after the holiday week', 'Expect wider spreads']],
+    planDir: 'Both ways', planSetups: 'ORB, VWAP pullback', risk: [['Capital', '$5,000'], ['Risk per trade', '$25 · 0.5%'], ['Daily loss cap', '$75'], ['Max trades', '4']],
+    times: [['09:30–09:35', 'No entries · opening noise'], ['15:45', 'No new trades'], ['15:55', 'Flat before the close']],
+    close: [['S&P 500', '6,404.20', 0.48], ['Nasdaq Composite', '20,912.60', 0.71], ['Dow Jones', '44,486.10', 0.22]], closeLabel: 'last session · 30 Nov', trades: '2 trades · 1 open', asof: '06:40 ET'
+  },
+  ae: {
+    reasons: ['Brent +1.35% supports energy and banking names.', 'Asian markets mixed overnight.', 'Property stocks led the last session.'],
+    cards: [['DFM GENERAL INDEX', '[level]', 'Sample · confirm feed'], ['SESSION', '10:00–14:45', 'Pre-open from 09:30'], ['CURRENCY', 'AED', 'Pegged to USD']],
+    cueHelp: 'DFM trades Monday to Friday, 10:00 to 14:45 Dubai time, with a pre-open from 09:30 and a short closing session to 15:00.',
+    cues: [['DFM General Index', '[level]', 0.42, 'Sample'], ['Brent crude', '$71.42', 1.35, 'Supports energy'], ['US 10-year yield', '4.18%', -0.7, 'Rates matter for banks'], ['USD/AED', '3.6725', 0, 'Peg']],
+    events: [['09:30', 'Pre-open session', 'Orders queue before the open'], ['All day', '[Company] cash dividend record date', 'Corporate action'], ['14:45', 'Pre-closing session', 'Closing price is set']],
+    planDir: 'Long only', planSetups: 'Breakout, dividend capture', risk: [['Capital', 'AED 20,000'], ['Risk per trade', 'AED 100 · 0.5%'], ['Daily loss cap', 'AED 300'], ['Max trades', '3']],
+    times: [['10:00–10:10', 'No entries · settle first'], ['14:30', 'No new trades'], ['14:45', 'Closing session']],
+    close: [['DFM General Index', '[level]', 0.42], ['[Top gainer]', 'AED [price]', 2.1], ['[Top loser]', 'AED [price]', -1.6]], closeLabel: 'today’s close · 15:00 GST', trades: '1 trade · closed', asof: '15:05 GST'
+  }
+};
+const GS = [
+  ['1', 'Connect your broker', 'Kasse places orders in your own account. Log in each trading day before 09:15.', 'Login needed', 'neg', 'GettingStarted.dc.html'],
+  ['2', 'Choose where bots run', 'Kasse Cloud keeps agents running even when your computer is off.', 'Done · Kasse Cloud', 'pos', 'GettingStarted.dc.html'],
+  ['3', 'Read the pre-market summary', 'One card tells you the likely mood of the market and why.', 'Done today', 'pos', 'GettingStarted.dc.html'],
+  ['4', 'Lock a trading plan', 'Direction, setups and risk limits, decided before the open.', 'Locked 09:12', 'pos', 'GettingStarted.dc.html'],
+  ['5', 'Paper trade one bot for 5 days', 'Practise with no money at risk. Go live only when the results hold up.', 'Day 2 of 5', 'amb', 'GettingStarted.dc.html'],
+  ['6', 'Journal every trade', 'A two-line note per trade. Review the week on Friday.', '3 notes pending', 'amb', 'GettingStarted.dc.html']
+];
+const GLOSS = [
+  ['Gift Nifty', 'Nifty futures traded in GIFT City before the Indian market opens. A hint of the opening price.'],
+  ['Gap up / gap down', 'Market opens above or below yesterday’s close.'],
+  ['Pivot, R1, S1', 'Levels worked out from yesterday’s high, low and close. R is resistance (a ceiling), S is support (a floor).'],
+  ['CPR', 'Central pivot range. A narrow CPR often comes before a trending day.'],
+  ['India VIX', 'Expected volatility for the next 30 days. Higher means bigger swings.'],
+  ['FII / DII', 'Foreign and domestic institutional investors, such as funds and insurers.'],
+  ['OI (open interest)', 'Number of open futures or option contracts. Rising OI with rising price suggests fresh buying.'],
+  ['PCR', 'Put-call ratio. Puts open divided by calls open.'],
+  ['R-multiple', 'Profit or loss measured in units of the risk you took. +2R means you made twice what you risked.'],
+  ['Paper mode', 'Trades are simulated with live prices. No real money moves.']
+];
+const SETUPS = ['ORB', 'Pullback to VWAP', 'Breakout', 'Gap fill', 'Advisor call'];
+const DIRL = { long: 'Long only', short: 'Short only', both: 'Both ways' };
+const INS = [['NIFTY 01 Dec 24200 CE', 65, 'CE'], ['NIFTY 01 Dec 24100 PE', 65, 'PE'], ['BANKNIFTY 30 Dec 52500 CE', 30, 'CE'], ['INFY Dec FUT', 400, 'FUT']];
+const RISK = [['Capital in plan', '₹2,00,000'], ['Risk per trade', '₹2,000 · 1%'], ['Daily loss cap', '₹5,000'], ['Max trades', '8 · used 7'], ['Max open positions', '2'], ['Losing streak stop', '3 in a row']];
+const TIMES = [['09:15–09:20', 'No entries · opening noise'], ['14:00', 'Expiry day · no new option buys'], ['15:00', 'No new trades'], ['15:15', 'Square off intraday']];
+const f2 = (n, d = 2) => Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sg = (n, d = 2) => (n >= 0 ? '+' : '−') + f2(n, d);
+const cl = (n) => n > 0 ? 'up' : n < 0 ? 'dn' : 'fl';
+const spark = (a) => { const mn = Math.min(...a), mx = Math.max(...a), r = (mx - mn) || 1; return a.map((v, i) => (i * 80 / (a.length - 1)).toFixed(1) + ',' + (22 - (v - mn) / r * 20).toFixed(1)).join(' '); };
+const sc = (a) => a[a.length - 1] >= a[0] ? '#14653A' : '#9B1C13';
+const heat = (v) => v >= 1 ? ['#BFE9CF', '#0B4426'] : v >= 0.3 ? ['#DDF3E6', '#14653A'] : v > -0.3 ? ['#F5EAF7', '#3A1258'] : v > -1 ? ['#FBE1DD', '#8A1C12'] : ['#F4C4BC', '#6E140C'];
+const opt = (list, cur, set) => list.map(([k, l]) => ({ l, cls: k === cur ? 'on' : '', pick: set(k) }));
+
+const GLOB = [['S&P 500',6412.3,0.78,'25%','Closed · futures',[6310,6342,6328,6371,6362,6412]],['Nasdaq',21108.4,1.05,'25%','Closed · futures',[20640,20790,20710,20880,20889,21108]],['Nikkei 225',39880.5,0.62,'15%','Open',[39410,39520,39610,39480,39634,39880]],['Dow Jones',44520.1,0.21,'10%','Closed · futures',[44210,44380,44290,44450,44427,44520]],['Hang Seng',24215.7,-0.35,'10%','Open',[24480,24390,24410,24330,24301,24215]],['DAX',23860.0,-0.18,'10%','Closed · futures',[23710,23820,23940,23900,23903,23860]],['ASX 200',8412.6,0.12,'5%','Open',[8360,8390,8371,8402,8402,8412]]];
+const COMM = [['Brent crude','$71.42',1.35,[69.1,69.8,70.2,69.9,70.47,71.42]],['WTI crude','$67.88',1.28,[65.9,66.4,66.8,66.5,67.02,67.88]],['Gold','$2,684',-0.22,[2702,2695,2690,2698,2690,2684]],['Silver','$31.45',0.40,[31.0,31.3,31.1,31.2,31.32,31.45]]];
+const IDX = [['Nifty 50',24082.40,24156.10,23968.25,24068.92,24169.58,23981.73,24062.18,24075.66],['Bank Nifty',52310.55,52488.00,51962.30,52253.62,52544.93,52019.23,52225.15,52282.09],['Sensex',79240.18,79488.60,78902.35,79210.38,79518.40,78932.15,79195.48,79225.28]];
+const PART = [['FII',-102340],['DII',68210],['Pro',12480],['Client',21650]];
+const CAL = [['10:30','HSBC India Manufacturing PMI (Nov)','Macro release'],['All day','Auto monthly sales (Nov)','Auto sector · company filings'],['Today','NIFTY weekly expiry','F&O · expect higher option decay'],['Today','[Company] · ex-dividend','Corporate action · record date tomorrow'],['10:00','[IPO name] · opens','Mainboard · price band [₹ – ₹]'],['20:30','US ISM Manufacturing (Nov)','Global · after Indian close']];
+const SEC = [['IT',1.42,'9/1'],['Auto',1.08,'12/3'],['Pharma',0.86,'14/6'],['Consumption',0.41,'19/11'],['FMCG',0.32,'9/6'],['Private Bank',0.22,'6/4'],['Fin Services',0.18,'11/9'],['Bank',0.15,'7/5'],['Infra',0.05,'15/15'],['Energy',-0.12,'18/22'],['PSE',-0.28,'8/12'],['Media',-0.44,'4/6'],['PSU Bank',-0.62,'2/10'],['Metal',-0.88,'3/12'],['Realty',-1.21,'1/9']];
+const WF = { open: 1, m15: 0.35, h1: 0.6, day: 1.1 };
+const MOM = {
+  long: [['INFY','IT',1912.40,2.35,'2.8×','+6.2%',1918,1894,['Above VWAP','Near day high','OI long build-up']],['M&M','Auto',3148.70,2.61,'3.4×','+7.9%',3156,3118,['52-week high zone','Volume surge']],['TCS','IT',4286.15,1.92,'2.1×','+4.8%',4298,4252,['ORB break','RS over sector']],['SUNPHARMA','Pharma',1842.30,1.58,'2.4×','+5.5%',1850,1826,['Above PDH','5m and 15m aligned']],['EICHERMOT','Auto',5612.00,1.74,'1.9×','+3.1%',5628,5566,['Pullback to VWAP']]],
+  short: [['DLF','Realty',812.45,-2.14,'2.6×','+5.8%',808,821,['Short build-up','Below VWAP']],['GODREJPROP','Realty',2518.30,-1.86,'2.2×','+4.1%',2508,2546,['Below PDL']],['TATASTEEL','Metal',148.20,-1.62,'2.9×','+6.6%',147.6,150.1,['Short build-up','Near day low']],['HINDALCO','Metal',642.85,-1.41,'1.8×','+3.2%',640,651,['RS under sector']],['SBIN','PSU Bank',812.30,-0.96,'1.6×','+2.4%',809,819,['Lower highs on 15m']]]
+};
+const FEED = [
+  ['orders','New order','10:42','[Capital goods co] wins ₹2,150 cr order','8.4% of market cap · 31% of annual revenue · [Client] · 24-month execution','Positive · 7/10','pos','+3.4% · 4.1× vol since 10:42','up'],
+  ['results','Results','09:20','[Pharma co] Q2 results vs consensus','Revenue +2.1% vs estimate · PAT −4.8% vs estimate · margin 21.4% (−120 bp) · guidance maintained','Negative · 6/10','neg','−2.2% · 2.6× vol since 09:20','dn'],
+  ['corp','Corporate action','09:05','[FMCG co] 1:1 bonus','Record date 12 Dec · ex-date 12 Dec','Positive · 3/10','pos','+0.6% · 1.2× vol','up'],
+  ['ipo','IPO','11:30','[IPO name] · day 2 subscription 4.6×','QIB 2.1× · NII 7.8× · Retail 5.2× · listing 8 Dec','Neutral','neu','Not listed yet','fl']
+];
+const SCANS = {
+  vol: [['PERSISTENT',6122.5,3.12,'Volume breakout over 20-day high','4.2×','4 min','pos'],['MARUTI',12884.0,1.41,'Volume breakout, closing above range','2.7×','18 min','neu'],['LUPIN',2186.4,2.05,'Breakout with volume confirmation','3.1×','9 min','pos'],['BEL',318.65,1.18,'Range expansion on volume','2.2×','42 min','neu']],
+  orb: [['INFY',1912.4,2.35,'15m opening-range breakout','2.8×','12 min','pos'],['M&M',3148.7,2.61,'15m opening-range breakout','3.4×','27 min','neu'],['DLF',812.45,-2.14,'15m opening-range breakdown','2.6×','6 min','pos'],['ICICIBANK',1356.2,0.42,'5m ORB, retesting high','1.4×','1 h 8 min','neu']],
+  high: [['M&M',3148.7,2.61,'New 52-week high','3.4×','22 min','neu'],['TCS',4286.15,1.92,'New 20-day high','2.1×','38 min','neu'],['DIVISLAB',6248.0,1.66,'New 52-week high','2.5×','3 min','pos'],['GODREJPROP',2518.3,-1.86,'New 20-day low','2.2×','14 min','neu']],
+  pat: [['HCLTECH',1968.3,1.22,'Bull flag breakout (15m)','1.9×','7 min','pos'],['ASIANPAINT',2412.6,-0.88,'Double top confirmed (1h)','1.6×','52 min','neu'],['TITAN',3622.1,0.54,'Inside bar, narrow range day','1.1×','2 h 4 min','neu'],['NTPC',372.4,-0.31,'Ascending triangle, testing top','1.3×','25 min','neu']]
+};
+const CLOSE = [['Nifty 50','24,198.65','+116.25 · +0.48%','24,128.50','24,236.80','24,071.15','₹1.12 lakh cr','24,168.87','24,266.58','24,100.93'],['Bank Nifty','52,512.30','+201.75 · +0.39%','52,405.00','52,618.40','52,180.25','₹38,420 cr','52,436.98','52,693.72','52,255.57'],['Sensex','79,622.45','+382.27 · +0.48%','79,402.10','79,756.90','79,188.40','₹9,860 cr','79,522.58','79,856.76','79,288.26']];
+const REP = [['Trades','7 · 2 wins · 4 losses · 1 open'],['Gross wins / losses','₹5,102.25 / −₹3,418.75'],['Profit factor','1.49'],['Average R','+0.24R'],['Plan adherence','71% · 5 of 7'],['Fees included','₹486.40']];
+const MOV = {
+  n50: [[['INFY','+2.48%','2.8×','58%','RS leader'],['M&M','+2.61%','3.4×','61%','52-week high'],['TCS','+1.98%','2.1×','55%',''],['SUNPHARMA','+1.64%','2.4×','49%','']],[['TATASTEEL','−1.71%','2.9×','38%','Unusual volume'],['HINDALCO','−1.44%','1.8×','41%',''],['SBIN','−0.98%','1.6×','44%',''],['ASIANPAINT','−0.91%','1.6×','52%','']]],
+  fno: [[['PERSISTENT','+3.40%','4.2×','46%','Unusual volume'],['DIVISLAB','+2.12%','2.5×','63%','52-week high'],['LUPIN','+2.05%','3.1×','51%','Bulk deal'],['M&M','+2.61%','3.4×','61%','52-week high']],[['DLF','−2.18%','2.6×','35%','Short build-up'],['GODREJPROP','−1.92%','2.2×','39%','20-day low'],['TATASTEEL','−1.71%','2.9×','38%','Unusual volume'],['NATIONALUM','−1.66%','2.0×','33%','']]],
+  n500: [[['[Smallcap A]','+9.84%','7.6×','42%','Block deal'],['[Midcap B]','+7.12%','5.1×','58%','52-week high'],['PERSISTENT','+3.40%','4.2×','46%',''],['[Smallcap C]','+6.40%','3.9×','37%','Unusual volume']],[['[Smallcap D]','−6.92%','4.4×','29%','Bulk deal'],['[Midcap E]','−4.85%','3.2×','34%',''],['DLF','−2.18%','2.6×','35%',''],['[Smallcap F]','−4.12%','2.8×','31%','52-week low']]]
+};
+const JR = [['NIFTY 01 Dec 24050 PE','ORB Strategy V8 · 10:12 → 10:40','+₹555.75','up'],['NIFTY 01 Dec 24100 CE','Structural Pivot V2 · 09:28 → 09:41','−₹1,989.00','dn'],['BANKNIFTY 30 Dec 52500 PE','BANKNIFTY Agent · paper · open','−₹432.00','dn']];
+const LB = [['1','ORB Strategy V8','212 trades · win 38%','1.62','+₹412','up'],['2','Structural Pivot Strategy V2','188 trades · win 34%','1.31','+₹238','up'],['3','Support Resistance v1','96 trades · win 31%','1.08','+₹64','up'],['4','Kasse V3 Strategy','44 trades · win 30%','0.94','−₹38','dn'],['5','VN SMC v1 strategy','61 trades · win 26%','0.81','−₹121','dn']];
+const WL = [['INFY','Closed at day high · RS leader'],['M&M','52-week high on 3.4× volume'],['DIVISLAB','Fresh 52-week high'],['DLF','Short build-up into close'],['[IPO name]','Listing watch · 8 Dec']];
+
+class Component extends DCLogic {
+  state = { now: Date.now(), phase: null, cfg: null, cfgOpen: false, saved: false, inv: false, side: 'long', win: 'open', cat: 'all', scan: 'vol', tf: '5m', uni: 'n50', append: true,
+    planDir: 'long', setups: { 'ORB': true, 'Pullback to VWAP': true, 'Breakout': true, 'Gap fill': false, 'Advisor call': false }, locked: true,
+    follow: { orb: true, piv: true, bnf: false, trap: false }, paused: {},
+    guided: true, gsOpen: false, mdSec: null, engaged: {}, market: 'all', dispCur: 'INR', mkPhase: {}, ind: {}, indOpen: false, kiOpen: true, monOpen: false, jSel: {}, jN: {}, view: 'dash', chainF: 'all', modeF: 'all', killed: false, killedAt: '',
+    ins: '0', mbroker: 'Zerodha', mside: 'buy', entry: '120', stop: '104', target: '152', msetup: 'ORB', mmode: 'paper', note: '', armed: [] };
+  defCfg() { const c = {}; for (const p in REG) REG[p].forEach(([id, , span], i) => { c[id] = { on: true, span, order: i }; }); return c; }
+  componentDidMount() {
+    try { const kk = window.localStorage.getItem('kasse-ki-open'); if (kk) this.setState({ kiOpen: kk === '1' }); } catch (e) {}
+    try { const ii = window.localStorage.getItem('kasse-indicators'); if (ii) this.setState({ ind: JSON.parse(ii) }); } catch (e) {}
+    try { const g = window.localStorage.getItem('kasse-gs-open'); if (g) this.setState({ gsOpen: g === '1' }); } catch (e) {}
+    try { const s = window.localStorage.getItem('kasse-marketday-layout-v2'); if (s) this.setState({ cfg: JSON.parse(s) }); } catch (e) {}
+    this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const s = this.state;
+    const cfg = Object.assign(this.defCfg(), s.cfg || {});
+    const set = (k) => (v) => () => this.setState({ [k]: v });
+    const d = new Date(s.now);
+    const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60000);
+    const mins = ist.getHours() * 60 + ist.getMinutes();
+    const dow = ist.getDay();
+    const p2 = (n) => String(n).padStart(2, '0');
+    const mkt = s.market === 'all' ? 'in' : s.market;
+    const hm = (x) => String(Math.floor(((x % 1440) + 1440) % 1440 / 60)).padStart(2, '0') + ':' + String(((x % 60) + 60) % 60).padStart(2, '0');
+    const segTxt = (m, k) => hm(MK[m].seg[k][0]) + '–' + hm(MK[m].seg[k][1]) + ' ' + MK[m].tzName;
+    const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+    const localOf = (m) => { const x = utcMin + MK[m].tz; return ((x % 1440) + 1440) % 1440; };
+    const dayOf = (m) => { const dd = new Date(d.getTime() + MK[m].tz * 60000); return dd.getUTCDay(); };
+    const phaseOf = (m) => { const lm = localOf(m), sg2 = MK[m].seg; return lm < sg2.live[0] ? 'pre' : lm < sg2.live[1] ? 'live' : 'post'; };
+    const statusOf = (m) => { const lm = localOf(m), sg2 = MK[m].seg; if (!MK[m].days.includes(dayOf(m))) return ['Closed · weekend', 'neu']; if (lm >= sg2.pre[0] && lm < sg2.pre[1]) return ['Pre-market', 'blu']; if (lm >= sg2.live[0] && lm < sg2.live[1]) return ['Open', 'pos']; if (lm >= sg2.post[0] && lm < sg2.post[1]) return ['Post-market', 'amb']; return ['Closed', 'neu']; };
+    const auto = phaseOf(mkt);
+    const mdS = s.mdSec || (auto === 'live' ? 'plan' : 'analysis');
+    const anaPh = (s.mkPhase[mkt] === 'pre' || s.mkPhase[mkt] === 'post') ? s.mkPhase[mkt] : (auto === 'post' ? 'post' : 'pre');
+    const phase = mdS === 'plan' ? 'live' : anaPh;
+    let statusText = 'Market open', statusCls = 'pos';
+    if (dow === 0 || dow === 6) { statusText = 'Closed · weekend'; statusCls = 'neu'; }
+    else if (mins < 540) { statusText = 'Pre-market'; statusCls = 'blu'; }
+    else if (mins < 555) { statusText = 'Pre-open session'; statusCls = 'amb'; }
+    else if (mins >= 930) { statusText = 'Market closed'; statusCls = 'neu'; }
+
+    const SIMPLE = { summary: 1, indices: 1, events: 1, plan: 1, align: 1, manual: 1, closing: 1, report: 1 };
+    const T = {};
+    for (const id in cfg) T[id] = { ...cfg[id], on: cfg[id].on && (!s.guided || !!SIMPLE[id]) };
+    const hiddenN = REG[phase] ? REG[phase].filter((r) => cfg[r[0]].on && s.guided && !SIMPLE[r[0]]).length : 0;
+    const upd = (id, patch) => { const c = JSON.parse(JSON.stringify(cfg)); Object.assign(c[id], patch); this.setState({ cfg: c, saved: false }); };
+    const ids = REG[phase].map((r) => r[0]).sort((a, b) => cfg[a].order - cfg[b].order);
+    const move = (id, dir) => () => {
+      const i = ids.indexOf(id), j = i + dir; if (j < 0 || j >= ids.length) return;
+      const c = JSON.parse(JSON.stringify(cfg)); const o = c[id].order; c[id].order = c[ids[j]].order; c[ids[j]].order = o;
+      this.setState({ cfg: c, saved: false });
+    };
+    const names = {}; REG[phase].forEach((r) => { names[r[0]] = r[1]; });
+    const cfgList = ids.map((id) => ({
+      id, name: names[id], on: cfg[id].on, bg: cfg[id].on ? '#fff' : '#FBF8FC',
+      toggle: () => upd(id, { on: !cfg[id].on }), up: move(id, -1), down: move(id, 1),
+      sizes: SIZES.map(([l, v, full]) => ({ l, full, cls: cfg[id].span === v ? 'on' : '', pick: () => upd(id, { span: v }) }))
+    }));
+
+    const usd = 84.62;
+    const sec = SEC.map(([name, v, ad]) => { const x = v * WF[s.win]; const [bg, fg] = heat(x); return { name, pct: sg(x) + '%', rs: sg(x - 0.38 * WF[s.win]), ad, bg, fg, x }; });
+    const sorted = sec.slice().sort((a, b) => b.x - a.x);
+    const feed = FEED.filter((f) => s.cat === 'all' || f[0] === s.cat).map(([k, cat, t, title, detail, sent, cls, react, rcls]) => ({ cat, t, title, detail, sent, cls, react, rcls }));
+    const mv = MOV[s.uni];
+    const mrow = (r) => ({ sym: r[0], pct: r[1], vol: r[2], del: r[3], flag: r[4] });
+    const scanFoot = { vol: 'Volume vs same time-of-day average', orb: 'Opening range 09:15–09:30', high: '20-day and 52-week extremes', pat: 'Pattern detection is a suggestion, check the chart' }[s.scan] + ' · ' + s.tf + ' timeframe · 11:42 IST';
+
+    // ---- Trading plan: bot alignment ----
+    const pd = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    const align = AG.map((a) => {
+      const follow = !!s.follow[a.id], paused = !!s.paused[a.id];
+      const cf = [];
+      if (s.planDir !== 'both' && a.dir !== 'both' && a.dir !== s.planDir) cf.push(DIRL[a.dir] + ' vs plan');
+      if (!s.setups[a.setup]) cf.push('setup not in plan');
+      let stxt, scls;
+      if (paused) { stxt = 'Paused · open positions kept'; scls = 'neu'; }
+      else if (follow) { stxt = cf.length ? 'Following plan · ' + cf.join(', ') + ' · orders blocked' : 'Aligned · plan filters on'; scls = cf.length ? 'blu' : 'pos'; }
+      else if (cf.length) { stxt = 'Conflict · ' + cf.join(', '); scls = 'neg'; }
+      else if (a.dir === 'both' && s.planDir !== 'both') { stxt = 'Can trade against plan'; scls = 'amb'; }
+      else { stxt = 'Aligned'; scls = 'pos'; }
+      return { ...a, follow, stxt, scls, ok: scls === 'pos' || scls === 'blu' || scls === 'neu', dirL: DIRL[a.dir],
+        toggle: () => this.setState({ follow: { ...s.follow, [a.id]: !follow } }),
+        pause: () => this.setState({ paused: { ...s.paused, [a.id]: !paused } }), pauseL: paused ? 'Resume' : 'Pause' };
+    });
+    const nOk = align.filter((a) => a.ok).length;
+
+    // ---- Manual trading bot ----
+    const [insName, lot, itype] = INS[+s.ins];
+    const buy = s.mside === 'buy';
+    const mdir = itype === 'PE' ? (buy ? 'short' : 'long') : (buy ? 'long' : 'short');
+    const en = parseFloat(s.entry) || 0, st = parseFloat(s.stop) || 0, tg = parseFloat(s.target) || 0;
+    const ru = Math.abs(en - st), rpl = ru * lot;
+    const lots = rpl > 0 ? Math.floor(2000 / rpl) : 0;
+    const rr = ru > 0 ? Math.abs(tg - en) / ru : 0;
+    const sideOk = buy ? (st < en && en < tg) : (st > en && en > tg);
+    const checks = [
+      ['Direction matches plan (' + DIRL[s.planDir].toLowerCase() + ')', s.planDir === 'both' || mdir === s.planDir],
+      ['Setup is in the plan', !!s.setups[s.msetup]],
+      ['Stop and target on the right side', sideOk],
+      ['Reward to risk 1.5 or better', rr >= 1.5],
+      ['At least 1 lot within ₹2,000 risk', lots >= 1],
+      ['Trades left today · 1 of 8', true],
+      ['Plan is locked', !!s.locked],
+      [s.mbroker + ' logged in · needed for live', s.mmode === 'paper' || s.mbroker === 'Zerodha']
+    ].map(([t, ok]) => ({ t, ok, txt: ok ? 'Pass' : 'Fail', cls: ok ? 'pos' : 'neg' }));
+    const fails = checks.filter((c) => !c.ok).length;
+    const inp = (k) => (e) => this.setState({ [k]: e.target.value });
+    const addOrder = (kind) => () => {
+      if (fails) return;
+      const txt = insName + ' · ' + (buy ? 'buy above ' : 'sell below ') + f2(en) + ' · SL ' + f2(st) + ' · T ' + f2(tg) + ' · ' + lots + ' lot · ' + s.mbroker + ' · ' + s.mmode;
+      this.setState({ armed: [{ id: Date.now(), txt, st: kind === 'arm' ? 'Armed · waiting for trigger' : 'Sent · ' + s.mmode, cls: kind === 'arm' ? 'blu' : 'pos' }].concat(s.armed) });
+    };
+
+    // ---- Trading terminal ----
+    const isTerm = s.view === 'term';
+    const inChain = (c) => s.chainF === 'all' || s.chainF === c;
+    const inMode = (m) => s.modeF === 'all' || s.modeF === m.toLowerCase();
+    const posAll = POS.map((p, i) => { const ltp = p.base + p.amp * Math.sin(s.now / 2500 + i * 1.7); const pnl = (ltp - p.entry) * p.qty; return { ...p, ltp, pnl }; });
+    const openAll = posAll.reduce((a, p) => a + p.pnl, 0);
+    const netToday = 1280.25 + openAll;
+    const botsV = BOTS.map((b) => {
+      const paused = s.paused[b.id] ?? (b.st === 'paused');
+      const follow = b.id === 'man' ? true : (s.follow[b.id] ?? false);
+      let stTxt = b.st === 'run' ? 'Running' : 'Waiting', scls = b.st === 'run' ? 'pos' : 'blu', pulse = b.st === 'run' ? 'pulse' : '';
+      if (paused) { stTxt = 'Paused'; scls = 'neu'; pulse = ''; }
+      if (s.killed) { stTxt = 'Stopped'; scls = 'neg'; pulse = ''; }
+      const running = !paused && !s.killed && b.st === 'run';
+      return { ...b, running, stTxt, scls, pulse, mcls: b.mode === 'LIVE' ? 'pos' : 'amb', pnlT: b.pnl === 0 ? '₹0.00' : (b.pnl > 0 ? '+₹' : '−₹') + f2(b.pnl), pcls: cl(b.pnl),
+        ftxt: follow ? 'Follows plan' : 'Not on plan', fcls: follow ? 'pos' : 'amb', pauseL: paused ? 'Resume' : 'Pause',
+        last: b.id === 'man' && s.armed.length ? s.armed.length + ' armed order' + (s.armed.length > 1 ? 's' : '') : b.last,
+        pause: () => this.setState({ paused: { ...s.paused, [b.id]: !paused } }) };
+    });
+    const runN = botsV.filter((b) => b.running).length;
+    const chainCols = ['sig', 'adv', 'idea'].filter(inChain).map((k) => {
+      const bots = botsV.filter((b) => b.chain === k && inMode(b.mode));
+      const all = botsV.filter((b) => b.chain === k);
+      const sum = all.reduce((a, b) => a + b.pnl, 0);
+      return { ...CH[k], bots, empty: bots.length === 0, count: all.length, running: all.filter((b) => b.running).length, pnl: (sum >= 0 ? '+₹' : '−₹') + f2(sum) };
+    });
+    const pos = posAll.filter((p) => inChain(p.chain) && inMode(p.mode)).map((p) => ({ ...p, chainN: CH[p.chain].n, col: CH[p.chain].col, entryT: f2(p.entry), ltpT: f2(p.ltp), slT: f2(p.sl), tgT: f2(p.tg), pnlT: (p.pnl >= 0 ? '+₹' : '−₹') + f2(p.pnl), cls: cl(p.pnl) }));
+    const p2c = (n) => String(n).padStart(2, '0');
+    const nowT = p2c(ist.getHours()) + ':' + p2c(ist.getMinutes()) + ':' + p2c(ist.getSeconds());
+    const logs = [{ t: nowT, col: '#7EE2A8', who: 'Heartbeat', msg: runN + ' bots running · broker feed OK' }]
+      .concat(s.killed ? [{ t: s.killedAt, col: '#F08A7E', who: 'You', msg: 'stopped all bots' }] : [])
+      .concat(LOGS.filter((l) => s.chainF === 'all' || l[1] === s.chainF || l[1] === 'guard' || l[1] === 'you').map(([t, c, who, msg]) => ({ t, col: LOGCOL[c], who, msg })));
+
+    return {
+      guided: s.guided, setGuide: (v) => this.setState({ guided: v }), phase, pickPhase: (k) => this.setState({ phase: k }),
+      gsDone: 6, gsPct: 60, gsOpen: s.gsOpen, gsExp: s.gsOpen ? 'true' : 'false', gsRot: s.gsOpen ? 90 : 0,
+      gsHint: s.gsOpen ? 'The key steps. The full guide walks you through all 10.' : 'Next: sign 2 documents, then log in to Dhan.',
+      toggleGs: () => { const v = !s.gsOpen; try { window.localStorage.setItem('kasse-gs-open', v ? '1' : '0'); } catch (e) {} this.setState({ gsOpen: v }); },
+      gs: GS.map(([n, t, sub, st, cls, href]) => ({ n, t, sub, st, cls, href, bd: cls === 'pos' ? '#C9EBD6' : cls === 'neg' ? '#F2B8B0' : '#EADFEE', bg: cls === 'pos' ? '#F6FCF8' : '#FFFFFF', nBg: cls === 'pos' ? '#14653A' : '#F5EAF7', nFg: cls === 'pos' ? '#FFFFFF' : '#5B1A8C' })),
+      gloss: GLOSS.map(([t, d]) => ({ t, d })),
+      ...(() => {
+        const money = (n, c) => (n >= 0 ? '+' : '−') + CSYM[c] + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const conv = (n, c) => n * FX[c] / FX[s.dispCur];
+        const keys = Object.keys(MK);
+        const tot = keys.reduce((a, k) => a + conv(MK[k].pnl, MK[k].cur), 0);
+        const dub = ((utcMin + 240) % 1440);
+        const toDub = (m, x) => ((x - MK[m].tz + 240) % 1440 + 1440) % 1440;
+        const segs = (m) => { const out = []; [['pre', '#C9E6F3'], ['live', MK[m].col], ['post', '#EADFEE']].forEach(([k, c]) => { const a = toDub(m, MK[m].seg[k][0]); let len = MK[m].seg[k][1] - MK[m].seg[k][0]; const tip = PH[k].label + ' · ' + segTxt(m, k); if (a + len > 1440) { out.push({ l: (a / 14.4).toFixed(2), w: ((1440 - a) / 14.4).toFixed(2), c, tip }); out.push({ l: 0, w: ((a + len - 1440) / 14.4).toFixed(2), c, tip }); } else out.push({ l: (a / 14.4).toFixed(2), w: (len / 14.4).toFixed(2), c, tip }); }); return out; };
+        const nextOf = (m) => { const st = statusOf(m)[0]; if (st === 'Open') return 'Open now'; const a = toDub(m, MK[m].seg.live[0]); let dm = (a - dub + 1440) % 1440; return 'Opens in ' + Math.floor(dm / 60) + 'h ' + (dm % 60) + 'm'; };
+        const g = GEN[mkt] || GEN.us;
+        const p2 = (n) => String(n).padStart(2, '0');
+        const lt = (m) => { const x = localOf(m); return p2(Math.floor(x / 60)) + ':' + p2(x % 60); };
+        return {
+          isAll: s.market === 'all', isIn: s.market === 'in', isGen: s.market === 'us' || s.market === 'ae',
+          gPre: phase === 'pre', gPlan: phase === 'live', gPost: phase === 'post',
+          mkCount: keys.length, botTotal: 10, dispCur: s.dispCur, nowLocal: p2(Math.floor(dub / 60)) + ':' + p2(dub % 60), nowPct: (dub / 14.4).toFixed(2),
+          curs: ['INR', 'USD', 'AED'].map((c) => ({ l: CSYM[c].trim() + ' ' + c, cls: s.dispCur === c ? 'on' : '', pick: () => this.setState({ dispCur: c }) })),
+          mkTabs: [{ k: 'all', name: 'All countries', sub: 'Combined view · ' + keys.length + ' markets', status: 'Overview', scls: 'neu', bots: '10 bots', pnl: money(tot, s.dispCur), pcls: cl(tot) }]
+            .concat(keys.map((k) => ({ k, name: MK[k].name, sub: MK[k].ex + ' · ' + MK[k].cur + ' · ' + lt(k) + ' ' + MK[k].tzName, status: statusOf(k)[0], scls: statusOf(k)[1], bots: MK[k].bots.length === 4 ? '7 bots' : MK[k].bots.length + ' bot' + (MK[k].bots.length > 1 ? 's' : ''), pnl: money(MK[k].pnl, MK[k].cur), pcls: cl(MK[k].pnl) })))
+            .map((t) => ({ ...t, fAll: t.k === 'all', fIn: t.k === 'in', fUs: t.k === 'us', fAe: t.k === 'ae', short: t.k === 'all' ? '3 markets · 10 bots' : t.status + ' · ' + t.bots, dot: { pos: '#14653A', blu: '#0B6C99', amb: '#C98A00', neu: '#A796B0' }[t.scls], tip: t.k === 'all' ? 'Combined view of every market your bots trade. Totals in ' + s.dispCur + '.' : t.name + ' · ' + t.sub + ' · ' + t.bots + ' · today ' + t.pnl, sel: s.market === t.k ? 'true' : 'false', bd: s.market === t.k ? '#B80FB5' : 'transparent', bg: s.market === t.k ? '#FFF7FF' : '#FBF8FC', pick: () => this.setState({ market: t.k }) })),
+          onCur: (e) => this.setState({ dispCur: e.target.value }),
+          totTxt: money(tot, s.dispCur), totCls: '', totCol: tot >= 0 ? '#7EE2A8' : '#F08A7E',
+          mkRows: keys.map((k) => ({ name: MK[k].name, native: money(MK[k].pnl, MK[k].cur), conv: money(conv(MK[k].pnl, MK[k].cur), s.dispCur), col: MK[k].pnl >= 0 ? '#7EE2A8' : '#F08A7E' })),
+          tl: keys.map((k) => ({ name: MK[k].name, next: nextOf(k), segs: segs(k) })),
+          mkCards: keys.map((k) => ({ name: MK[k].name, ex: MK[k].ex, cur: MK[k].cur, col: MK[k].col, local: lt(k) + ' ' + MK[k].tzName, status: statusOf(k)[0], scls: statusOf(k)[1],
+            pnl: money(MK[k].pnl, MK[k].cur), pcls: cl(MK[k].pnl), conv: money(conv(MK[k].pnl, MK[k].cur), s.dispCur), bias: MK[k].bias, biasCol: MK[k].biasCol, phase: 'Phase: ' + PH[phaseOf(k)].label,
+            bots: MK[k].bots.map(([n, m, dot]) => ({ n, m, dot, fIn: k === 'in', fUs: k === 'us', fAe: k === 'ae', mkName: MK[k].name, mcls: m === 'LIVE' ? 'pos' : m === 'PAPER' ? 'amb' : 'neu' })), open: () => this.setState({ market: k }) })),
+          g: { name: MK[mkt].name, cur: MK[mkt].cur, col: MK[mkt].col, tzName: MK[mkt].tzName, bias: MK[mkt].bias, biasCol: MK[mkt].bias === 'Bullish' ? '#7EE2A8' : '#D9CCDF',
+            reasons: g.reasons, cards: g.cards.map(([k, v, sub]) => ({ k, v, sub })), cueHelp: g.cueHelp, asof: g.asof,
+            cues: g.cues.map(([n, v, p, note]) => ({ n, v, p: (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(2) + '%', cls: cl(p), note })),
+            events: g.events.map(([t, n, dd]) => ({ t, n, d: dd })), planDir: g.planDir, planSetups: g.planSetups,
+            risk: g.risk.map(([k, v]) => ({ k, v })), times: g.times.map(([k, v]) => ({ k, v })),
+            bots: MK[mkt].bots.map(([n, m]) => ({ n, m, fIn: mkt === 'in', fUs: mkt === 'us', fAe: mkt === 'ae', mkName: MK[mkt].name, mcls: m === 'LIVE' ? 'pos' : 'amb', col: n.includes('Advisor') ? '#5B1A8C' : n.includes('signals') ? '#B80FB5' : '#0B6C99', chain: n.includes('Advisor') ? 'Advises → Trade' : n.includes('signals') ? 'Signals → Trade' : 'Idea → Trade', broker: '[' + MK[mkt].name + ' broker]' })),
+            close: g.close.map(([n, v, p]) => ({ n, v, p: (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(2) + '%', cls: cl(p) })), closeLabel: g.closeLabel,
+            pnlTxt: money(MK[mkt].pnl, MK[mkt].cur), pcls: cl(MK[mkt].pnl), pnlConv: money(conv(MK[mkt].pnl, MK[mkt].cur), s.dispCur), trades: g.trades }
+        };
+      })(),
+      ...(() => {
+        const lib = IND[mkt];
+        const chosen = s.ind[mkt] || lib.filter((x) => x[6]).map((x) => x[1]);
+        const save = (next) => { const all = { ...s.ind, [mkt]: next }; try { window.localStorage.setItem('kasse-indicators', JSON.stringify(all)); } catch (e) {} this.setState({ ind: all }); };
+        const groups = [...new Set(lib.map((x) => x[0]))];
+        const shown = lib.filter((x) => chosen.includes(x[1]));
+        return {
+          indMarket: MK[mkt].name, indCount: shown.length + ' shown', indOpen: s.indOpen, indExp: s.indOpen ? 'true' : 'false', indBtn: s.indOpen ? 'Done' : 'Edit',
+          toggleInd: () => this.setState({ indOpen: !s.indOpen }), resetInd: () => save(lib.filter((x) => x[6]).map((x) => x[1])),
+          indGroups: groups.map((g2) => ({ g: g2, items: lib.filter((x) => x[0] === g2).map((x) => { const on = chosen.includes(x[1]); return { n: x[2], why: x[5], on, bd: on ? '#B80FB5' : '#EADFEE', bg: on ? '#FFF7FF' : '#FFFFFF', toggle: () => save(on ? chosen.filter((k) => k !== x[1]) : chosen.concat([x[1]])) }; }) })),
+          indShown: shown.map((x) => ({ n: x[2], v: x[3], why: x[5], c: x[4] === null ? x[5] : (x[4] > 0 ? '▲ +' : x[4] < 0 ? '▼ −' : '') + Math.abs(x[4]).toFixed(2) + '%', cls: x[4] === null ? 'fl' : cl(x[4]) })),
+          kiOpen: s.kiOpen, kiClosed: !s.kiOpen, kiExp: s.kiOpen ? 'true' : 'false', kiRot: s.kiOpen ? 90 : 0,
+          toggleKi: () => { const v = !s.kiOpen; try { window.localStorage.setItem('kasse-ki-open', v ? '1' : '0'); } catch (e) {} this.setState({ kiOpen: v, indOpen: false }); },
+          kiPeek: shown.filter((x) => x[4] !== null).slice(0, 4).map((x) => ({ n: x[2], v: x[3], c: (x[4] > 0 ? '▲' : x[4] < 0 ? '▼' : '') + Math.abs(x[4]).toFixed(2) + '%', cls: cl(x[4]) })),
+          indNone: shown.length === 0, chosenGlobal: chosen,
+          topChips: TOPCH[s.market].filter((x, i, arr) => !s.guided || i === arr.length - 1).map(([t2, tip, k]) => ({ t: t2, tip, bg: CHC2[k][0], fg: CHC2[k][1] })),
+          topKicker: s.market === 'all' ? 'Dashboard · all countries' : 'Dashboard · ' + MK[s.market].name + ' · ' + MK[s.market].ex
+        };
+      })(),
+      ...(() => {
+        const keys = s.market === 'all' ? ['in', 'us', 'ae'] : [s.market];
+        const ccy = (k) => CSYM[MK[k].cur];
+        const rows = []; let totConv = 0;
+        keys.forEach((k) => MPOS[k].forEach((p, i) => {
+          const ltp = p.base + p.amp * Math.sin(s.now / 2500 + i * 1.7 + k.length);
+          const pnl = (ltp - p.entry) * p.qty; totConv += pnl * FX[MK[k].cur] / FX[s.dispCur];
+          const fm = (n) => n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          rows.push({ ...p, fIn: k === 'in', fUs: k === 'us', fAe: k === 'ae', mkName: MK[k].name, mk: s.market === 'all' ? ' · ' + MK[k].name : '', entry: fm(p.entry), ltp: fm(ltp), sl: fm(p.sl), tg: fm(p.tg), pnl: (pnl >= 0 ? '+' : '−') + ccy(k) + fm(Math.abs(pnl)), cls: cl(pnl) });
+        }));
+        const logs = [];
+        keys.forEach((k) => MLOG[k].forEach(([t2, c, who, msg]) => logs.push({ t: s.market === 'all' ? t2.replace(/:\d\d (\w+)$/, ' $1') : t2.slice(0, 8), col: MLOGCOL[c], who: (s.market === 'all' ? MK[k].name + ' · ' : '') + who, msg })));
+        const p2 = (n) => String(n).padStart(2, '0');
+        const lm = localOf(s.market === 'all' ? 'in' : s.market);
+        return {
+          monOpen: s.monOpen, monExp: s.monOpen ? 'true' : 'false', monRot: s.monOpen ? 90 : 0, toggleMon: () => this.setState({ monOpen: !s.monOpen }),
+          monName: s.market === 'all' ? 'all markets' : MK[s.market].name,
+          monClock: s.market === 'all' ? 'all markets' : p2(Math.floor(lm / 60)) + ':' + p2(lm % 60) + ' ' + MK[s.market].tzName,
+          monSummary: rows.length + ' open · ' + logs.length + ' log events',
+          monPos: rows, monNoPos: rows.length === 0, monLogs: logs,
+          monTot: (totConv >= 0 ? '+' : '−') + CSYM[s.dispCur] + Math.abs(totConv).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (keys.length > 1 || MK[keys[0]].cur !== s.dispCur ? ' (' + s.dispCur + ')' : ''), monCls: cl(totConv)
+        };
+      })(),
+      ...(() => {
+        const g = s.guided;
+        const m = s.market === 'all' ? null : s.market;
+        const lm = m ? localOf(m) : ((utcMin + 240) % 1440);
+        const p2 = (n) => String(n).padStart(2, '0');
+        const sec = p2(new Date(s.now).getUTCSeconds());
+        const st = m ? statusOf(m) : (() => { const open = Object.keys(MK).filter((k) => statusOf(k)[0] !== 'Closed' && statusOf(k)[0] !== 'Closed · weekend'); return open.length ? [open.length + ' of 3 trading now', 'blu'] : ['All closed', 'neu']; })();
+        return {
+          hdrClock: p2(Math.floor(lm / 60)) + ':' + p2(lm % 60) + ':' + sec, hdrTz: m ? MK[m].tzName : 'GST', hdrClockTip: m ? MK[m].name + ' local time' : 'Your time · Dubai',
+          hdrSt: st[0], hdrStCls: st[1],
+          gOn: g ? 'true' : 'false', pOn: g ? 'false' : 'true', gBg: g ? '#FFFFFF' : 'transparent', gFg: g ? '#A30DA0' : '#54465E', pBg: g ? 'transparent' : '#FFFFFF', pFg: g ? '#54465E' : '#A30DA0',
+          goGuided: () => this.setState({ guided: true }), goPro: () => this.setState({ guided: false })
+        };
+      })(),
+      ...(() => {
+        const m = s.market === 'all' ? 'in' : s.market;
+        const list = JT[m];
+        const sym = CSYM[MK[m].cur];
+        const note = (id) => ({ thesis: '', post: '', plan: '', emo: [], mis: [], ...(JPRE[id] || {}), ...(s.jN[id] || {}) });
+        const status = (row) => { const n = s.jN[row[0]]; if (row[5] === 'open') return ['Open · journal at exit', 'blu']; if ((n && n.saved) || row[5] === 'done') return ['Journaled', 'pos']; return ['Needs a note', 'amb']; };
+        const selId = s.jSel[m] || (list.find((r) => status(r)[1] === 'amb') || list[0])[0];
+        const row = list.find((r) => r[0] === selId) || list[0];
+        const n = note(row[0]);
+        const upd = (patch) => this.setState({ jN: { ...s.jN, [row[0]]: { ...note(row[0]), ...(s.jN[row[0]] || {}), ...patch, saved: false } }, jSel: { ...s.jSel, [m]: row[0] } });
+        const tog = (k, v) => { const arr = n[k] || []; upd({ [k]: arr.includes(v) ? arr.filter((x) => x !== v) : (v === 'None' ? ['None'] : arr.filter((x) => x !== 'None').concat([v])) }); };
+        const money = (x) => (x >= 0 ? '+' : '−') + sym + Math.abs(x).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const closed = list.filter((r) => r[5] !== 'open');
+        const done = closed.filter((r) => status(r)[1] === 'pos').length;
+        const plansYes = list.filter((r) => note(r[0]).plan === 'yes').length, plansAll = list.filter((r) => note(r[0]).plan).length;
+        const idx = list.indexOf(row);
+        const ready = (n.thesis || '').trim() && (n.post || '').trim() && n.plan;
+        return {
+          jShow: s.market !== 'all' && phase === 'post', jMarket: MK[m].name, jDate: m === 'us' ? 'Mon 30 Nov session' : 'Tue 1 Dec',
+          jDoneTxt: done + ' of ' + closed.length + ' closed trades journaled', jDoneCls: done === closed.length ? 'pos' : 'amb',
+          jAdh: plansAll ? Math.round(plansYes / plansAll * 100) + '%' : '—',
+          jTrades: list.map((r) => { const st = status(r); return { sym: r[1], bot: r[2], time: r[3], pnl: money(r[4]), cls: cl(r[4]), st: st[0], scls: st[1], sel: r[0] === row[0] ? 'true' : 'false', bd: r[0] === row[0] ? '#5B1A8C' : '#EADFEE', bg: r[0] === row[0] ? '#F7F0FB' : '#FFFFFF', pick: () => this.setState({ jSel: { ...s.jSel, [m]: r[0] } }) }; }),
+          je: { sym: row[1], bot: row[2], time: row[3], pnl: money(row[4]), cls: cl(row[4]),
+            thesis: n.thesis, post: n.post, onThesis: (e) => upd({ thesis: e.target.value }), onPost: (e) => upd({ post: e.target.value }),
+            plans: [['yes', 'Yes'], ['part', 'Partly'], ['no', 'No']].map(([k, l]) => ({ l, cls: n.plan === k ? 'on' : '', pick: () => upd({ plan: k }) })),
+            emos: EMOS.map((l) => { const on = (n.emo || []).includes(l); return { l, on: on ? 'true' : 'false', cls: on ? (['FOMO', 'Fear', 'Revenge'].includes(l) ? 'amb' : 'pos') : 'neu', pick: () => tog('emo', l) }; }),
+            mis: MISS.map((l) => { const on = (n.mis || []).includes(l); return { l, on: on ? 'true' : 'false', cls: on ? (l === 'None' ? 'pos' : 'neg') : 'neu', pick: () => tog('mis', l) }; }),
+            shot: row[5] === 'open' ? 'Chart auto-captured at entry' : '+ Attach chart screenshot',
+            saveTxt: s.jN[row[0]] && s.jN[row[0]].saved ? 'Saved ✓' : 'Save note',
+            hint: ready ? 'Ready to save.' : 'Add both notes and pick whether you followed the plan.',
+            save: () => { if (!ready) return; this.setState({ jN: { ...s.jN, [row[0]]: { ...n, saved: true } }, jSel: { ...s.jSel, [m]: row[0] } }); },
+            next: () => this.setState({ jSel: { ...s.jSel, [m]: list[(idx + 1) % list.length][0] } }) },
+          jWeek: [[86, 'Mon · 6 of 7'], [71, 'Tue · today · 5 of 7'], [0, 'Wed'], [0, 'Thu'], [0, 'Fri']].map(([v, tip]) => ({ h: Math.max(4, v), c: v ? (v >= 80 ? '#14653A' : '#C98A00') : '#EADFEE', tip: tip + (v ? ' · ' + v + '%' : ' · not yet') })),
+          jTop: m === 'in' ? [{ l: 'Early entry ×4', cls: 'neg' }, { l: 'Moved stop ×2', cls: 'neg' }, { l: 'FOMO ×3', cls: 'amb' }] : [{ l: 'None yet this week', cls: 'neu' }]
+        };
+      })(),
+      cfgVisible: s.market === 'in' && !s.guided,
+      showMore: s.market === 'in' && hiddenN > 0, hiddenTxt: hiddenN + ' more tile' + (hiddenN > 1 ? 's' : '') + ' for this phase, like ' + (phase === 'pre' ? 'FII flows, currency and commodities' : phase === 'post' ? 'gainers, evening flows and the leaderboard' : 'extra market data') + '.', goDetailed: () => this.setState({ guided: false }),
+      mdSecKey: mdS, pickSection: (k) => this.setState({ mdSec: k }), isAnalysis: mdS === 'analysis', isPlanSec: mdS === 'plan' && s.market !== 'all',
+      secTabs: [['analysis', 'Analysis', 'Pre-market · Post-market'], ['plan', 'Trading plan', 'Engage agents · plan']].map(([k, l, sub]) => ({ l, s: sub, sel: mdS === k ? 'true' : 'false', bg: mdS === k ? '#FFFFFF' : 'transparent', fg: mdS === k ? '#A30DA0' : '#FFFFFF', pick: () => this.setState({ mdSec: k }) })),
+      ...(() => {
+        const isIn = mkt === 'in';
+        const agentsIn = AG.map((a) => ({ ...a, follow: !!s.follow[a.id], paused: !!s.paused[a.id] }));
+        const nAg = isIn ? agentsIn.length : MK[mkt].bots.length;
+        const nFollow = isIn ? agentsIn.filter((a) => a.follow).length : (s.engaged[mkt] ? nAg : 0);
+        const on = !!s.engaged[mkt];
+        const planOk = isIn ? !!s.locked : true;
+        const brokerOk = isIn ? 'Zerodha logged in · Dhan logged out' : '[' + MK[mkt].name + ' broker] logged in';
+        const blocked = !planOk;
+        return {
+          engMarket: MK[mkt].name.toUpperCase(), engOn: on,
+          engLead: on ? 'Agents are engaged and following today’s plan.' : 'Check the four items below, then engage your agents with one tap.',
+          engBtn: on ? '✓ ' + nAg + ' agents engaged' : 'Engage all ' + nAg + ' agents', engBlocked: blocked || on,
+          engBg: blocked ? '#54465E' : on ? '#7EE2A8' : '#FFFFFF', engFg: blocked ? '#D9CCDF' : '#140A1E',
+          engageAll: () => { if (blocked) return; const f = { ...s.follow }; if (isIn) AG.forEach((a) => { f[a.id] = true; }); this.setState({ engaged: { ...s.engaged, [mkt]: true }, follow: f, paused: isIn ? {} : s.paused }); },
+          disengage: () => this.setState({ engaged: { ...s.engaged, [mkt]: false } }),
+          engMsg: isIn ? nAg + ' agents engaged · all follow the plan. Agents on Dhan wait until you log in.' : nAg + ' agent' + (nAg > 1 ? 's' : '') + ' engaged · following the ' + MK[mkt].name + ' plan.',
+          ready: [
+            [planOk, 'Trading plan locked', planOk ? 'Direction, setups and risk limits are set.' : 'Lock the plan below first.', ''],
+            [isIn ? false : true, 'Brokers logged in', brokerOk, isIn ? 'Connections.dc.html' : '', 'Log in to Dhan →'],
+            [nFollow === nAg, 'Agents follow the plan', nFollow + ' of ' + nAg + ' follow today’s plan', ''],
+            [true, 'Daily loss limit set', isIn ? '₹5,000 · agents stop if hit' : g0(mkt), '']
+          ].map(([ok, t, d, href, link]) => ({ t, d, icon: ok ? '✓' : '!', iBg: ok ? '#14653A' : '#C98A00', hasLink: !!href, href: href || '#', link: link || '' }))
+        };
+      })(),
+      isTerm, isDash: s.market !== 'all',
+      pageTitle: isTerm ? 'Trading terminal' : 'Market day', pageKicker: isTerm ? 'Trade · all value chains' : 'Dashboard · landing',
+      chainTabs: opt([['all', 'All chains'], ['sig', 'Signals → Trade'], ['adv', 'Advises → Trade'], ['idea', 'Idea → Trade']], s.chainF, set('chainF')),
+      modeTabs: opt([['all', 'All'], ['live', 'Live'], ['paper', 'Paper']], s.modeF, set('modeF')),
+      modeWord: s.modeF === 'all' ? '' : s.modeF,
+      killed: s.killed, killedAt: s.killedAt, killText: s.killed ? 'Restart bots' : 'Stop all bots', killBg: s.killed ? '#9B1C13' : '#FFFFFF', killFg: s.killed ? '#FFFFFF' : '#9B1C13',
+      toggleKill: () => this.setState({ killed: !s.killed, killedAt: s.killed ? '' : nowT }),
+      kpis: [
+        { l: 'Net P&L today', v: (netToday >= 0 ? '+₹' : '−₹') + f2(netToday), cls: cl(netToday), sub: 'Realised ₹1,280.25 + open' },
+        { l: 'Bots running', v: runN + ' of ' + BOTS.length, cls: '', sub: s.killed ? 'All stopped' : '1 paused · 2 waiting' },
+        { l: 'Open positions', v: String(POS.length), cls: '', sub: 'Unrealised ' + (openAll >= 0 ? '+₹' : '−₹') + f2(openAll) },
+        { l: 'Pending orders', v: String(PEND.length + s.armed.length), cls: '', sub: 'Incl. manual bot orders' },
+        { l: 'Plan guard', v: s.locked ? 'Locked' : 'Draft', cls: s.locked ? 'up' : '', sub: '1 order blocked today' }
+      ],
+      chainCols, pos, noPos: pos.length === 0, openPnl: (openAll >= 0 ? '+₹' : '−₹') + f2(openAll), openCls: cl(openAll),
+      pend: PEND.filter((o) => inChain(o.chain)).concat(inChain('idea') ? s.armed.map((o) => ({ txt: o.txt, bot: 'Manual trading bot', st: o.st })) : []),
+      logs,
+      planDir: s.planDir,
+      dirs: opt([['long', 'Long only'], ['both', 'Both'], ['short', 'Short only']], s.planDir, set('planDir')),
+      setupChips: SETUPS.map((l) => ({ l, on: s.setups[l] ? 'true' : 'false', cls: s.setups[l] ? 'pos' : 'neu', mark: s.setups[l] ? '✓' : '+', pick: () => this.setState({ setups: { ...s.setups, [l]: !s.setups[l] } }) })),
+      risk: RISK.map(([k, v]) => ({ k, v })), times: TIMES.map(([k, v]) => ({ k, v })),
+      lockText: s.locked ? 'Locked 09:12 IST' : 'Draft · not enforced', lockCls: s.locked ? 'pos' : 'amb', lockBtn: s.locked ? 'Unlock to edit' : 'Lock plan',
+      planBorder: s.locked ? '#14653A' : '#E5C98F', toggleLock: () => this.setState({ locked: !s.locked }),
+      goPre: (e) => { pd(e); this.setState({ phase: 'pre' }); },
+      align, alignText: nOk + ' of ' + AG.length + ' bots aligned', alignCls: nOk === AG.length ? 'pos' : 'amb',
+      alignAll: () => this.setState({ follow: { orb: true, piv: true, bnf: true, trap: true } }),
+      mbroker: s.mbroker, onBroker: (e) => this.setState({ mbroker: e.target.value }),
+      msides: opt([['buy', 'Buy'], ['sell', 'Sell']], s.mside, set('mside')),
+      mmodes: opt([['paper', 'Paper'], ['live', 'Live']], s.mmode, set('mmode')),
+      insVal: s.ins, onIns: (e) => { const i = +e.target.value; const pre = [['120', '104', '152'], ['98', '86', '118'], ['286', '262', '330'], ['1912', '1907', '1922']][i]; this.setState({ ins: e.target.value, entry: pre[0], stop: pre[1], target: pre[2] }); },
+      entry: s.entry, stop: s.stop, target: s.target, onEntry: inp('entry'), onStop: inp('stop'), onTarget: inp('target'),
+      msetup: s.msetup, onSetup: inp('msetup'), note: s.note, onNote: inp('note'),
+      lotsTxt: lots + ' × ' + lot + ' = ' + (lots * lot), maxLoss: '₹' + f2(lots * rpl), rrTxt: rr.toFixed(2) + ' R', mdirTxt: DIRL[mdir].replace(' only', ''), mdirCls: mdir === 'long' ? 'up' : 'dn',
+      checks, blocked: fails > 0, blockMsg: fails ? fails + ' check' + (fails > 1 ? 's' : '') + ' failing · fix them or change the plan' : 'All checks pass · ready', blockCls: fails ? 'neg' : 'pos',
+      armBg: fails ? '#D9CCDF' : '#B80FB5', armFg: fails ? '#54465E' : '#FFFFFF',
+      arm: addOrder('arm'), placeNow: addOrder('now'),
+      hasArmed: s.armed.length > 0,
+      armed: s.armed.map((o) => ({ ...o, cancel: () => this.setState({ armed: s.armed.filter((x) => x.id !== o.id) }) })),
+      clock: p2(ist.getHours()) + ':' + p2(ist.getMinutes()) + ':' + p2(ist.getSeconds()),
+      statusText, statusCls, biasText: 'Bullish', biasCls: 'pos',
+      phases: ['pre', 'post'].map((k) => ({ label: PH[k].label, time: segTxt(mkt, k), cls: k === phase ? 'on' : '', pick: () => this.setState({ mdSec: 'analysis', mkPhase: { ...s.mkPhase, [mkt]: k }, phase: mkt === 'in' ? k : s.phase }) })),
+      autoText: (s.mkPhase[mkt] || s.mdSec) ? 'Manual · back to auto (' + MK[mkt].tzName + ')' : 'Auto · follows ' + MK[mkt].tzName + ' clock', autoCls: (s.mkPhase[mkt] || s.mdSec) ? 'amb' : 'blu',
+      goAuto: () => this.setState({ phase: null, mdSec: null, mkPhase: { ...s.mkPhase, [mkt]: null } }),
+      phaseKicker: (s.market === 'in' ? '' : MK[mkt].name.toUpperCase() + ' · ') + PH[phase].kicker, phaseGoal: PH[phase].goal, phaseCol: PH[phase].col, phaseName: PH[phase].name,
+      isPre: s.market === 'in' && phase === 'pre', isLive: s.market === 'in' && phase === 'live', isPost: s.market === 'in' && phase === 'post',
+      cfgOpen: s.market === 'in' && s.cfgOpen, cfgBtn: s.cfgOpen ? 'Done customising' : 'Customise tiles',
+      toggleCfg: () => this.setState({ cfgOpen: !s.cfgOpen }),
+      resetCfg: () => this.setState({ cfg: this.defCfg(), saved: false }),
+      saveCfg: () => { try { window.localStorage.setItem('kasse-marketday-layout-v2', JSON.stringify(cfg)); } catch (e) {} this.setState({ saved: true }); },
+      saved: s.saved, cfgList, T,
+      nav: NAV.map(([title, items]) => ({ title, items: items.map(([label, ic, x]) => {
+        const md = x === 'subs', tm = x === 'tsubs';
+        const sub = (label, on, pick, dot) => ({ label, dot: dot || 'transparent', cur: on ? 'page' : 'false', fw: on ? '700' : '500', fg: on ? '#FFFFFF' : '#D9CCDF', bg: on ? '#B80FB5' : 'transparent', pick: (e) => { pd(e); pick(); } });
+        let subs = [];
+        if (md) subs = ['pre', 'live', 'post'].map((k) => sub(PH[k].label, !isTerm && k === phase, () => this.setState({ view: 'dash', phase: k })));
+        if (tm) subs = [['all', 'All chains'], ['sig', 'Signals → Trade'], ['adv', 'Advises → Trade'], ['idea', 'Idea → Trade']].map(([k, l]) => sub(l, isTerm && s.chainF === k, () => this.setState({ view: 'term', chainF: k }), k === 'all' ? null : CH[k].dot));
+        const act = (md && !isTerm) || (tm && isTerm);
+        return { label, icon: IC[ic], hasDot: false, dot: 'transparent', hasSubs: md || tm, subs, fw: act ? '700' : '500', fg: act ? '#FFFFFF' : '#D9CCDF', bg: act ? 'rgba(255,255,255,.08)' : 'transparent',
+          pick: (e) => { pd(e); if (md) this.setState({ view: 'dash' }); if (tm) this.setState({ view: 'term', chainF: 'all' }); } };
+      }) })),
+      glob: GLOB.filter((r) => (s.ind.in || IND.in.filter((x) => x[6]).map((x) => x[1])).includes(GKEY[r[0]])).map(([name, last, pct, wt, status, a]) => ({ name, last: f2(last), chg: sg(last * pct / (100 + pct)), pct: sg(pct) + '%', wt, status, cls: cl(pct), sp: spark(a), col: sc(a) })),
+      comm: COMM.map(([name, last, pct, a]) => ({ name, last, pct: sg(pct) + '%', cls: cl(pct), sp: spark(a), col: sc(a) })),
+      fxLabel: s.inv ? 'INR/USD' : 'USD/INR', fxVal: s.inv ? (1 / usd).toFixed(6) : usd.toFixed(2),
+      fxChg: s.inv ? '−0.05% · rupee weaker' : '+0.04 · +0.05%', fxCls: 'dn',
+      fxA: s.inv ? '' : 'on', fxB: s.inv ? 'on' : '', fxMarket: set('inv')(false), fxInverse: set('inv')(true),
+      idx: IDX.map(([name, c, h, l, p, r1, s1, bc, tc]) => ({ name, c: f2(c), h: f2(h), l: f2(l), p: f2(p), rs: f2(r1, 0) + ' / ' + f2(s1, 0), cpr: f2(bc, 0) + '–' + f2(tc, 0) })),
+      part: PART.map(([name, v]) => { const w = Math.abs(v) / 102340 * 50; return { name, v: (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('en-IN'), cls: cl(v), w: w.toFixed(1), left: (v >= 0 ? 50 : 50 - w).toFixed(1), col: v >= 0 ? '#14653A' : '#9B1C13' }; }),
+      cal: CAL.map(([t, title, sub]) => ({ t, title, sub })),
+      wins: opt([['open', 'Since open'], ['m15', '15 min'], ['h1', '1 hour'], ['day', 'Full day']], s.win, set('win')),
+      sec, lead: sorted.slice(0, 3).map((x) => x.name + ' ' + x.pct).join(', '), lag: sorted.slice(-3).reverse().map((x) => x.name + ' ' + x.pct).join(', '),
+      sides: opt([['long', 'Long 5'], ['short', 'Short 5']], s.side, set('side')),
+      mom: MOM[s.side].map(([sym, sec2, ltp, pct, vol, oi, trig, stop, tags]) => ({ sym, sec: sec2, ltp: f2(ltp), pct: sg(pct) + '%', cls: cl(pct), vol, oi, trig: f2(trig), stop: f2(stop), tags })),
+      cats: opt([['all', 'All'], ['orders', 'Orders'], ['results', 'Results'], ['corp', 'Corporate actions'], ['ipo', 'IPO']], s.cat, set('cat')).map((x) => ({ ...x, bg: x.cls ? '#F5EAF7' : '#FBF8FC' })),
+      feed,
+      scans: opt([['vol', 'Volume breakout'], ['orb', 'Opening range'], ['high', 'New highs / lows'], ['pat', 'Chart patterns']], s.scan, set('scan')),
+      tfs: opt([['1m', '1m'], ['5m', '5m'], ['15m', '15m'], ['30m', '30m'], ['1h', '1h'], ['D', 'D']], s.tf, set('tf')),
+      scanRows: SCANS[s.scan].map(([sym, ltp, pct, sig, vol, age, acls]) => ({ sym, ltp: f2(ltp), pct: sg(pct) + '%', cls: cl(pct), sig, vol, age: acls === 'pos' ? 'New · ' + age : age, acls })),
+      scanFoot,
+      agents: [
+        { name: 'ORB Strategy V8', chain: 'Idea → Trade', col: '#0B6C99', mode: 'LIVE', mcls: 'pos', trades: 3, pnl: '+₹1,236.25', pcls: 'up' },
+        { name: 'Structural Pivot Strategy V2', chain: 'Idea → Trade', col: '#0B6C99', mode: 'LIVE', mcls: 'pos', trades: 2, pnl: '−₹412.75', pcls: 'dn' },
+        { name: 'BANKNIFTY Agent', chain: 'Advises → Trade', col: '#5B1A8C', mode: 'PAPER', mcls: 'amb', trades: 1, pnl: '−₹432.00', pcls: 'dn' },
+        { name: 'Signal Trap · TradingView', chain: 'Signals → Trade', col: '#B80FB5', mode: 'PAPER', mcls: 'amb', trades: 1, pnl: '+₹1,292.00', pcls: 'up' }
+      ],
+      close: CLOSE.map(([name, c, chg, o, h, l, vol, p, r1, s1]) => ({ name, c, chg, o, h, l, vol, p, r1, s1 })),
+      rep: REP.map(([k, v]) => ({ k, v })),
+      unis: opt([['n50', 'Nifty 50'], ['fno', 'F&O stocks'], ['n500', 'Nifty 500']], s.uni, set('uni')),
+      gain: mv[0].map(mrow), lose: mv[1].map(mrow),
+      appendFlows: s.append, toggleAppend: () => this.setState({ append: !s.append }),
+      jr: JR.map(([sym, meta, pnl, cls]) => ({ sym, meta, pnl, cls })),
+      lb: LB.map(([rk, name, meta, pf, exp, cls]) => ({ rk, name, meta, pf, exp, cls })),
+      wl: WL.map(([sym, why]) => ({ sym, why }))
+    };
+  }
+}
+</script>
+<template id="dc-tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100%; box-sizing: border-box; background: #140A1E; color: #D9CCDF; padding: 20px 14px; display: flex; flex-direction: column; gap: 16px; font-family: Inter, sans-serif">
+<a href="Main.dc.html" aria-label="Kasse home · Market day" style="display: block; padding: 4px 8px 4px"><img src="assets/kasse-logo-reverse.png" alt="Kasse" style="width: 128px; height: auto; display: block"></a>
+<a href="GettingStarted.dc.html" aria-current="{{gsCur}}" aria-label="Getting started, 6 of 10 steps done. Next: sign 2 documents" style="display: flex; gap: 12px; align-items: center; text-decoration: none; border-radius: 16px; padding: 12px; background: {{gsBg}}; border: 1px solid {{gsBd}}">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#F27BEF" stroke-width="5" stroke-linecap="round" stroke-dasharray="67.9 113.1" transform="rotate(-90 22 22)"></circle><text x="22" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">60%</text></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; text-transform: uppercase">Getting started</span>
+<b style="font-size: 14px; color: #FFFFFF">6 of 10 steps done</b>
+<span style="font-size: 12px; color: #D9CCDF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Next: sign 2 documents →</span>
+</span>
+</a>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="5">
+<nav aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 2px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; padding: 0 10px 6px; text-transform: uppercase">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 10px; min-height: 42px; box-sizing: border-box; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: {{it.fw}}; color: {{it.fg}}; background: {{it.bg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg><span style="flex: 1">{{it.label}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{it.bBg}}; color: {{it.bFg}}; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap">{{it.badge}}</span></sc-if></a>
+<sc-if value="{{it.showSubs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px 19px; border-left: 1px solid rgba(255,255,255,.16); padding-left: 10px">
+<sc-for list="{{it.subs}}" as="sb" hint-placeholder-count="3">
+<sc-if value="{{sb.btn}}" hint-placeholder-val="{{ false }}"><button onClick="{{sb.pick}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; padding: 8px 12px; min-height: 36px; border-radius: 10px; font: {{sb.fw}} 13px Inter, sans-serif; color: {{sb.fg}}; background: {{sb.bg}}; cursor: pointer"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</button></sc-if>
+<sc-if value="{{sb.link}}" hint-placeholder-val="{{ true }}"><a href="{{sb.href}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 36px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: {{sb.fw}}; color: {{sb.fg}}; background: {{sb.bg}}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</a></sc-if>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</nav>
+</sc-for>
+<div style="margin-top: auto; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 14px; font-size: 12px; line-height: 1.5">
+<div style="font: 400 18px/1.1 Anton, sans-serif; color: #FFFFFF; text-transform: uppercase">Plan your trade.<br>Trade your plan.</div>
+<div style="margin-top: 6px">New here? Start with paper mode. Nothing touches your money until you switch an agent to live.</div>
+<a href="GettingStarted.dc.html" style="display: inline-block; margin-top: 8px; color: #F27BEF; font-weight: 600; text-decoration: none">Getting started guide →</a>
+</div>
+</aside>
+</template>
+<script type="text/plain" id="dc-js-Sidebar">
+const IC = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  chat: 'M4 5h16v11H9l-5 4z',
+  term: 'M3 5h18v14H3zM7 10l3 2-3 2M12 15h5',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  cog: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  chart: 'M4 19h16M6 16l4-5 3 3 5-7',
+  doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+  db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+  tool: 'M14.5 6.5a4 4 0 005 5L13 18l-2 2-4-4 2-2 6.5-6.5zM5 19l2-2',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  book: 'M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2zM6 19a2 2 0 012-2h11M10 7h6M10 11h4',
+  spark: 'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'
+};
+const NAV = [
+  ['Dashboard', [['market', 'Market day', 'home', 'Main.dc.html', [['analysis', 'Analysis'], ['plan', 'Trading plan']]], ['community', 'Community', 'chat', 'Community.dc.html']]],
+  ['Trade', [['term', 'Trading terminal', 'term', 'Terminal.dc.html', [['dash', 'Dashboard'], ['all', 'All'], ['sig', 'Signals → Trade', '#F27BEF'], ['adv', 'Advises → Trade', '#C9A2EE'], ['idea', 'Idea → Trade', '#3FB8EE']]], ['diary', 'Trading diary', 'book', 'Diary.dc.html', [['cal', 'Calendar'], ['day', 'Day entry'], ['ins', 'Insights']], '4 to write', 'neu']]],
+  ['Kasse Dots', [['dots', 'Strategies & Dots', 'grid', 'DotBuilder.dc.html', [['mine', 'My strategies'], ['build', '1 · Build'], ['validate', '2 · Validate'], ['debug', '3 · Debug'], ['bt', '4 · Back test'], ['publish', '5 · Publish']]], ['agent', 'Configure agent', 'cog', 'ConfigureAgent.dc.html'], ['monitor', 'Monitor agents', 'pulse', 'MonitorAgents.dc.html']]],
+  ['Testing', [['bt', 'Back testing', 'chart', 'Backtest.dc.html'], ['btlogs', 'Back testing logs', 'doc', 'BacktestLogs.dc.html']]],
+  ['Setup', [['conn', 'Connection setup', 'db', 'Connections.dc.html', null, '1 expired'], ['infra', 'Infra setup', 'server', 'Infra.dc.html'], ['trap', 'Signal Trap setup', 'bolt', 'SignalTrap.dc.html', [['tg', 'Telegram setup'], ['pat', 'Signal patterns'], ['hook', 'Webhook setup']]], ['tool', 'Tool setup', 'tool', 'ToolSetup.dc.html', [['sheet', 'Google Sheet']]], ['ai', 'AI provider', 'spark', 'AiProvider.dc.html']]],
+  ['Manage profile', [['profile', 'My profile', 'user', 'Profile.dc.html', [['me', 'My profile'], ['subs', 'My subscriptions'], ['docs', 'Documents & declarations']], '2 to sign']]]
+];
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'market';
+    const sub = this.props.sub ?? '';
+    const onSub = this.props.onSub;
+    return {
+      gsCur: active === 'start' ? 'page' : 'false', gsBg: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.06)', gsBd: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.16)',
+      nav: NAV.map(([title, items]) => ({
+        title,
+        items: items.map(([key, label, ic, href, subs, badge, btone]) => {
+          const on = key === active;
+          return {
+            label, href, icon: IC[ic], cur: on ? 'page' : 'false',
+            fw: on ? '700' : '500', fg: on ? '#FFFFFF' : '#D9CCDF',
+            bg: on ? (subs ? 'rgba(255,255,255,.08)' : '#B80FB5') : 'transparent',
+            hasBadge: !!badge, badge: badge || '', bBg: btone === 'neu' ? '#3A1258' : '#FDE7E4', bFg: btone === 'neu' ? '#F27BEF' : '#9B1C13',
+            showSubs: on && !!subs,
+            subs: (subs || []).map(([k, l, dot], i) => {
+              const so = sub ? sub === k : i === 0;
+              return { label: l, dot: dot || 'transparent', cur: so ? 'page' : 'false', fw: so ? '700' : '500', fg: so ? '#FFFFFF' : '#D9CCDF', bg: so ? '#B80FB5' : 'transparent',
+                btn: typeof onSub === 'function', link: typeof onSub !== 'function', href, pick: () => onSub && onSub(k) };
+            })
+          };
+        })
+      }))
+    };
+  }
+}
+</script>
+<script>window.DC_PAGES={"Main": "index.html", "Terminal": "terminal.html", "Diary": "diary.html", "Connections": "connections.html", "Infra": "infra.html", "SignalTrap": "signal-trap.html", "ToolSetup": "tool-setup.html", "DotBuilder": "dot-builder.html", "ConfigureAgent": "configure-agent.html", "MonitorAgents": "monitor-agents.html", "Backtest": "backtest.html", "BacktestLogs": "backtest-logs.html", "Community": "community.html", "GettingStarted": "getting-started.html", "Profile": "profile.html", "AiProvider": "ai-provider.html"};</script>
+<script src="assets/vendor/preact.umd.js"></script>
+<script src="assets/vendor/hooks.umd.js"></script>
+<script src="assets/vendor/compat.umd.js"></script>
+<script src="assets/dc-preact.js"></script>
+</body>
+</html>

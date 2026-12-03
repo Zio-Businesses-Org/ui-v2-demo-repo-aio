@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse · Trading terminal</title>
+<link rel="icon" type="image/png" href="assets/kasse-k-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#FBF8FC}
+a{color:#A30DA0}a:hover{color:#B80FB5}
+button{font-family:Inter,sans-serif;cursor:pointer}
+.tile{background:#fff;border:1px solid #EADFEE;border-radius:22px;padding:20px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(30,20,40,.04)}
+.th{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kk{font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#6A5A74;text-transform:uppercase}
+.tt{font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase;color:#1E1428;margin:4px 0 0;letter-spacing:.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.4 Inter,sans-serif;white-space:nowrap}
+.pos{background:#E3F7EC;color:#14653A}.neg{background:#FDE7E4;color:#9B1C13}.neu{background:#F5EAF7;color:#5B1A8C}.amb{background:#FFF1D6;color:#6B4A00}.blu{background:#E1F1F9;color:#0B5A80}
+.up{color:#14653A}.dn{color:#9B1C13}.fl{color:#54465E}
+.th{order:-2}.help{order:-1;margin:0;font-size:13px;line-height:1.5;color:#3A1258;background:#F5EAF7;border-radius:12px;padding:8px 12px}
+.ts{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;margin-top:auto;padding-top:4px}
+.hd{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;text-transform:uppercase}
+.rw{display:grid;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid #F5EAF7;font-size:13px;color:#1E1428}
+.n{font-variant-numeric:tabular-nums;text-align:right}
+.seg{display:inline-flex;background:#F5EAF7;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.sb{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#54465E;min-height:32px}
+.sb.on{background:#fff;color:#A30DA0;box-shadow:0 1px 3px rgba(30,20,40,.12)}
+.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media (max-width:1200px){.tile[data-span="4"]{grid-column:span 6 !important}}
+@media (max-width:900px){.tile{grid-column:span 12 !important}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root" data-main="Terminal"></div>
+<template id="dc-tpl-Terminal">
+
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8FC; font-family: Inter, sans-serif; color: #1E1428">
+<div style="flex: 1 1 232px; display: flex"><dc-import name="Sidebar" active="term" sub="{{chainF}}" on-sub="{{pickChain}}" hint-size="100%,1100px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 20px 28px 32px; display: flex; flex-direction: column; gap: 18px">
+<dc-import name="TopBar" title="Trading terminal" kicker="Trade · Signals, Advises and Idea → Trade" chips="{{topChips}}" guided="{{guided}}" on-guide="{{setGuide}}" hint-size="100%,58px"></dc-import>
+
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<section style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">
+<div style="flex: 3 1 420px; background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 22px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px">
+<button onClick="{{toggleIntro}}" aria-expanded="{{introExp}}" style="border: 0; background: transparent; padding: 0; text-align: left; display: flex; gap: 10px; align-items: center; min-height: 32px; color: #1E1428"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A30DA0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{introRot}}deg)"><path d="M9 6l6 6-6 6"></path></svg><span class="kk">How this screen works</span></button>
+<sc-if value="{{introOpen}}" hint-placeholder-val="{{ true }}"><div style="font-size: 15px; line-height: 1.55; color: #1E1428"><b>Dashboard</b> shows the live market and your money. <b>All</b> shows every bot across the three chains, and each chain tab shows only its own bots, so you can pause any one in a click. Use <b>Stop all bots</b> if anything looks wrong. Exits are always yours to take.</div></sc-if>
+</div>
+<a href="Connections.dc.html" style="flex: 1 1 260px; text-decoration: none; background: #FDE7E4; border: 1px solid #F2B8B0; border-radius: 22px; padding: 16px 20px; color: #7A1A12; display: flex; flex-direction: column; gap: 4px">
+<span style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em">ACTION NEEDED</span>
+<span style="font-size: 14px; font-weight: 700">Chartink breakout signals is live but Dhan is logged out.</span>
+<span style="font-size: 13px">It cannot place orders. Log in to Dhan →</span>
+</a>
+</section>
+
+
+<div role="tablist" aria-label="Country" style="display: flex; flex-wrap: wrap; gap: 4px; background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 16px; padding: 5px">
+<sc-for list="{{mkTabs}}" as="m" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{m.sel}}" onClick="{{m.pick}}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 10px; border: 2px solid {{m.bd}}; background: {{m.bg}}; border-radius: 11px; padding: 6px 12px; min-height: 44px; font-family: Inter, sans-serif; text-align: left">
+<span aria-hidden="true" style="width: 24px; height: 16px; flex: none; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: block">
+<sc-if value="{{m.fAll}}" hint-placeholder-val="{{ false }}"><svg width="24" height="16" viewBox="0 0 26 18" preserveAspectRatio="none"><rect width="26" height="18" fill="#F5EAF7"></rect><circle cx="13" cy="9" r="6.5" fill="none" stroke="#5B1A8C" stroke-width="1.4"></circle><path d="M6.5 9h13M13 2.5c-2.6 2.8-2.6 10.2 0 13M13 2.5c2.6 2.8 2.6 10.2 0 13" fill="none" stroke="#5B1A8C" stroke-width="1.2"></path></svg></sc-if>
+<sc-if value="{{m.fIn}}" hint-placeholder-val="{{ false }}"><svg width="24" height="16" viewBox="0 0 26 18" preserveAspectRatio="none"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width=".9"></circle></svg></sc-if>
+<sc-if value="{{m.fUs}}" hint-placeholder-val="{{ false }}"><svg width="24" height="16" viewBox="0 0 26 18" preserveAspectRatio="none"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{m.fAe}}" hint-placeholder-val="{{ false }}"><svg width="24" height="16" viewBox="0 0 26 18" preserveAspectRatio="none"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span>
+<b style="font-size: 14px; color: #1E1428; flex: 1">{{m.l}}</b><span style="font-size: 12px; color: #54465E">{{m.n}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<div class="seg" role="tablist" aria-label="Terminal tabs"><sc-for list="{{chainTabs}}" as="w" hint-placeholder-count="4"><button role="tab" aria-selected="{{w.sel}}" class="sb {{w.cls}}" onClick="{{w.pick}}" style="min-height: 44px; padding: 8px 18px; font-size: 14px">{{w.l}}</button></sc-for></div>
+<div class="seg" role="group" aria-label="Mode"><sc-for list="{{modeTabs}}" as="w" hint-placeholder-count="3"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="min-height: 40px">{{w.l}}</button></sc-for></div>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<span class="chip amb">Sample data · illustrative</span>
+<sc-if value="{{isSigTab}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleManual}}" aria-expanded="{{manualExp}}" aria-controls="manual-ticket" style="display: inline-flex; align-items: center; gap: 8px; border: 0; background: #B80FB5; color: #FFFFFF; border-radius: 14px; padding: 0 18px; min-height: 46px; font-size: 14px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{manualBtn}}</button></sc-if>
+<sc-if value="{{isAdvTab}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleAdv}}" aria-expanded="{{advExp}}" aria-controls="advise-form" style="display: inline-flex; align-items: center; gap: 8px; border: 0; background: #5B1A8C; color: #FFFFFF; border-radius: 14px; padding: 0 18px; min-height: 46px; font-size: 14px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{advBtn}}</button></sc-if>
+<button onClick="{{toggleKill}}" style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #9B1C13; background: {{killBg}}; color: {{killFg}}; border-radius: 14px; padding: 0 16px; min-height: 46px; font-size: 14px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.3 7.3a8 8 0 1011.4 0"></path></svg>{{killText}}</button>
+</div>
+</div>
+
+<sc-if value="{{killed}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #F2B8B0; background: #FDE7E4; color: #7A1A12; border-radius: 16px; padding: 12px 16px; font-size: 14px; line-height: 1.5"><b>All bots stopped at {{killedAt}} IST.</b> No new orders will be placed. Open positions stay open: exit them from the live monitor below.</div>
+</sc-if>
+
+<sc-if value="{{advShow}}" hint-placeholder-val="{{ false }}">
+<div id="advise-form" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="tile" aria-label="Create trade advise" style="flex: 2 1 520px; border: 2px solid #5B1A8C">
+<div class="th"><div><div class="kk" style="color: #5B1A8C">Advises → Trade · for SEBI-registered advisors</div><h3 class="tt" style="font-size: 26px">Create trade advise</h3></div><button onClick="{{closeAdv}}" aria-label="Close trade advise form" style="width: 40px; height: 40px; border: 1px solid #EADFEE; background: #FFFFFF; border-radius: 12px; display: grid; place-items: center; color: #54465E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Publish a trade advise to your subscribers. Each follower’s agent checks it against their own plan and risk limits, then places it in their own broker account.</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-ins" class="hd">Instrument</label><select id="ad-ins" value="{{aIns}}" onChange="{{onAIns}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; background: #FFFFFF"><option value="BANKNIFTY 30 Dec 52500 CE">BANKNIFTY 30 Dec 52500 CE</option><option value="BANKNIFTY 30 Dec 52500 PE">BANKNIFTY 30 Dec 52500 PE</option><option value="NIFTY 08 Dec 24300 CE">NIFTY 08 Dec 24300 CE</option><option value="HDFCBANK (cash)">HDFCBANK (cash)</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="hd">Action</span><div class="seg" role="group" aria-label="Action" style="align-self: flex-start"><sc-for list="{{aActs}}" as="w" hint-placeholder-count="2"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="padding: 6px 20px">{{w.l}}</button></sc-for></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-en" class="hd">Entry</label><input id="ad-en" type="text" value="{{aEntry}}" onChange="{{onAEntry}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-sl" class="hd">Stop</label><input id="ad-sl" type="text" value="{{aSl}}" onChange="{{onASl}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-t1" class="hd">Target 1</label><input id="ad-t1" type="text" value="{{aT1}}" onChange="{{onAT1}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-t2" class="hd">Target 2</label><input id="ad-t2" type="text" value="{{aT2}}" onChange="{{onAT2}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-val" class="hd">Valid until</label><select id="ad-val" value="{{aValid}}" onChange="{{onAValid}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; background: #FFFFFF"><option value="30 minutes">30 minutes</option><option value="End of day">End of day</option><option value="Until cancelled">Until cancelled</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-aud" class="hd">Send to</label><select id="ad-aud" value="{{aAud}}" onChange="{{onAAud}}" style="min-height: 44px; border: 1px solid #DCCDE3; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; background: #FFFFFF"><option value="All subscribers · 1,240">All subscribers · 1,240</option><option value="Index options plan · 860">Index options plan · 860</option><option value="Paper followers only · 312">Paper followers only · 312</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ad-why" class="hd">Rationale · shown to followers</label><textarea id="ad-why" value="{{aWhy}}" onChange="{{onAWhy}}" rows="2" style="border: 1px solid #DCCDE3; border-radius: 12px; padding: 10px; font: 400 13px/1.5 Inter, sans-serif; resize: vertical"></textarea></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; min-height: 44px"><input type="checkbox" checked="{{aAck}}" onChange="{{toggleAAck}}" style="width: 20px; height: 20px; accent-color: #5B1A8C; margin: 0">I confirm this advise is issued under my SEBI registration and carries the required risk disclosure.</label>
+<span class="chip {{aCheckCls}}" style="white-space: normal; align-self: flex-start">{{aCheck}}</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{publishAdv}}" disabled="{{aBlocked}}" style="flex: 1 1 180px; border: 0; background: {{aBg}}; color: {{aFg}}; border-radius: 14px; padding: 0 16px; min-height: 46px; font-weight: 700; font-size: 14px">Publish trade advise</button>
+<button style="flex: 0 1 140px; border: 1px solid #EADFEE; background: #FFFFFF; color: #1E1428; border-radius: 14px; padding: 0 14px; min-height: 46px; font-weight: 600">Save draft</button>
+</div>
+</section>
+<aside class="tile" style="flex: 1 1 300px">
+<div class="th"><div><div class="kk">Preview</div><h3 class="tt">What followers see</h3></div></div>
+<div style="border: 1px solid #EADFEE; border-top: 6px solid #5B1A8C; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><span class="kk" style="color: #5B1A8C">Trade Advise · [Your firm]</span><span class="chip neu" style="font-size: 11px; padding: 2px 8px">Sample</span></div>
+<b style="font-size: 16px">{{aActTxt}} {{aIns}}</b>
+<span style="font: 500 13px/1.6 'JetBrains Mono', monospace">Entry {{aEntry}} · SL {{aSl}}<br>Targets {{aT1}} / {{aT2}} · R:R {{aRR}}</span>
+<span style="font-size: 13px; color: #54465E; line-height: 1.5">{{aWhy}}</span>
+<span style="font-size: 11px; color: #6A5A74">Valid {{aValid}} · Investment in securities is subject to market risks. Read all related documents carefully.</span>
+</div>
+<div class="hd">Published today</div>
+<sc-for list="{{advList}}" as="v" hint-placeholder-count="2"><div class="rw" style="grid-template-columns: 1fr auto"><span><b>{{v.txt}}</b><br><span style="font-size: 11px; color: #6A5A74">{{v.meta}}</span></span><span class="chip {{v.cls}}" style="font-size: 11px; padding: 2px 8px">{{v.st}}</span></div></sc-for>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{manualShow}}" hint-placeholder-val="{{ false }}">
+<div id="manual-ticket" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="tile" aria-label="Manual trade ticket" style="flex: 1 1 420px; max-width: 640px; border: 2px solid #B80FB5">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Placing a trade yourself? Enter entry, stop and target. Kasse sizes it from your risk limit and checks it against the plan before it goes anywhere.</p></sc-if>
+<div class="th">
+<div><div class="kk">B2 · Manual trading bot</div><h3 class="tt">Manual trade</h3></div>
+<div style="display: flex; gap: 8px; align-items: center"><div class="seg" role="group" aria-label="Mode"><sc-for list="{{mmodes}}" as="w" hint-placeholder-count="2"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div><button onClick="{{closeManual}}" aria-label="Close manual trade" style="width: 40px; height: 40px; border: 1px solid #EADFEE; background: #FFFFFF; border-radius: 12px; display: grid; place-items: center; color: #54465E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-ins" class="hd">Instrument</label>
+<select id="mt-ins" value="{{insVal}}" onChange="{{onIns}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #1E1428; background: #fff">
+<option value="0">NIFTY 01 Dec 24200 CE · lot 65</option>
+<option value="1">NIFTY 01 Dec 24100 PE · lot 65</option>
+<option value="2">BANKNIFTY 30 Dec 52500 CE · lot 30</option>
+<option value="3">INFY Dec FUT · lot 400</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-broker" class="hd">Broker</label>
+<select id="mt-broker" value="{{mbroker}}" onChange="{{onBroker}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #1E1428; background: #fff">
+<option value="Zerodha">Zerodha · default · logged in</option>
+<option value="Dhan">Dhan · logged out</option>
+</select>
+<span style="font-size: 12px; color: #54465E">Change the default in <a href="Connections.dc.html">Connection setup</a>.</span>
+</div>
+<div class="seg" role="group" aria-label="Side" style="align-self: flex-start"><sc-for list="{{msides}}" as="w" hint-placeholder-count="2"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="padding: 6px 22px">{{w.l}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="mt-en" class="hd">Entry trigger</label><input id="mt-en" type="number" step="0.05" value="{{entry}}" onChange="{{onEntry}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="mt-sl" class="hd">Stop</label><input id="mt-sl" type="number" step="0.05" value="{{stop}}" onChange="{{onStop}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="mt-tg" class="hd">Target</label><input id="mt-tg" type="number" step="0.05" value="{{target}}" onChange="{{onTarget}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 600 14px Inter, sans-serif; width: 100%; box-sizing: border-box"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-setup" class="hd">Setup tag</label>
+<select id="mt-setup" value="{{msetup}}" onChange="{{onSetup}}" style="min-height: 44px; border: 1px solid #EADFEE; border-radius: 12px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #1E1428; background: #fff">
+<option value="ORB">ORB</option><option value="Pullback to VWAP">Pullback to VWAP</option><option value="Breakout">Breakout</option><option value="Gap fill">Gap fill</option><option value="Advisor call">Advisor call</option>
+</select>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Size by risk</div><div style="font-size: 14px; font-weight: 700">{{lotsTxt}}</div></div>
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Max loss</div><div style="font-size: 14px; font-weight: 700">{{maxLoss}}</div></div>
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Reward to risk</div><div style="font-size: 14px; font-weight: 700">{{rrTxt}}</div></div>
+<div style="background: #FBF8FC; border-radius: 12px; padding: 10px"><div class="hd">Direction</div><div class="{{mdirCls}}" style="font-size: 14px; font-weight: 700">{{mdirTxt}}</div></div>
+</div>
+<div>
+<div class="hd" style="margin-bottom: 4px">Plan check</div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; border-bottom: 1px solid #F5EAF7"><span>{{c.t}}</span><span class="chip {{c.cls}}" style="font-size: 11px; padding: 2px 8px">{{c.txt}}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="mt-note" class="hd">Pre-trade note · thesis and plan</label>
+<textarea id="mt-note" value="{{note}}" onChange="{{onNote}}" rows="2" placeholder="Why this trade, and what makes you exit early?" style="border: 1px solid #EADFEE; border-radius: 12px; padding: 10px; font: 400 13px/1.5 Inter, sans-serif; resize: vertical"></textarea>
+</div>
+<span class="chip {{blockCls}}" style="white-space: normal; align-self: flex-start">{{blockMsg}}</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{arm}}" disabled="{{blocked}}" style="flex: 1 1 140px; border: 0; background: {{armBg}}; color: {{armFg}}; border-radius: 14px; padding: 0 14px; min-height: 46px; font-weight: 600">Arm bot on trigger</button>
+<button onClick="{{placeNow}}" disabled="{{blocked}}" style="flex: 1 1 100px; border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 14px; padding: 0 14px; min-height: 46px; font-weight: 600">Place now</button>
+</div>
+<sc-if value="{{hasArmed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="hd">Manual bot orders</div>
+<sc-for list="{{armed}}" as="o" hint-placeholder-count="1"><div style="border: 1px solid #EADFEE; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; line-height: 1.5">{{o.txt}}</span><div style="display: flex; justify-content: space-between; align-items: center"><span class="chip {{o.cls}}" style="font-size: 11px; padding: 2px 8px">{{o.st}}</span><button onClick="{{o.cancel}}" style="border: 0; background: transparent; color: #A30DA0; font-size: 12px; font-weight: 600; min-height: 32px">Cancel</button></div></div></sc-for>
+</div>
+</sc-if>
+<div class="ts">Paper first. Live orders go to your own broker account.</div>
+</section>
+<aside class="tile" style="flex: 1 1 280px">
+<div class="th"><div><div class="kk">Plan in force · {{planLockTxt}}</div><h3 class="tt">Today’s rules</h3></div><a href="Main.dc.html" style="font-size: 13px; font-weight: 600">Edit plan →</a></div>
+<div style="display: flex; flex-direction: column; font-size: 13px">
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">Direction</span><b>{{planDirTxt}}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">Setups</span><b style="text-align: right">{{planSetupsTxt}}</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">Risk per trade</span><b>₹2,000 · 1%</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #F5EAF7"><span style="color: #54465E">Daily loss cap</span><b>₹5,000 · ₹2,410 used</b></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 0"><span style="color: #54465E">Trades left today</span><b>1 of 8</b></div>
+</div>
+<div class="box" style="font-size: 13px; line-height: 1.5">Armed orders show under <b>Pending orders</b> in the live monitor and on the <b>Manual trading bot</b> card in Idea → Trade.</div>
+</aside>
+</div>
+</sc-if>
+
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+<div style="background: #fff; border: 1px solid #EADFEE; border-radius: 18px; padding: 14px 16px">
+<div class="hd">{{k.l}}</div>
+<div class="{{k.cls}}" style="font: 400 28px/1.15 Anton, sans-serif; margin-top: 4px">{{k.v}}</div>
+<div style="font-size: 12px; color: #54465E">{{k.sub}}</div>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{isChainTab}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{chainCols}}" as="c" hint-placeholder-count="3">
+<section style="background: #fff; border: 1px solid #EADFEE; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+<div style="background: {{c.col}}; color: #fff; padding: 16px 18px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em">{{c.k}} · {{c.count}} BOTS</div>
+<h2 style="margin: 4px 0 2px; font: 400 26px/1.1 Anton, sans-serif; text-transform: uppercase">{{c.n}}</h2>
+<div style="font-size: 13px; line-height: 1.45">{{c.d}}</div>
+<div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; font-weight: 600"><span>{{c.running}} running</span><span>Today {{c.pnl}}</span></div>
+</div>
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<sc-for list="{{c.bots}}" as="b" hint-placeholder-count="2">
+<div style="border: 2px solid {{b.cbd}}; background: {{b.cbg}}; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><button onClick="{{b.open}}" aria-label="Open live view for {{b.name}}" style="min-width: 0; text-align: left; border: 0; background: transparent; padding: 0; font-family: Inter, sans-serif"><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #1E1428"><span aria-hidden="true" title="{{b.mkName}}" style="width: 18px; height: 12px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: inline-block; vertical-align: middle">
+<sc-if value="{{b.fIn}}" hint-placeholder-val="{{ true }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{b.fUs}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{b.fAe}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span><span style="text-decoration: underline; text-decoration-color: #EADFEE; text-underline-offset: 3px">{{b.name}}</span></span><span style="display: block; font-size: 12px; color: #6A5A74">{{b.mkName}} · {{b.mkEx}} · {{b.src}}</span></button><span class="chip {{b.mcls}}" style="font-size: 11px; padding: 2px 8px">{{b.mode}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span class="chip {{b.scls}}" style="font-size: 11px; padding: 2px 8px"><span class="{{b.pulse}}" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{b.stTxt}}</span><span style="font-size: 12px; color: #54465E">{{b.trades}} trades · <b class="{{b.pcls}}">{{b.pnlT}}</b></span></div>
+<div style="font: 500 11px/1.5 'JetBrains Mono', monospace; color: #54465E">{{b.last}}</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="chip {{b.fcls}}" style="font-size: 11px; padding: 2px 8px">{{b.ftxt}}</span><span style="flex: 1"></span>
+<button onClick="{{b.pause}}" style="border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 10px; min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 600">{{b.pauseL}}</button>
+<button onClick="{{b.openLog}}" style="border: 1px solid #B80FB5; background: #FFFFFF; color: #A30DA0; border-radius: 10px; min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 600">Positions &amp; log</button>
+<button onClick="{{b.open}}" aria-pressed="{{b.selA}}" style="border: 0; background: #B80FB5; color: #FFFFFF; border-radius: 10px; min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 600">Live view →</button></div>
+</div>
+</sc-for>
+<sc-if value="{{c.empty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #6A5A74; padding: 8px 2px">No {{modeWord}} bots in this chain.</div></sc-if>
+<a href="#" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px dashed {{c.col}}; border-radius: 14px; font-size: 13px; font-weight: 600; text-decoration: none; color: {{c.col}}">{{c.add}}</a>
+</div>
+</section>
+</sc-for>
+</div>
+<sc-if value="{{botOpen}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Live view for {{pb.name}}" style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 2px solid {{pb.col}}; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: {{pb.col}}; color: #FFFFFF; padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start">
+<div style="min-width: 0"><div style="display: flex; align-items: center; gap: 8px; font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em"><span aria-hidden="true" title="{{pb.mkName}}" style="width: 22px; height: 15px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: inline-block; vertical-align: middle">
+<sc-if value="{{pb.fIn}}" hint-placeholder-val="{{ true }}"><svg width="22" height="15" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{pb.fUs}}" hint-placeholder-val="{{ false }}"><svg width="22" height="15" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{pb.fAe}}" hint-placeholder-val="{{ false }}"><svg width="22" height="15" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span><span>{{pb.mkName}} · {{pb.chain}} · {{pb.mode}} · LIVE VIEW</span></div><div style="font: 400 24px/1.15 Anton, sans-serif; text-transform: uppercase">{{pb.name}}</div><div style="font-size: 12px; margin-top: 2px">{{pb.src}}</div></div>
+<button onClick="{{closeBot}}" aria-label="Close live view" style="width: 40px; height: 40px; flex: none; border: 1px solid rgba(255,255,255,.4); background: transparent; border-radius: 12px; display: grid; place-items: center; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div class="seg" role="tablist" aria-label="Live view sections" style="align-self: flex-start"><sc-for list="{{pTabs}}" as="w" hint-placeholder-count="2"><button role="tab" aria-selected="{{w.sel}}" class="sb {{w.cls}}" onClick="{{w.pick}}" style="min-height: 40px; padding: 6px 16px; font-size: 13px">{{w.l}}</button></sc-for></div>
+<sc-if value="{{pLog}}" hint-placeholder-val="{{ false }}">
+<div class="hd">Open positions · unrealised <span class="{{pb.openCls}}" style="font-weight: 700">{{pb.openTxt}}</span></div>
+<sc-for list="{{pb.posRows}}" as="p" hint-placeholder-count="1">
+<div style="border: 1px solid #EADFEE; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px">{{p.sym}}</b><b class="{{p.cls}}">{{p.pnlT}}</b></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 12px"><span><span class="hd">Qty</span><br>{{p.qty}}</span><span><span class="hd">Entry</span><br>{{p.entryT}}</span><span><span class="hd">LTP</span><br><b>{{p.ltpT}}</b></span><span><span class="hd">SL</span><br><span class="dn">{{p.slT}}</span></span><span><span class="hd">Target</span><br><span class="up">{{p.tgT}}</span></span></div>
+<button onClick="{{askExit}}" style="align-self: flex-start; border: 1px solid #EADFEE; background: #FFFFFF; color: #1E1428; border-radius: 10px; min-height: 34px; padding: 0 12px; font-size: 12px; font-weight: 600">Exit</button>
+</div>
+</sc-for>
+<sc-if value="{{pb.noOpen}}" hint-placeholder-val="{{ false }}"><div class="box" style="font-size: 13px">No open positions for this bot.</div></sc-if>
+<div class="hd">Pending orders</div>
+<sc-for list="{{pb.pend}}" as="o" hint-placeholder-count="1"><div class="rw" style="grid-template-columns: 1fr auto; padding: 6px 2px"><b style="font-size: 13px">{{o.txt}}</b><span class="chip blu" style="font-size: 11px; padding: 2px 8px">{{o.st}}</span></div></sc-for>
+<sc-if value="{{pb.noPend}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #6A5A74">None.</div></sc-if>
+<div style="background: #140A1E; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; justify-content: space-between"><span style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">AGENT LOG · {{pb.name}}</span><span style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">newest first</span></div>
+<sc-for list="{{pb.logs}}" as="l" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 64px 8px 1fr; gap: 8px; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #D9CCDF"><span style="color: #F27BEF">{{l.t}}</span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{l.col}}; margin-top: 5px"></span><span><b style="color: #FFFFFF">{{l.who}}</b> · {{l.msg}}</span></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{pChart}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap">
+<div><div class="hd">{{pb.chartLabel}}</div><div style="display: flex; align-items: baseline; gap: 10px"><span style="font: 400 32px/1.1 Anton, sans-serif">{{pb.ltpT}}</span><span class="{{pb.chgCls}}" style="font-size: 13px; font-weight: 700">{{pb.chgT}}</span></div></div>
+<div class="seg" role="group" aria-label="Chart timeframe"><sc-for list="{{ctfs}}" as="w" hint-placeholder-count="3"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="padding: 4px 10px">{{w.l}}</button></sc-for></div>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span class="chip {{pb.scls}}" style="font-size: 11px; padding: 2px 8px"><span class="{{pb.pulse}}" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{pb.stTxt}}</span><span class="chip pos" style="font-size: 11px; padding: 2px 8px"><span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>Live · {{clock}}</span></div>
+<svg viewBox="0 0 400 210" role="img" aria-label="{{pb.chartAria}}" style="width: 100%; height: auto; display: block; background: #FBF8FC; border-radius: 14px">
+<line x1="8" y1="{{pb.gy1}}" x2="330" y2="{{pb.gy1}}" stroke="#EADFEE"></line><line x1="8" y1="{{pb.gy2}}" x2="330" y2="{{pb.gy2}}" stroke="#EADFEE"></line>
+<sc-if value="{{pb.hasPos}}" hint-placeholder-val="{{ true }}">
+<line x1="8" y1="{{pb.yT}}" x2="330" y2="{{pb.yT}}" stroke="#14653A" stroke-width="1.5" stroke-dasharray="5 4"></line><text x="336" y="{{pb.yTt}}" font-size="11" font-family="Inter" font-weight="600" fill="#14653A">T {{pb.tgT}}</text>
+<line x1="8" y1="{{pb.yE}}" x2="330" y2="{{pb.yE}}" stroke="#54465E" stroke-width="1.5" stroke-dasharray="2 3"></line><text x="336" y="{{pb.yEt}}" font-size="11" font-family="Inter" font-weight="600" fill="#54465E">E {{pb.entryT}}</text>
+<line x1="8" y1="{{pb.yS}}" x2="330" y2="{{pb.yS}}" stroke="#9B1C13" stroke-width="1.5" stroke-dasharray="5 4"></line><text x="336" y="{{pb.ySt}}" font-size="11" font-family="Inter" font-weight="600" fill="#9B1C13">SL {{pb.slT}}</text>
+</sc-if>
+<polyline points="{{pb.pts}}" fill="none" stroke="#B80FB5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<circle cx="{{pb.lx}}" cy="{{pb.ly}}" r="4.5" fill="#B80FB5" stroke="#FFFFFF" stroke-width="2"></circle>
+<text x="10" y="204" font-size="10" font-family="Inter" fill="#6A5A74">{{pb.t0}}</text><text x="326" y="204" text-anchor="end" font-size="10" font-family="Inter" fill="#6A5A74">now</text>
+</svg>
+<sc-if value="{{pb.hasPos}}" hint-placeholder-val="{{ true }}">
+<div class="hd">Open position · {{pb.sym}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{pb.details}}" as="d" hint-placeholder-count="10"><div class="box" style="padding: 10px 12px"><div class="hd">{{d.k}}</div><b class="{{d.cls}}" style="font-size: 15px">{{d.v}}</b></div></sc-for>
+</div>
+<sc-if value="{{exitAsk}}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-label="Confirm exit" style="background: #FDE7E4; border-radius: 14px; padding: 12px; font-size: 13px; color: #7A1A12; display: flex; flex-direction: column; gap: 8px"><b>Exit {{pb.qty}} qty of {{pb.sym}} at market?</b><span>Estimated result {{pb.pnlT}}. This sends a real order in live mode.</span><div style="display: flex; gap: 8px"><button class="bs" onClick="{{cancelExit}}" style="min-height: 40px">Keep position</button><button onClick="{{confirmExit}}" style="border: 0; background: #9B1C13; color: #FFFFFF; border-radius: 14px; padding: 0 14px; min-height: 40px; font-weight: 600">Exit now</button></div></div>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{askExit}}" style="flex: 1 1 120px; border: 2px solid #9B1C13; background: #FFFFFF; color: #9B1C13; border-radius: 14px; min-height: 44px; font-weight: 700">Exit position</button>
+<button onClick="{{moveBe}}" disabled="{{pb.beDone}}" class="bs" style="flex: 1 1 140px">{{pb.beText}}</button>
+</div>
+</sc-if>
+<sc-if value="{{pb.noPos}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="font-size: 13px; line-height: 1.5"><b>No open position.</b> {{pb.noPosTxt}}</div>
+</sc-if>
+<div class="hd">Today’s trades · {{pb.tradeCount}}</div>
+<sc-for list="{{pb.trades}}" as="r" hint-placeholder-count="2"><div class="rw" style="grid-template-columns: 1fr auto"><span><b>{{r.sym}}</b><br><span style="font: 500 11px 'JetBrains Mono', monospace; color: #6A5A74">{{r.t}}</span></span><span class="{{r.cls}}" style="font-weight: 700">{{r.p}}</span></div></sc-for>
+<sc-if value="{{pb.noTrades}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #6A5A74">No trades yet today.</div></sc-if>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="bs" onClick="{{pb.pause}}" style="flex: 1 1 100px">{{pb.pauseL}}</button>
+<a href="ConfigureAgent.dc.html" class="bs" style="flex: 1 1 100px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none">Configure</a>
+<a href="MonitorAgents.dc.html" class="bs" style="flex: 1 1 100px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none">Health</a>
+</div>
+</div>
+</aside>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isDashTab}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showIndia}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px">
+<div class="kk" style="color: #A30DA0">Dashboard · live market</div>
+<h2 style="margin: 0; font: 400 30px/1.1 Anton, sans-serif; text-transform: uppercase">Market and money, live</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+<sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="4" style="grid-column: span 4">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Your day so far. The loss cap bar shows how close you are to your daily stop.</p></sc-if>
+<div class="th"><div><div class="kk">B5 · Today</div><h3 class="tt">Today's P&amp;L</h3></div><span class="chip pos">Within risk</span></div>
+<div style="font: 400 44px/1 Anton, sans-serif" class="up">+₹1,683.50</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center">
+<div style="background: #FBF8FC; border-radius: 14px; padding: 10px"><div style="font: 400 24px Anton, sans-serif">7</div><div class="hd">Trades</div></div>
+<div style="background: #E3F7EC; border-radius: 14px; padding: 10px"><div style="font: 400 24px Anton, sans-serif; color: #14653A">2</div><div class="hd" style="color: #14653A">Wins</div></div>
+<div style="background: #FDE7E4; border-radius: 14px; padding: 10px"><div style="font: 400 24px Anton, sans-serif; color: #9B1C13">4</div><div class="hd" style="color: #9B1C13">Losses</div></div>
+</div>
+<div style="font-size: 13px"><div style="display: flex; justify-content: space-between"><span style="color: #54465E">Daily loss cap used</span><b>₹2,410 of ₹5,000</b></div>
+<div style="height: 8px; background: #F5EAF7; border-radius: 4px; margin-top: 6px"><div style="width: 48%; height: 8px; border-radius: 4px; background: #B80FB5"></div></div></div>
+<div style="font-size: 13px; display: flex; justify-content: space-between"><span style="color: #54465E">Plan adherence</span><b>5 of 7 trades</b></div>
+
+</section>
+</sc-if>
+<sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="8" style="grid-column: span 8">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Green sectors are rising faster than Nifty, red ones are falling. Leaders often keep leading through the day.</p></sc-if>
+<div class="th"><div><div class="kk">B1 · Sectors · Nifty +0.38%</div><h3 class="tt">Sector heat map</h3></div><span class="chip pos">Risk-on: IT leads</span></div>
+<div class="seg" role="group" aria-label="Time window"><sc-for list="{{wins}}" as="w" hint-placeholder-count="4"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px">
+<sc-for list="{{sec}}" as="s" hint-placeholder-count="15">
+<div style="background: {{s.bg}}; color: {{s.fg}}; border-radius: 12px; padding: 8px 10px; min-height: 58px; box-sizing: border-box">
+<div style="font-size: 12px; font-weight: 600">{{s.name}}</div>
+<div style="font: 400 18px/1.2 Anton, sans-serif">{{s.pct}}</div>
+<div style="font: 500 10px 'JetBrains Mono', monospace">RS {{s.rs}} · A/D {{s.ad}}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 13px; line-height: 1.6"><b class="up">Leading:</b> {{lead}}<br><b class="dn">Lagging:</b> {{lag}}</div>
+<div class="ts">Feeds Momentum top 5 · refresh 10 s · 11:42:08 IST</div>
+</section>
+</sc-if>
+<sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="8" style="grid-column: span 8">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Stocks moving strongly on high volume in the strongest sectors. A shortlist to study, not a list to buy.</p></sc-if>
+<div class="th"><div><div class="kk">B2 · From leading sectors</div><h3 class="tt">Momentum top 5 to watch</h3></div>
+<div class="seg" role="group" aria-label="Side"><sc-for list="{{sides}}" as="w" hint-placeholder-count="2"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div></div>
+<div style="overflow-x: auto"><div style="min-width: 660px">
+<div class="rw hd" style="grid-template-columns: 1.5fr 1fr .8fr .6fr .7fr .9fr .9fr"><span>Stock</span><span class="n">LTP</span><span class="n">%</span><span class="n">Vol ×</span><span class="n">OI Δ</span><span class="n">Trigger</span><span class="n">Stop</span></div>
+<sc-for list="{{mom}}" as="m" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #F5EAF7; padding: 8px 4px">
+<div style="display: grid; grid-template-columns: 1.5fr 1fr .8fr .6fr .7fr .9fr .9fr; gap: 8px; align-items: center; font-size: 13px">
+<div><div style="font-weight: 700">{{m.sym}}</div><div style="font-size: 11px; color: #6A5A74">{{m.sec}}</div></div>
+<span class="n">{{m.ltp}}</span><span class="n {{m.cls}}" style="font-weight: 600">{{m.pct}}</span><span class="n">{{m.vol}}</span><span class="n">{{m.oi}}</span><span class="n" style="font-weight: 600">{{m.trig}}</span><span class="n dn">{{m.stop}}</span>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px"><sc-for list="{{m.tags}}" as="tg" hint-placeholder-count="2"><span class="chip neu" style="font-size: 11px; padding: 2px 8px">{{tg}}</span></sc-for></div>
+</div>
+</sc-for>
+</div></div>
+<div class="ts">F&amp;O-eligible · no band lock · score weights editable · 11:42:05 IST</div>
+</section>
+</sc-if>
+<sc-if value="{{detailed}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="4" style="grid-column: span 4">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Company news as it lands. Check how the price reacted before you act on it.</p></sc-if>
+<div class="th"><div><div class="kk">B3 · Event-driven</div><h3 class="tt">Event feed</h3></div></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{cats}}" as="w" hint-placeholder-count="5"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="background: {{w.bg}}">{{w.l}}</button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="4">
+<div style="border: 1px solid #EADFEE; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span class="kk">{{f.cat}} · {{f.t}}</span><span class="chip {{f.cls}}">{{f.sent}}</span></div>
+<div style="font-size: 14px; font-weight: 700">{{f.title}}</div>
+<div style="font-size: 12px; color: #54465E; line-height: 1.5">{{f.detail}}</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px"><span class="{{f.rcls}}" style="font-weight: 600">{{f.react}}</span><a href="#">Override tag</a></div>
+</div>
+</sc-for>
+</div>
+<div class="ts">Exchange announcement feed first, news second · tags are suggestions</div>
+</section>
+</sc-if>
+<sc-if value="{{detailed}}" hint-placeholder-val="{{ true }}">
+<section class="tile" data-span="12" style="grid-column: span 12">
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Automatic searches for common setups. “New” means the stock just appeared on the list.</p></sc-if>
+<div class="th"><div><div class="kk">B4 · Scanners · alerts on</div><h3 class="tt">Scanners</h3></div><a href="#" style="font-size: 13px; font-weight: 600">Custom scan builder →</a></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+<div class="seg" role="group" aria-label="Scanner"><sc-for list="{{scans}}" as="w" hint-placeholder-count="4"><button class="sb {{w.cls}}" onClick="{{w.pick}}">{{w.l}}</button></sc-for></div>
+<div class="seg" role="group" aria-label="Timeframe"><sc-for list="{{tfs}}" as="w" hint-placeholder-count="6"><button class="sb {{w.cls}}" onClick="{{w.pick}}" style="padding: 6px 9px">{{w.l}}</button></sc-for></div>
+</div>
+<div style="overflow-x: auto"><div style="min-width: 560px">
+<div class="rw hd" style="grid-template-columns: 1.2fr 1fr .8fr 2fr .6fr .9fr"><span>Symbol</span><span class="n">LTP</span><span class="n">%</span><span>Signal</span><span class="n">Vol ×</span><span class="n">On list</span></div>
+<sc-for list="{{scanRows}}" as="r" hint-placeholder-count="4">
+<div class="rw" style="grid-template-columns: 1.2fr 1fr .8fr 2fr .6fr .9fr"><span style="font-weight: 700">{{r.sym}}</span><span class="n">{{r.ltp}}</span><span class="n {{r.cls}}" style="font-weight: 600">{{r.pct}}</span><span style="color: #54465E">{{r.sig}}</span><span class="n">{{r.vol}}</span><span class="n"><span class="chip {{r.acls}}" style="font-size: 11px; padding: 2px 8px">{{r.age}}</span></span></div>
+</sc-for>
+</div></div>
+<div class="ts">{{scanFoot}}</div>
+</section>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showGenMk}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px"><div class="kk" style="color: #A30DA0">Dashboard · {{gm.name}}</div><h2 style="margin: 0; font: 400 30px/1.1 Anton, sans-serif; text-transform: uppercase">Market and money, live</h2><span style="font-size: 13px; color: #54465E">{{gm.note}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+<section class="tile" data-span="6" style="grid-column: span 6">
+<div class="th"><div><div class="kk">{{gm.name}} · market cues</div><h3 class="tt">Indices and rates</h3></div><span class="chip neu">Sample</span></div>
+<sc-for list="{{gm.cues}}" as="r" hint-placeholder-count="5"><div class="rw" style="grid-template-columns: 1.6fr 1fr .8fr"><b>{{r.n}}</b><span class="n">{{r.v}}</span><span class="n {{r.cls}}" style="font-weight: 600">{{r.p}}</span></div></sc-for>
+</section>
+<section class="tile" data-span="6" style="grid-column: span 6">
+<div class="th"><div><div class="kk">{{gm.name}} · movers</div><h3 class="tt">Names to watch</h3></div><span class="chip neu">Sample</span></div>
+<sc-for list="{{gm.movers}}" as="r" hint-placeholder-count="4"><div class="rw" style="grid-template-columns: 1.2fr .7fr 1.8fr"><b>{{r.n}}</b><span class="n {{r.cls}}" style="font-weight: 700">{{r.p}}</span><span style="font-size: 12px; color: #54465E">{{r.why}}</span></div></sc-for>
+<div class="ts">Sector heat map, momentum and scanners need a {{gm.name}} data feed</div>
+</section>
+</div>
+</sc-if>
+</sc-if>
+
+
+<sc-if value="{{isDashTab}}" hint-placeholder-val="{{ true }}">
+<section class="tile">
+<div class="th">
+<div><div class="kk">{{monKicker}}</div><h3 class="tt" style="font-size: 26px">Open positions and agent log</h3></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip pos"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: currentColor"></span>Streaming · {{clock}} IST</span><span class="chip neu">Broker feed OK · 42 ms</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="hd">Open positions · unrealised <span class="{{openCls}}" style="font-weight: 700">{{openPnl}}</span></div>
+<div style="overflow-x: auto"><div style="min-width: 720px">
+<div class="rw hd" style="grid-template-columns: 2.1fr .5fr .8fr .9fr .8fr .8fr 1fr 70px"><span>Position · bot</span><span class="n">Qty</span><span class="n">Entry</span><span class="n">LTP</span><span class="n">SL</span><span class="n">Target</span><span class="n">P&amp;L</span><span></span></div>
+<sc-for list="{{pos}}" as="p" hint-placeholder-count="2">
+<div class="rw" style="grid-template-columns: 2.1fr .5fr .8fr .9fr .8fr .8fr 1fr 70px">
+<span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" title="{{p.mkName}}" style="width: 18px; height: 12px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #EADFEE; display: inline-block; vertical-align: middle">
+<sc-if value="{{p.fIn}}" hint-placeholder-val="{{ true }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#FF9933"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#138808"></rect><circle cx="13" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{p.fUs}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="18" fill="#FFFFFF"></rect><path d="M0 0h26v1.4H0zM0 2.8h26v1.4H0zM0 5.5h26v1.4H0zM0 8.3h26v1.4H0zM0 11.1h26v1.4H0zM0 13.8h26v1.4H0zM0 16.6h26V18H0z" fill="#B22234"></path><rect width="11" height="9.7" fill="#3C3B6E"></rect></svg></sc-if>
+<sc-if value="{{p.fAe}}" hint-placeholder-val="{{ false }}"><svg width="18" height="12" viewBox="0 0 26 18" preserveAspectRatio="none" style="display: block"><rect width="26" height="6" fill="#00732F"></rect><rect y="6" width="26" height="6" fill="#FFFFFF"></rect><rect y="12" width="26" height="6" fill="#000000"></rect><rect width="7" height="18" fill="#FF0000"></rect></svg></sc-if>
+</span><b>{{p.sym}}</b></span><span style="font-size: 11px; color: {{p.col}}; font-weight: 600">{{p.chainN}}</span><span style="font-size: 11px; color: #6A5A74"> · {{p.bot}} · {{p.mode}}</span></span>
+<span class="n">{{p.qty}}</span><span class="n">{{p.entryT}}</span><span class="n" style="font-weight: 700">{{p.ltpT}}</span><span class="n dn">{{p.slT}}</span><span class="n up">{{p.tgT}}</span><span class="n {{p.cls}}" style="font-weight: 700">{{p.pnlT}}</span>
+<span class="n"><button style="border: 1px solid #EADFEE; background: #fff; color: #1E1428; border-radius: 10px; min-height: 32px; padding: 0 10px; font-size: 12px; font-weight: 600">Exit</button></span>
+</div>
+</sc-for>
+<sc-if value="{{noPos}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #6A5A74; padding: 12px 4px">No open positions in this view.</div></sc-if>
+</div></div>
+<div class="hd" style="margin-top: 8px">Pending orders</div>
+<sc-for list="{{pend}}" as="o" hint-placeholder-count="2">
+<div class="rw" style="grid-template-columns: 1fr auto; padding: 8px 4px"><span><b>{{o.txt}}</b><br><span style="font-size: 11px; color: #6A5A74">{{o.bot}}</span></span><span class="chip blu" style="font-size: 11px; padding: 2px 8px">{{o.st}}</span></div>
+</sc-for>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; background: #140A1E; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF">AGENT LOG</span><span style="font: 500 11px 'JetBrains Mono', monospace; color: #D9CCDF">newest first</span></div>
+<div style="display: flex; flex-direction: column; gap: 7px; max-height: 380px; overflow-y: auto">
+<sc-for list="{{logs}}" as="l" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 64px 8px 1fr; gap: 8px; font: 500 12px/1.5 'JetBrains Mono', monospace; color: #D9CCDF"><span style="color: #F27BEF">{{l.t}}</span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{l.col}}; margin-top: 5px"></span><span><b style="color: #FFFFFF">{{l.who}}</b> · {{l.msg}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="ts">Prices tick from the broker feed · plan guard checks every order before it leaves Kasse</div>
+</section>
+</sc-if>
+
+
+
+</div>
+
+
+
+<footer style="border-top: 1px solid #EADFEE; padding-top: 14px; font-size: 12px; line-height: 1.6; color: #6A5A74">Kasse is a technology platform, not a broker or financial intermediary. Outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss. All figures on this page are sample data for illustration.</footer>
+</main>
+</div>
+</template>
+<script type="text/plain" id="dc-js-Terminal">
+const f2 = (n, d = 2) => Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sg = (n, d = 2) => (n >= 0 ? '+' : '\u2212') + f2(n, d);
+const cl = (n) => n > 0 ? 'up' : n < 0 ? 'dn' : 'fl';
+const opt = (list, cur, set) => list.map(([k, l]) => ({ l, cls: k === cur ? 'on' : '', pick: set(k) }));
+const heat = (v) => v >= 1 ? ['#BFE9CF', '#0B4426'] : v >= 0.3 ? ['#DDF3E6', '#14653A'] : v > -0.3 ? ['#F5EAF7', '#3A1258'] : v > -1 ? ['#FBE1DD', '#8A1C12'] : ['#F4C4BC', '#6E140C'];
+const SEC = [['IT',1.42,'9/1'],['Auto',1.08,'12/3'],['Pharma',0.86,'14/6'],['Consumption',0.41,'19/11'],['FMCG',0.32,'9/6'],['Private Bank',0.22,'6/4'],['Fin Services',0.18,'11/9'],['Bank',0.15,'7/5'],['Infra',0.05,'15/15'],['Energy',-0.12,'18/22'],['PSE',-0.28,'8/12'],['Media',-0.44,'4/6'],['PSU Bank',-0.62,'2/10'],['Metal',-0.88,'3/12'],['Realty',-1.21,'1/9']];
+const WF = { open: 1, m15: 0.35, h1: 0.6, day: 1.1 };
+const MOM = {
+  long: [['INFY','IT',1912.40,2.35,'2.8×','+6.2%',1918,1894,['Above VWAP','Near day high','OI long build-up']],['M&M','Auto',3148.70,2.61,'3.4×','+7.9%',3156,3118,['52-week high zone','Volume surge']],['TCS','IT',4286.15,1.92,'2.1×','+4.8%',4298,4252,['ORB break','RS over sector']],['SUNPHARMA','Pharma',1842.30,1.58,'2.4×','+5.5%',1850,1826,['Above PDH','5m and 15m aligned']],['EICHERMOT','Auto',5612.00,1.74,'1.9×','+3.1%',5628,5566,['Pullback to VWAP']]],
+  short: [['DLF','Realty',812.45,-2.14,'2.6×','+5.8%',808,821,['Short build-up','Below VWAP']],['GODREJPROP','Realty',2518.30,-1.86,'2.2×','+4.1%',2508,2546,['Below PDL']],['TATASTEEL','Metal',148.20,-1.62,'2.9×','+6.6%',147.6,150.1,['Short build-up','Near day low']],['HINDALCO','Metal',642.85,-1.41,'1.8×','+3.2%',640,651,['RS under sector']],['SBIN','PSU Bank',812.30,-0.96,'1.6×','+2.4%',809,819,['Lower highs on 15m']]]
+};
+const FEED = [
+  ['orders','New order','10:42','[Capital goods co] wins ₹2,150 cr order','8.4% of market cap · 31% of annual revenue · [Client] · 24-month execution','Positive · 7/10','pos','+3.4% · 4.1× vol since 10:42','up'],
+  ['results','Results','09:20','[Pharma co] Q2 results vs consensus','Revenue +2.1% vs estimate · PAT −4.8% vs estimate · margin 21.4% (−120 bp) · guidance maintained','Negative · 6/10','neg','−2.2% · 2.6× vol since 09:20','dn'],
+  ['corp','Corporate action','09:05','[FMCG co] 1:1 bonus','Record date 12 Dec · ex-date 12 Dec','Positive · 3/10','pos','+0.6% · 1.2× vol','up'],
+  ['ipo','IPO','11:30','[IPO name] · day 2 subscription 4.6×','QIB 2.1× · NII 7.8× · Retail 5.2× · listing 8 Dec','Neutral','neu','Not listed yet','fl']
+];
+const SCANS = {
+  vol: [['PERSISTENT',6122.5,3.12,'Volume breakout over 20-day high','4.2×','4 min','pos'],['MARUTI',12884.0,1.41,'Volume breakout, closing above range','2.7×','18 min','neu'],['LUPIN',2186.4,2.05,'Breakout with volume confirmation','3.1×','9 min','pos'],['BEL',318.65,1.18,'Range expansion on volume','2.2×','42 min','neu']],
+  orb: [['INFY',1912.4,2.35,'15m opening-range breakout','2.8×','12 min','pos'],['M&M',3148.7,2.61,'15m opening-range breakout','3.4×','27 min','neu'],['DLF',812.45,-2.14,'15m opening-range breakdown','2.6×','6 min','pos'],['ICICIBANK',1356.2,0.42,'5m ORB, retesting high','1.4×','1 h 8 min','neu']],
+  high: [['M&M',3148.7,2.61,'New 52-week high','3.4×','22 min','neu'],['TCS',4286.15,1.92,'New 20-day high','2.1×','38 min','neu'],['DIVISLAB',6248.0,1.66,'New 52-week high','2.5×','3 min','pos'],['GODREJPROP',2518.3,-1.86,'New 20-day low','2.2×','14 min','neu']],
+  pat: [['HCLTECH',1968.3,1.22,'Bull flag breakout (15m)','1.9×','7 min','pos'],['ASIANPAINT',2412.6,-0.88,'Double top confirmed (1h)','1.6×','52 min','neu'],['TITAN',3622.1,0.54,'Inside bar, narrow range day','1.1×','2 h 4 min','neu'],['NTPC',372.4,-0.31,'Ascending triangle, testing top','1.3×','25 min','neu']]
+};
+const DIRL = { long: 'Long only', short: 'Short only', both: 'Both ways' };
+const INS = [['NIFTY 01 Dec 24200 CE', 65, 'CE'], ['NIFTY 01 Dec 24100 PE', 65, 'PE'], ['BANKNIFTY 30 Dec 52500 CE', 30, 'CE'], ['INFY Dec FUT', 400, 'FUT']];
+const CH = {
+  sig: { n: 'Signals → Trade', k: 'CHAIN 01', col: '#B80FB5', dot: '#F27BEF', d: 'Machine and app signals become orders automatically.', add: '+ Add a Trade Signal agent' },
+  adv: { n: 'Advises → Trade', k: 'CHAIN 02', col: '#5B1A8C', dot: '#C9A2EE', d: 'A SEBI-registered advisor’s call, executed by your agent.', add: '+ Hire a Trade Advise agent' },
+  idea: { n: 'Idea → Trade', k: 'CHAIN 03', col: '#0B6C99', dot: '#3FB8EE', d: 'Your own logic, built in Kasse Dots, run by an agent.', add: '+ Build a bot in Kasse Dots' }
+};
+const BOTS = [
+  { id: 'trap', chain: 'sig', name: 'Signal Trap · TradingView', src: 'TradingView alerts · NIFTY options', mode: 'PAPER', st: 'run', trades: 1, pnl: 1292.00, last: '11:38 · exit NIFTY 24150 CE at target' },
+  { id: 'chk', chain: 'sig', name: 'Chartink breakout signals', src: 'Chartink scan · stock F&O', mode: 'LIVE', st: 'wait', trades: 0, pnl: 0, last: '11:20 · scan matched 0 names · waiting' },
+  { id: 'bnf', chain: 'adv', name: 'BANKNIFTY Agent', src: '[SEBI-registered advisor] · index options', mode: 'PAPER', st: 'run', trades: 1, pnl: -432.00, last: '10:55 · bought BANKNIFTY 52500 PE' },
+  { id: 'eqa', chain: 'adv', name: '[Advisor] equity swing calls', src: '[SEBI-registered advisor] · cash equity', mode: 'LIVE', st: 'paused', trades: 0, pnl: 0, last: '09:30 · paused by you' },
+  { id: 'orb', chain: 'idea', name: 'ORB Strategy V8', src: 'Kasse Dots · NIFTY options', mode: 'LIVE', st: 'run', trades: 3, pnl: 1236.25, last: '11:42 · trailed stop to 112.00' },
+  { id: 'piv', chain: 'idea', name: 'Structural Pivot Strategy V2', src: 'Kasse Dots · NIFTY options', mode: 'LIVE', st: 'run', trades: 2, pnl: -412.75, last: '11:41 · short signal blocked by plan' },
+  { id: 'man', chain: 'idea', name: 'Manual trading bot', src: 'Your trade tickets · plan-checked', mode: 'PAPER', st: 'wait', trades: 0, pnl: 0, last: 'No armed orders' },
+  { id: 'ustech', mk: 'us', chain: 'adv', name: '[Advisor] US tech swing calls', src: '[Registered advisor] · US equities', mode: 'LIVE', st: 'run', trades: 1, pnl: 43.00, last: '05:12 ET · holding AAPL · stop 226.50' },
+  { id: 'nqorb', mk: 'us', chain: 'idea', name: 'Nasdaq ORB', src: 'Kasse Dots · QQQ options', mode: 'PAPER', st: 'wait', trades: 1, pnl: 169.40, last: 'Pre-market · waiting for 09:30 ET' },
+  { id: 'uaesig', mk: 'ae', chain: 'sig', name: '[UAE equity signals]', src: 'Telegram · DFM equities', mode: 'PAPER', st: 'wait', trades: 1, pnl: -145.00, last: '14:41 GST · exit [stock] · −AED 145.00' }
+].map((b) => ({ mk: 'in', ...b }));
+const MKT = {
+  in: { name: 'India', cur: 'INR', sym: '₹', tz: 'IST' }, us: { name: 'United States', cur: 'USD', sym: '$', tz: 'ET' }, ae: { name: 'UAE', cur: 'AED', sym: 'AED ', tz: 'GST' }
+};
+const FXI = { INR: 1, USD: 84.62, AED: 23.0415 };
+const REAL = { in: 1280.25, us: 169.40, ae: -145.00 };
+const MCUES = {
+  us: { cues: [['S&P 500 futures', '6,421.50', 0.12], ['Nasdaq 100 futures', '21,188.25', 0.31], ['VIX', '14.80', -3.9], ['US 10-year yield', '4.18%', -0.7], ['DXY', '104.12', -0.18]],
+        movers: [['NVDA', '+2.4%', 'Pre-market · AI news'], ['AAPL', '+0.9%', 'Your swing position'], ['TSLA', '−1.8%', 'Delivery numbers'], ['QQQ', '+0.3%', 'Nasdaq ORB watches this']], note: 'US pre-market 04:00–09:30 ET · main session 09:30–16:00 ET (18:30–01:00 GST)' },
+  ae: { cues: [['DFM General Index', '[level]', 0.42], ['Brent crude', '$71.42', 1.35], ['USD/AED', '3.6725', 0], ['US 10-year yield', '4.18%', -0.7]],
+        movers: [['[Top gainer]', '+2.1%', 'Sample · connect DFM feed'], ['[Bank stock]', '+0.8%', 'Rates steady'], ['[Property stock]', '−1.6%', 'Profit taking'], ['[Your trade]', '−0.9%', '[UAE equity signals]']], note: 'DFM pre-open 09:30 · trading 10:00–14:45 · closing session to 15:00 GST' }
+};
+const BTR = {
+  orb: [['09:31 → 09:44', 'NIFTY 01 Dec 24100 CE', -154.75], ['10:12 → 10:40', 'NIFTY 01 Dec 24050 PE', 555.75], ['11:08 → open', 'NIFTY 01 Dec 24200 CE', null]],
+  piv: [['09:20 → 09:41', 'NIFTY 01 Dec 24100 CE', -1989.00], ['10:05 → 10:52', 'NIFTY 01 Dec 24150 CE', 1576.25]],
+  bnf: [['10:55 → open', 'BANKNIFTY 30 Dec 52500 PE', null]],
+  trap: [['10:41 → 11:38', 'NIFTY 01 Dec 24150 CE', 1292.00]],
+  chk: [], eqa: [], man: [],
+  ustech: [['30 Nov → open', 'AAPL · 20 shares', null]], nqorb: [['30 Nov 09:42 → 10:15 ET', 'QQQ call [sample]', 169.40]], uaesig: [['10:22 → 14:41 GST', '[stock] · 500 shares', -145.00]]
+};
+const BOTPOS = { orb: 0, bnf: 1, ustech: 2 };
+const BOTLOG = { orb: ['ORB Strategy V8'], piv: ['Structural Pivot'], trap: ['Signal Trap'], chk: ['Chartink'], bnf: ['BANKNIFTY Agent'], eqa: ['equity swing'], man: ['Manual'], ustech: ['US tech swing'], nqorb: ['Nasdaq ORB'], uaesig: ['UAE equity signals'] };
+const BOTPEND = { orb: 'ORB Strategy V8', chk: 'Chartink' };
+const POS = [
+  { sym: 'NIFTY 01 Dec 24200 CE', chain: 'idea', bot: 'ORB Strategy V8', mode: 'LIVE', qty: 65, entry: 118.40, base: 131.25, amp: 1.8, sl: 112.00, tg: 152.00 },
+  { sym: 'BANKNIFTY 30 Dec 52500 PE', chain: 'adv', bot: 'BANKNIFTY Agent', mode: 'PAPER', qty: 30, entry: 312.50, base: 298.10, amp: 4.2, sl: 288.00, tg: 360.00 },
+  { sym: 'AAPL · 20 shares', mk: 'us', chain: 'adv', bot: '[Advisor] US tech swing calls', mode: 'LIVE', qty: 20, entry: 232.10, base: 234.25, amp: 0.35, sl: 226.50, tg: 244.00 }
+].map((p) => ({ mk: 'in', ...p }));
+const PEND = [
+  { chain: 'idea', txt: 'NIFTY 01 Dec 24250 CE · buy above 96.50 · 1 lot', bot: 'ORB Strategy V8 · live', st: 'Waiting for trigger' },
+  { chain: 'sig', txt: 'Any F&O breakout · max 1 lot', bot: 'Chartink breakout signals · live', st: 'Listening' }
+];
+const LOGS = [
+  ['11:42:05', 'idea', 'ORB Strategy V8', 'NIFTY 24200 CE · trail stop 108.00 → 112.00'],
+  ['11:41:52', 'guard', 'Plan guard', 'Structural Pivot V2 · short signal on NIFTY blocked · plan is long only'],
+  ['11:38:10', 'sig', 'Signal Trap', 'NIFTY 24150 CE · exit at target 142.60 · +₹1,292.00 · paper'],
+  ['11:20:44', 'sig', 'Chartink', 'scan run · 0 F&O names matched · waiting'],
+  ['10:55:31', 'adv', 'BANKNIFTY Agent', 'advisor call received · buy 52500 PE @ 312.50 · paper fill'],
+  ['10:40:02', 'idea', 'ORB Strategy V8', 'NIFTY 24050 PE · exit · +₹555.75'],
+  ['10:12:18', 'idea', 'ORB Strategy V8', 'NIFTY 24050 PE · entry filled @ 148.15 · 65 qty'],
+  ['09:41:16', 'idea', 'Structural Pivot V2', 'NIFTY 24100 CE · stop hit · −₹1,989.00'],
+  ['09:30:00', 'you', 'You', 'paused [Advisor] equity swing calls'],
+  ['09:12:40', 'guard', 'Plan guard', 'plan locked · long only · ₹2,000 risk per trade'],
+  ['06:30 ET', 'idea', 'Nasdaq ORB', 'pre-market · waiting for the 09:30 open', 'us'],
+  ['05:12 ET', 'adv', '[Advisor] US tech swing', 'holding AAPL · stop 226.50', 'us'],
+  ['14:41 GST', 'sig', '[UAE equity signals]', 'exit [stock] · −AED 145.00 · paper', 'ae'],
+  ['10:22 GST', 'sig', '[UAE equity signals]', 'entry [stock] · paper', 'ae']
+].map((l) => l.length === 5 ? l : l.concat(['in']));
+const LOGCOL = { sig: '#F27BEF', adv: '#C9A2EE', idea: '#3FB8EE', guard: '#FFE0A3', you: '#D9CCDF' };
+
+class Component extends DCLogic {
+  state = { now: Date.now(), mkF: 'all', selBot: null, pTab: 'chart', ctf: '1m', exitAsk: false, closed: {}, be: {}, guided: true, introOpen: false, manualOpen: false, advOpen: false, aIns: 'BANKNIFTY 30 Dec 52500 CE', aAct: 'buy', aEntry: '286', aSl: '262', aT1: '318', aT2: '340', aValid: 'End of day', aAud: 'All subscribers · 1,240', aWhy: 'Bank Nifty holding above yesterday’s high; private banks leading.', aAck: false, advises: [], planDir: 'long', setups: { 'ORB': true, 'Pullback to VWAP': true, 'Breakout': true, 'Gap fill': false, 'Advisor call': false }, ins: '0', mbroker: 'Zerodha', mside: 'buy', entry: '120', stop: '104', target: '152', msetup: 'ORB', mmode: 'paper', note: '', win: 'open', side: 'long', cat: 'all', scan: 'vol', tf: '5m', chainF: 'dash', modeF: 'all', killed: false, killedAt: '', paused: {}, follow: { orb: true, piv: true, bnf: false, trap: false }, armed: [], locked: true };
+  componentDidMount() { this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const s = this.state;
+    const set = (k) => (v) => () => this.setState({ [k]: v });
+    const d = new Date(s.now);
+    const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60000);
+    const p2 = (n) => String(n).padStart(2, '0');
+    const clock = p2(ist.getHours()) + ':' + p2(ist.getMinutes()) + ':' + p2(ist.getSeconds());
+
+    const isTerm = s.view === 'term';
+    const inChain = (c) => s.chainF === 'dash' || s.chainF === 'all' || s.chainF === c;
+    const inMode = (m) => s.modeF === 'all' || s.modeF === m.toLowerCase();
+    const inMk = (m) => s.mkF === 'all' || s.mkF === m;
+    const one = s.mkF !== 'all';
+    const dc = one ? MKT[s.mkF].cur : 'INR';
+    const toD = (n, m) => n * FXI[MKT[m].cur] / FXI[dc];
+    const mny = (n, m) => (n >= 0 ? '+' : '−') + MKT[m].sym + f2(n);
+    const mnyD = (n) => (n >= 0 ? '+' : '−') + (one ? MKT[s.mkF].sym : '₹') + f2(n);
+    const posAll = POS.map((p, i) => { const ltp = p.base + p.amp * Math.sin(s.now / 2500 + i * 1.7); const pnl = (ltp - p.entry) * p.qty; return { ...p, ltp, pnl }; });
+    const openAll = posAll.filter((p) => inMk(p.mk)).reduce((a, p) => a + toD(p.pnl, p.mk), 0);
+    const realD = Object.keys(REAL).filter(inMk).reduce((a, m) => a + toD(REAL[m], m), 0);
+    const netToday = realD + openAll;
+const mf = (m) => ({ fIn: m === 'in', fUs: m === 'us', fAe: m === 'ae', mkName: MKT[m].name, mkEx: { in: 'NSE', us: 'Nasdaq', ae: 'DFM' }[m] });
+    const botsV = BOTS.filter((b) => inMk(b.mk)).map((b) => {
+      const paused = s.paused[b.id] ?? (b.st === 'paused');
+      const follow = b.id === 'man' ? true : (s.follow[b.id] ?? false);
+      let stTxt = b.st === 'run' ? 'Running' : 'Waiting', scls = b.st === 'run' ? 'pos' : 'blu', pulse = b.st === 'run' ? 'pulse' : '';
+      if (paused) { stTxt = 'Paused'; scls = 'neu'; pulse = ''; }
+      if (s.killed) { stTxt = 'Stopped'; scls = 'neg'; pulse = ''; }
+      const running = !paused && !s.killed && b.st === 'run';
+      return { ...b, ...mf(b.mk), cbd: s.selBot === b.id ? CH[b.chain].col : '#EADFEE', cbg: s.selBot === b.id ? '#FFF7FF' : '#FFFFFF', selA: s.selBot === b.id ? 'true' : 'false', open: () => this.setState({ selBot: b.id, pTab: 'chart', exitAsk: false }), openLog: () => this.setState({ selBot: b.id, pTab: 'log', exitAsk: false }), running, stTxt, scls, pulse, mcls: b.mode === 'LIVE' ? 'pos' : 'amb', pnlT: b.pnl === 0 ? MKT[b.mk].sym + '0.00' : mny(b.pnl, b.mk), pcls: cl(b.pnl),
+        ftxt: follow ? 'Follows plan' : 'Not on plan', fcls: follow ? 'pos' : 'amb', pauseL: paused ? 'Resume' : 'Pause',
+        last: b.id === 'man' && s.armed.length ? s.armed.length + ' armed order' + (s.armed.length > 1 ? 's' : '') : b.last,
+        pause: () => this.setState({ paused: { ...s.paused, [b.id]: !paused } }) };
+    });
+    const runN = botsV.filter((b) => b.running).length;
+    const chainCols = ['sig', 'adv', 'idea'].filter(inChain).map((k) => {
+      const bots = botsV.filter((b) => b.chain === k && inMode(b.mode));
+      const all = botsV.filter((b) => b.chain === k);
+      const sum = all.reduce((a, b) => a + toD(b.pnl, b.mk), 0);
+      return { ...CH[k], bots, empty: bots.length === 0, count: all.length, running: all.filter((b) => b.running).length, pnl: (one ? '' : '≈ ') + mnyD(sum) };
+    });
+    const pos = posAll.filter((p, i) => inMk(p.mk) && inChain(p.chain) && inMode(p.mode) && !Object.keys(BOTPOS).some((k) => BOTPOS[k] === i && s.closed[k])).map((p) => ({ ...p, chainN: CH[p.chain].n, col: CH[p.chain].col, entryT: f2(p.entry), ltpT: f2(p.ltp), ...mf(p.mk), slT: f2(p.sl), tgT: f2(p.tg), pnlT: mny(p.pnl, p.mk), cls: cl(p.pnl), chainN: CH[p.chain].n + (one ? '' : ' · ' + MKT[p.mk].name) }));
+    const p2c = (n) => String(n).padStart(2, '0');
+    const nowT = p2c(ist.getHours()) + ':' + p2c(ist.getMinutes()) + ':' + p2c(ist.getSeconds());
+    const logs = [{ t: nowT, col: '#7EE2A8', who: 'Heartbeat', msg: runN + ' bots running · broker feed OK' }]
+      .concat(s.killed ? [{ t: s.killedAt, col: '#F08A7E', who: 'You', msg: 'stopped all bots' }] : [])
+      .concat(LOGS.filter((l) => inMk(l[4])).filter((l) => s.chainF === 'dash' || s.chainF === 'all' || l[1] === s.chainF || l[1] === 'guard' || l[1] === 'you').map(([t, c, who, msg]) => ({ t, col: LOGCOL[c], who, msg })));
+
+
+    const sec = SEC.map(([name, v, ad]) => { const x = v * WF[s.win]; const [bg, fg] = heat(x); return { name, pct: sg(x) + '%', rs: sg(x - 0.38 * WF[s.win]), ad, bg, fg, x }; });
+    const sorted = sec.slice().sort((a, b) => b.x - a.x);
+    const feed = FEED.filter((f) => s.cat === 'all' || f[0] === s.cat).map(([k, cat, t, title, detail, sent, cls, react, rcls]) => ({ cat, t, title, detail, sent, cls, react, rcls }));
+    const scanFoot = { vol: 'Volume vs same time-of-day average', orb: 'Opening range 09:15–09:30', high: '20-day and 52-week extremes', pat: 'Pattern detection is a suggestion, check the chart' }[s.scan] + ' · ' + s.tf + ' timeframe · ' + clock.slice(0, 5) + ' IST';
+    const pd = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    // ---- Manual trading bot ----
+    const [insName, lot, itype] = INS[+s.ins];
+    const buy = s.mside === 'buy';
+    const mdir = itype === 'PE' ? (buy ? 'short' : 'long') : (buy ? 'long' : 'short');
+    const en = parseFloat(s.entry) || 0, st = parseFloat(s.stop) || 0, tg = parseFloat(s.target) || 0;
+    const ru = Math.abs(en - st), rpl = ru * lot;
+    const lots = rpl > 0 ? Math.floor(2000 / rpl) : 0;
+    const rr = ru > 0 ? Math.abs(tg - en) / ru : 0;
+    const sideOk = buy ? (st < en && en < tg) : (st > en && en > tg);
+    const checks = [
+      ['Direction matches plan (' + DIRL[s.planDir].toLowerCase() + ')', s.planDir === 'both' || mdir === s.planDir],
+      ['Setup is in the plan', !!s.setups[s.msetup]],
+      ['Stop and target on the right side', sideOk],
+      ['Reward to risk 1.5 or better', rr >= 1.5],
+      ['At least 1 lot within ₹2,000 risk', lots >= 1],
+      ['Trades left today · 1 of 8', true],
+      ['Plan is locked', !!s.locked],
+      [s.mbroker + ' logged in · needed for live', s.mmode === 'paper' || s.mbroker === 'Zerodha']
+    ].map(([t, ok]) => ({ t, ok, txt: ok ? 'Pass' : 'Fail', cls: ok ? 'pos' : 'neg' }));
+    const fails = checks.filter((c) => !c.ok).length;
+    const inp = (k) => (e) => this.setState({ [k]: e.target.value });
+    const addOrder = (kind) => () => {
+      if (fails) return;
+      const txt = insName + ' · ' + (buy ? 'buy above ' : 'sell below ') + f2(en) + ' · SL ' + f2(st) + ' · T ' + f2(tg) + ' · ' + lots + ' lot · ' + s.mbroker + ' · ' + s.mmode;
+      this.setState({ armed: [{ id: Date.now(), txt, st: kind === 'arm' ? 'Armed · waiting for trigger' : 'Sent · ' + s.mmode, cls: kind === 'arm' ? 'blu' : 'pos' }].concat(s.armed) });
+    };
+
+    const ain = (k) => (e) => this.setState({ [k]: e.target.value });
+    const ae = parseFloat(s.aEntry), as = parseFloat(s.aSl), at = parseFloat(s.aT1);
+    const abuy = s.aAct === 'buy';
+    const aSide = abuy ? (as < ae && ae < at) : (as > ae && ae > at);
+    const aRR = (ae && as && at && Math.abs(ae - as) > 0) ? (Math.abs(at - ae) / Math.abs(ae - as)).toFixed(2) : '—';
+    const aFail = !(ae && as && at) ? 'Entry, stop and target 1 are needed' : !aSide ? 'Stop and target are on the wrong side of entry' : !s.aWhy.trim() ? 'Add a short rationale for followers' : !s.aAck ? 'Confirm the registration and disclosure box' : '';
+    const aMsg = aFail ? 'Not ready: ' + aFail.charAt(0).toLowerCase() + aFail.slice(1) : 'Ready to publish · R:R ' + aRR;
+    // ---- Bot live view ----
+    const selB = botsV.find((b) => b.id === s.selBot && (s.chainF === 'all' || b.chain === s.chainF));
+    let pb = { fIn: true, fUs: false, fAe: false, mkName: '', name: '', chain: '', mode: '', src: '', col: '#B80FB5', hasPos: false, noPos: true, details: [], trades: [], pts: '', details2: [] };
+    if (selB) {
+      const pi = BOTPOS[selB.id];
+      const pos = pi !== undefined && !s.closed[selB.id] ? posAll[pi] : null;
+      const n = { '1m': 60, '5m': 36, '15m': 20 }[s.ctf];
+      const seed = selB.id.length * 1.7;
+      let series, label, hi, lo;
+      if (pos) {
+        const sl = s.be[selB.id] ? pos.entry : pos.sl;
+        series = Array.from({ length: n }, (_, i) => { const f = i / (n - 1); return pos.entry + (pos.base - pos.entry) * f + Math.sin(i * 0.7 + seed) * pos.amp * 1.4 + Math.sin(i * 0.21 + seed) * pos.amp * 2.2 * (1 - f); });
+        series[n - 1] = pos.ltp;
+        lo = Math.min(...series, sl, pos.entry); hi = Math.max(...series, pos.tg, pos.entry);
+        label = pos.sym;
+        pb.sl = sl; pb.pos = pos;
+      } else {
+        const base = 24198.65 + Math.sin(s.now / 3000) * 6;
+        series = Array.from({ length: n }, (_, i) => 24082 + (base - 24082) * (i / (n - 1)) + Math.sin(i * 0.5 + seed) * 18 + Math.sin(i * 0.17) * 30);
+        series[n - 1] = base;
+        lo = Math.min(...series); hi = Math.max(...series);
+        label = selB.mk === 'us' ? 'QQQ · underlying (sample)' : selB.mk === 'ae' ? 'DFM General Index · underlying (sample)' : 'NIFTY 50 · underlying';
+      }
+      const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+      const Y = (v) => +(12 + (hi - v) / (hi - lo) * 172).toFixed(1);
+      const X = (i) => +(8 + i * 322 / (n - 1)).toFixed(1);
+      const last = series[n - 1], first = series[0];
+      const ch = CH[selB.chain];
+      const tr = BTR[selB.id] || [];
+      pb = { ...pb, ...mf(selB.mk), name: selB.name, chain: ch.n, mode: selB.mode, src: selB.src, col: ch.col, stTxt: selB.stTxt, scls: selB.scls, pulse: selB.pulse,
+        pauseL: selB.pauseL, pause: selB.pause, chartLabel: label,
+        pts: series.map((v, i) => X(i) + ',' + Y(v)).join(' '), lx: X(n - 1), ly: Y(last), gy1: Y(hi - (hi - lo) / 3), gy2: Y(hi - 2 * (hi - lo) / 3), t0: { '1m': '1 hour ago', '5m': '3 hours ago', '15m': 'Since open' }[s.ctf],
+        ltpT: f2(last), hasPos: !!pos, noPos: !pos,
+        noPosTxt: selB.stTxt === 'Paused' ? 'This bot is paused, so it won’t open new trades.' : 'Waiting for its next setup. Chart shows the underlying index.',
+        trades: tr.map(([tt, sym, p]) => ({ t: tt, sym, p: p === null ? 'Open' : mny(p, selB.mk), cls: p === null ? 'fl' : cl(p) })).concat(s.closed[selB.id] ? [{ t: 'now', sym: 'Closed by you', p: 'Exited', cls: 'fl' }] : []),
+        tradeCount: tr.length, noTrades: tr.length === 0,
+        chartAria: label + ' price chart, last ' + f2(last) };
+      const keys = BOTLOG[selB.id] || [selB.name];
+      const myLogs = LOGS.filter((l) => keys.some((k) => l[2].includes(k) || l[3].includes(k))).map(([tt, c, who, msg]) => ({ t: tt, col: LOGCOL[c], who, msg }));
+      const hb = { t: clock, col: selB.running ? '#7EE2A8' : '#D9CCDF', who: 'Heartbeat', msg: selB.running ? 'running · broker feed OK' : selB.stTxt.toLowerCase() };
+      pb.logs = [hb].concat(myLogs);
+      const prow = pos ? [{ sym: pos.sym, qty: pos.qty, entryT: f2(pos.entry), ltpT: f2(pos.ltp), slT: f2(s.be[selB.id] ? pos.entry : pos.sl), tgT: f2(pos.tg), pnlT: mny(pos.pnl, selB.mk), cls: cl(pos.pnl) }] : [];
+      pb.posRows = prow; pb.noOpen = prow.length === 0;
+      pb.openTxt = pos ? mny(pos.pnl, selB.mk) : MKT[selB.mk].sym + '0.00'; pb.openCls = pos ? cl(pos.pnl) : 'fl';
+      const pd2 = PEND.filter((o) => BOTPEND[selB.id] && o.bot.startsWith(BOTPEND[selB.id])).map((o) => ({ txt: o.txt, st: o.st })).concat(selB.id === 'man' ? s.armed.map((o) => ({ txt: o.txt, st: o.st })) : []);
+      pb.pend = pd2; pb.noPend = pd2.length === 0;
+      if (pos) {
+        const risk = Math.abs(pos.entry - pos.sl);
+        const rmult = (last - pos.entry) / risk;
+        pb.chgT = sg(last - pos.entry) + ' since entry'; pb.chgCls = cl(last - pos.entry);
+        Object.assign(pb, { sym: pos.sym, qty: pos.qty, entryT: f2(pos.entry), slT: f2(pb.sl), tgT: f2(pos.tg), pnlT: mny(pos.pnl, selB.mk),
+          yT: Y(pos.tg), yE: Y(pos.entry), yS: Y(pb.sl), yTt: Y(pos.tg) + 4, yEt: Y(pos.entry) + 4, ySt: Y(pb.sl) + 4,
+          beDone: !!s.be[selB.id], beText: s.be[selB.id] ? 'Stop at entry ✓' : 'Move stop to entry',
+          details: [
+            { k: 'Side', v: 'Buy · long', cls: '' }, { k: 'Quantity', v: pos.mk === 'in' ? pos.qty + ' · ' + (pos.qty / (pos.sym.startsWith('BANK') ? 30 : 65)) + ' lot' : pos.qty + ' shares', cls: '' },
+            { k: 'Entry', v: f2(pos.entry), cls: '' }, { k: 'Last price', v: f2(last), cls: cl(last - pos.entry) },
+            { k: 'Stop', v: f2(pb.sl), cls: 'dn' }, { k: 'Target', v: f2(pos.tg), cls: 'up' },
+            { k: 'Unrealised P&L', v: mny(pos.pnl, selB.mk), cls: cl(pos.pnl) }, { k: 'R multiple', v: (rmult >= 0 ? '+' : '−') + Math.abs(rmult).toFixed(2) + 'R', cls: cl(rmult) },
+            { k: 'Risk at stop', v: MKT[selB.mk].sym + f2(Math.abs(pos.entry - pb.sl) * pos.qty), cls: '' }, { k: 'Mode', v: pos.mode === 'LIVE' ? 'Live · ' + (pos.mk === 'in' ? 'Zerodha' : '[' + MKT[pos.mk].name + ' broker]') : 'Paper', cls: '' }
+          ] });
+      } else { pb.chgT = sg(last - first) + ' in view'; pb.chgCls = cl(last - first); }
+    }
+    return {
+      mkTabs: [['all', 'All countries'], ['in', 'India'], ['us', 'United States'], ['ae', 'UAE']].map(([k, l]) => { const n = BOTS.filter((b) => k === 'all' || b.mk === k).length; return { l, n: n + ' bot' + (n > 1 ? 's' : ''), fAll: k === 'all', fIn: k === 'in', fUs: k === 'us', fAe: k === 'ae', sel: s.mkF === k ? 'true' : 'false', bd: s.mkF === k ? '#B80FB5' : 'transparent', bg: s.mkF === k ? '#FFF7FF' : '#FBF8FC', pick: () => this.setState({ mkF: k, selBot: null }) }; }),
+      showIndia: s.mkF === 'all' || s.mkF === 'in', showGenMk: s.mkF === 'us' || s.mkF === 'ae',
+      gm: s.mkF === 'us' || s.mkF === 'ae' ? { name: MKT[s.mkF].name, note: MCUES[s.mkF].note, cues: MCUES[s.mkF].cues.map(([n, v, p]) => ({ n, v, p: (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(2) + '%', cls: cl(p) })), movers: MCUES[s.mkF].movers.map(([n, p, why]) => ({ n, p, why, cls: p[0] === '+' ? 'up' : 'dn' })) } : { name: '', note: '', cues: [], movers: [] },
+      topChips: { all: [['3 countries · 10 bots', 'neu'], ['US pre-market now', 'blu']], in: [['India VIX 13.42 ▼2.1%', 'neu'], ['Expiry day · NIFTY', 'amb']], us: [['VIX 14.8 ▼3.9%', 'neu'], ['ISM at 10:00 ET', 'amb']], ae: [['Brent $71.42 ▲1.35%', 'neu'], ['DFM 10:00–14:45 GST', 'amb']] }[s.mkF].map(([tt, k]) => ({ t: tt, tip: tt, bg: { neu: '#F5EAF7', amb: '#FFF1D6', blu: '#E1F1F9' }[k], fg: { neu: '#5B1A8C', amb: '#6B4A00', blu: '#0B5A80' }[k] })),
+      botOpen: !!selB, pb, pChart: s.pTab === 'chart', pLog: s.pTab === 'log',
+      pTabs: [['chart', 'Chart & position'], ['log', 'Positions & log']].map(([k, l]) => ({ l, cls: s.pTab === k ? 'on' : '', sel: s.pTab === k ? 'true' : 'false', pick: () => this.setState({ pTab: k }) })), closeBot: () => this.setState({ selBot: null, exitAsk: false }),
+      ctfs: [['1m', '1m'], ['5m', '5m'], ['15m', '15m']].map(([k, l]) => ({ l, cls: s.ctf === k ? 'on' : '', pick: () => this.setState({ ctf: k }) })),
+      exitAsk: s.exitAsk, askExit: () => this.setState({ exitAsk: true }), cancelExit: () => this.setState({ exitAsk: false }),
+      confirmExit: () => this.setState({ exitAsk: false, closed: { ...s.closed, [s.selBot]: true } }),
+      moveBe: () => this.setState({ be: { ...s.be, [s.selBot]: true } }),
+      isSigTab: s.chainF === 'sig' || s.chainF === 'all', isAdvTab: s.chainF === 'adv' || s.chainF === 'all',
+      manualShow: s.manualOpen && (s.chainF === 'sig' || s.chainF === 'all'), advShow: s.advOpen && (s.chainF === 'adv' || s.chainF === 'all'),
+      advExp: s.advOpen ? 'true' : 'false', advBtn: s.advOpen ? 'Close trade advise' : 'Create trade advise',
+      toggleAdv: () => this.setState({ advOpen: !s.advOpen }), closeAdv: () => this.setState({ advOpen: false }),
+      aIns: s.aIns, aEntry: s.aEntry, aSl: s.aSl, aT1: s.aT1, aT2: s.aT2, aValid: s.aValid, aAud: s.aAud, aWhy: s.aWhy, aAck: s.aAck,
+      onAIns: ain('aIns'), onAEntry: ain('aEntry'), onASl: ain('aSl'), onAT1: ain('aT1'), onAT2: ain('aT2'), onAValid: ain('aValid'), onAAud: ain('aAud'), onAWhy: ain('aWhy'),
+      toggleAAck: () => this.setState({ aAck: !s.aAck }),
+      aActs: [['buy', 'Buy'], ['sell', 'Sell']].map(([k, l]) => ({ l, cls: s.aAct === k ? 'on' : '', pick: () => this.setState({ aAct: k }) })),
+      aActTxt: s.aAct === 'buy' ? 'BUY' : 'SELL', aRR: aRR, aCheck: aMsg, aCheckCls: aFail ? 'neg' : 'pos', aBlocked: !!aFail,
+      aBg: aFail ? '#D9CCDF' : '#5B1A8C', aFg: aFail ? '#54465E' : '#FFFFFF',
+      publishAdv: () => { if (aFail) return; this.setState({ advises: [{ txt: (s.aAct === 'buy' ? 'BUY ' : 'SELL ') + s.aIns + ' @ ' + s.aEntry, meta: clock.slice(0, 5) + ' · ' + s.aAud + ' · valid ' + s.aValid.toLowerCase(), st: 'Sent', cls: 'pos' }].concat(s.advises), aAck: false }); },
+      advList: s.advises.concat([{ txt: 'BUY BANKNIFTY 30 Dec 52500 PE @ 312.50', meta: '10:55 · All subscribers · 1,240 · 1,108 agents acted', st: 'Active', cls: 'blu' }]),
+      manualOpen: s.manualOpen, manualExp: s.manualOpen ? 'true' : 'false', manualBtn: s.manualOpen ? 'Close manual trade' : 'Manual trade',
+      toggleManual: () => this.setState({ manualOpen: !s.manualOpen }), closeManual: () => this.setState({ manualOpen: false }),
+      planLockTxt: s.locked ? 'locked 09:12' : 'draft', planDirTxt: DIRL[s.planDir], planSetupsTxt: Object.keys(s.setups).filter((k) => s.setups[k]).join(', '),
+      mbroker: s.mbroker, onBroker: (e) => this.setState({ mbroker: e.target.value }),
+      msides: opt([['buy', 'Buy'], ['sell', 'Sell']], s.mside, set('mside')),
+      mmodes: opt([['paper', 'Paper'], ['live', 'Live']], s.mmode, set('mmode')),
+      insVal: s.ins, onIns: (e) => { const i = +e.target.value; const pre = [['120', '104', '152'], ['98', '86', '118'], ['286', '262', '330'], ['1912', '1907', '1922']][i]; this.setState({ ins: e.target.value, entry: pre[0], stop: pre[1], target: pre[2] }); },
+      entry: s.entry, stop: s.stop, target: s.target, onEntry: inp('entry'), onStop: inp('stop'), onTarget: inp('target'),
+      msetup: s.msetup, onSetup: inp('msetup'), note: s.note, onNote: inp('note'),
+      lotsTxt: lots + ' × ' + lot + ' = ' + (lots * lot), maxLoss: '₹' + f2(lots * rpl), rrTxt: rr.toFixed(2) + ' R', mdirTxt: DIRL[mdir].replace(' only', ''), mdirCls: mdir === 'long' ? 'up' : 'dn',
+      checks, blocked: fails > 0, blockMsg: fails ? fails + ' check' + (fails > 1 ? 's' : '') + ' failing · fix them or change the plan' : 'All checks pass · ready', blockCls: fails ? 'neg' : 'pos',
+      armBg: fails ? '#D9CCDF' : '#B80FB5', armFg: fails ? '#54465E' : '#FFFFFF',
+      arm: addOrder('arm'), placeNow: addOrder('now'),
+      hasArmed: s.armed.length > 0,
+      armed: s.armed.map((o) => ({ ...o, cancel: () => this.setState({ armed: s.armed.filter((x) => x.id !== o.id) }) })),
+      introOpen: s.introOpen, introExp: s.introOpen ? 'true' : 'false', introRot: s.introOpen ? 90 : 0, toggleIntro: () => this.setState({ introOpen: !s.introOpen }),
+      detailed: !s.guided,
+      guided: s.guided, setGuide: (v) => this.setState({ guided: v }),
+      wins: opt([['open', 'Since open'], ['m15', '15 min'], ['h1', '1 hour'], ['day', 'Full day']], s.win, set('win')),
+      sec, lead: sorted.slice(0, 3).map((x) => x.name + ' ' + x.pct).join(', '), lag: sorted.slice(-3).reverse().map((x) => x.name + ' ' + x.pct).join(', '),
+      sides: opt([['long', 'Long 5'], ['short', 'Short 5']], s.side, set('side')),
+      mom: MOM[s.side].map(([sym, sec2, ltp, pct, vol, oi, trig, stop, tags]) => ({ sym, sec: sec2, ltp: f2(ltp), pct: sg(pct) + '%', cls: cl(pct), vol, oi, trig: f2(trig), stop: f2(stop), tags })),
+      cats: opt([['all', 'All'], ['orders', 'Orders'], ['results', 'Results'], ['corp', 'Corporate actions'], ['ipo', 'IPO']], s.cat, set('cat')).map((x) => ({ ...x, bg: x.cls ? '#F5EAF7' : '#FBF8FC' })),
+      feed,
+      scans: opt([['vol', 'Volume breakout'], ['orb', 'Opening range'], ['high', 'New highs / lows'], ['pat', 'Chart patterns']], s.scan, set('scan')),
+      tfs: opt([['1m', '1m'], ['5m', '5m'], ['15m', '15m'], ['30m', '30m'], ['1h', '1h'], ['D', 'D']], s.tf, set('tf')),
+      scanRows: SCANS[s.scan].map(([sym, ltp, pct, sig, vol, age, acls]) => ({ sym, ltp: f2(ltp), pct: sg(pct) + '%', cls: cl(pct), sig, vol, age: acls === 'pos' ? 'New · ' + age : age, acls })),
+      scanFoot,
+      clock, chainF: s.chainF, pickChain: (k) => this.setState({ chainF: k }),
+      chainTabs: opt([['dash', 'Dashboard'], ['all', 'All'], ['sig', 'Signals → Trade'], ['adv', 'Advises → Trade'], ['idea', 'Idea → Trade']], s.chainF, set('chainF')).map((x) => ({ ...x, sel: x.cls ? 'true' : 'false' })),
+      monKicker: (s.chainF === 'dash' || s.chainF === 'all') ? 'Live trade monitor · all chains' : 'Live trade monitor · ' + CH[s.chainF].n,
+      isDashTab: s.chainF === 'dash', isChainTab: s.chainF !== 'dash',
+      modeTabs: opt([['all', 'All'], ['live', 'Live'], ['paper', 'Paper']], s.modeF, set('modeF')),
+      modeWord: s.modeF === 'all' ? '' : s.modeF,
+      killed: s.killed, killedAt: s.killedAt, killText: s.killed ? 'Restart bots' : 'Stop all bots', killBg: s.killed ? '#9B1C13' : '#FFFFFF', killFg: s.killed ? '#FFFFFF' : '#9B1C13',
+      toggleKill: () => this.setState({ killed: !s.killed, killedAt: s.killed ? '' : nowT }),
+      kpis: ((arr) => s.guided ? [arr[0], arr[1], arr[2]] : arr)([
+        { l: 'Net P&L today' + (one ? '' : ' · in INR'), v: mnyD(netToday), cls: cl(netToday), sub: 'Realised ' + mnyD(realD) + ' + open' },
+        { l: 'Bots running', v: runN + ' of ' + botsV.length, cls: '', sub: s.killed ? 'All stopped' : '1 paused · 2 waiting' },
+        { l: 'Open positions', v: String(posAll.filter((p) => inMk(p.mk)).length), cls: '', sub: 'Unrealised ' + mnyD(openAll) },
+        { l: 'Pending orders', v: String(inMk('in') ? PEND.length + s.armed.length : 0), cls: '', sub: 'Incl. manual bot orders' },
+        { l: 'Plan guard', v: s.locked ? 'Locked' : 'Draft', cls: s.locked ? 'up' : '', sub: '1 order blocked today' }
+      ]),
+      chainCols, pos, noPos: pos.length === 0, openPnl: mnyD(openAll), openCls: cl(openAll),
+      pend: PEND.filter((o) => inMk('in') && inChain(o.chain)).concat(inMk('in') && inChain('idea') ? s.armed.map((o) => ({ txt: o.txt, bot: 'Manual trading bot', st: o.st })) : []),
+      logs,
+
+    };
+  }
+}
+</script>
+<template id="dc-tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100%; box-sizing: border-box; background: #140A1E; color: #D9CCDF; padding: 20px 14px; display: flex; flex-direction: column; gap: 16px; font-family: Inter, sans-serif">
+<a href="Main.dc.html" aria-label="Kasse home · Market day" style="display: block; padding: 4px 8px 4px"><img src="assets/kasse-logo-reverse.png" alt="Kasse" style="width: 128px; height: auto; display: block"></a>
+<a href="GettingStarted.dc.html" aria-current="{{gsCur}}" aria-label="Getting started, 6 of 10 steps done. Next: sign 2 documents" style="display: flex; gap: 12px; align-items: center; text-decoration: none; border-radius: 16px; padding: 12px; background: {{gsBg}}; border: 1px solid {{gsBd}}">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#F27BEF" stroke-width="5" stroke-linecap="round" stroke-dasharray="67.9 113.1" transform="rotate(-90 22 22)"></circle><text x="22" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">60%</text></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; text-transform: uppercase">Getting started</span>
+<b style="font-size: 14px; color: #FFFFFF">6 of 10 steps done</b>
+<span style="font-size: 12px; color: #D9CCDF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Next: sign 2 documents →</span>
+</span>
+</a>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="5">
+<nav aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 2px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; padding: 0 10px 6px; text-transform: uppercase">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 10px; min-height: 42px; box-sizing: border-box; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: {{it.fw}}; color: {{it.fg}}; background: {{it.bg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg><span style="flex: 1">{{it.label}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{it.bBg}}; color: {{it.bFg}}; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap">{{it.badge}}</span></sc-if></a>
+<sc-if value="{{it.showSubs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px 19px; border-left: 1px solid rgba(255,255,255,.16); padding-left: 10px">
+<sc-for list="{{it.subs}}" as="sb" hint-placeholder-count="3">
+<sc-if value="{{sb.btn}}" hint-placeholder-val="{{ false }}"><button onClick="{{sb.pick}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; padding: 8px 12px; min-height: 36px; border-radius: 10px; font: {{sb.fw}} 13px Inter, sans-serif; color: {{sb.fg}}; background: {{sb.bg}}; cursor: pointer"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</button></sc-if>
+<sc-if value="{{sb.link}}" hint-placeholder-val="{{ true }}"><a href="{{sb.href}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 36px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: {{sb.fw}}; color: {{sb.fg}}; background: {{sb.bg}}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</a></sc-if>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</nav>
+</sc-for>
+<div style="margin-top: auto; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 14px; font-size: 12px; line-height: 1.5">
+<div style="font: 400 18px/1.1 Anton, sans-serif; color: #FFFFFF; text-transform: uppercase">Plan your trade.<br>Trade your plan.</div>
+<div style="margin-top: 6px">New here? Start with paper mode. Nothing touches your money until you switch an agent to live.</div>
+<a href="GettingStarted.dc.html" style="display: inline-block; margin-top: 8px; color: #F27BEF; font-weight: 600; text-decoration: none">Getting started guide →</a>
+</div>
+</aside>
+</template>
+<script type="text/plain" id="dc-js-Sidebar">
+const IC = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  chat: 'M4 5h16v11H9l-5 4z',
+  term: 'M3 5h18v14H3zM7 10l3 2-3 2M12 15h5',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  cog: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  chart: 'M4 19h16M6 16l4-5 3 3 5-7',
+  doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+  db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+  tool: 'M14.5 6.5a4 4 0 005 5L13 18l-2 2-4-4 2-2 6.5-6.5zM5 19l2-2',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  book: 'M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2zM6 19a2 2 0 012-2h11M10 7h6M10 11h4',
+  spark: 'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'
+};
+const NAV = [
+  ['Dashboard', [['market', 'Market day', 'home', 'Main.dc.html', [['analysis', 'Analysis'], ['plan', 'Trading plan']]], ['community', 'Community', 'chat', 'Community.dc.html']]],
+  ['Trade', [['term', 'Trading terminal', 'term', 'Terminal.dc.html', [['dash', 'Dashboard'], ['all', 'All'], ['sig', 'Signals → Trade', '#F27BEF'], ['adv', 'Advises → Trade', '#C9A2EE'], ['idea', 'Idea → Trade', '#3FB8EE']]], ['diary', 'Trading diary', 'book', 'Diary.dc.html', [['cal', 'Calendar'], ['day', 'Day entry'], ['ins', 'Insights']], '4 to write', 'neu']]],
+  ['Kasse Dots', [['dots', 'Strategies & Dots', 'grid', 'DotBuilder.dc.html', [['mine', 'My strategies'], ['build', '1 · Build'], ['validate', '2 · Validate'], ['debug', '3 · Debug'], ['bt', '4 · Back test'], ['publish', '5 · Publish']]], ['agent', 'Configure agent', 'cog', 'ConfigureAgent.dc.html'], ['monitor', 'Monitor agents', 'pulse', 'MonitorAgents.dc.html']]],
+  ['Testing', [['bt', 'Back testing', 'chart', 'Backtest.dc.html'], ['btlogs', 'Back testing logs', 'doc', 'BacktestLogs.dc.html']]],
+  ['Setup', [['conn', 'Connection setup', 'db', 'Connections.dc.html', null, '1 expired'], ['infra', 'Infra setup', 'server', 'Infra.dc.html'], ['trap', 'Signal Trap setup', 'bolt', 'SignalTrap.dc.html', [['tg', 'Telegram setup'], ['pat', 'Signal patterns'], ['hook', 'Webhook setup']]], ['tool', 'Tool setup', 'tool', 'ToolSetup.dc.html', [['sheet', 'Google Sheet']]], ['ai', 'AI provider', 'spark', 'AiProvider.dc.html']]],
+  ['Manage profile', [['profile', 'My profile', 'user', 'Profile.dc.html', [['me', 'My profile'], ['subs', 'My subscriptions'], ['docs', 'Documents & declarations']], '2 to sign']]]
+];
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'market';
+    const sub = this.props.sub ?? '';
+    const onSub = this.props.onSub;
+    return {
+      gsCur: active === 'start' ? 'page' : 'false', gsBg: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.06)', gsBd: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.16)',
+      nav: NAV.map(([title, items]) => ({
+        title,
+        items: items.map(([key, label, ic, href, subs, badge, btone]) => {
+          const on = key === active;
+          return {
+            label, href, icon: IC[ic], cur: on ? 'page' : 'false',
+            fw: on ? '700' : '500', fg: on ? '#FFFFFF' : '#D9CCDF',
+            bg: on ? (subs ? 'rgba(255,255,255,.08)' : '#B80FB5') : 'transparent',
+            hasBadge: !!badge, badge: badge || '', bBg: btone === 'neu' ? '#3A1258' : '#FDE7E4', bFg: btone === 'neu' ? '#F27BEF' : '#9B1C13',
+            showSubs: on && !!subs,
+            subs: (subs || []).map(([k, l, dot], i) => {
+              const so = sub ? sub === k : i === 0;
+              return { label: l, dot: dot || 'transparent', cur: so ? 'page' : 'false', fw: so ? '700' : '500', fg: so ? '#FFFFFF' : '#D9CCDF', bg: so ? '#B80FB5' : 'transparent',
+                btn: typeof onSub === 'function', link: typeof onSub !== 'function', href, pick: () => onSub && onSub(k) };
+            })
+          };
+        })
+      }))
+    };
+  }
+}
+</script>
+<template id="dc-tpl-TopBar">
+
+<header style="width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 18px; padding: 8px 10px 8px 18px; font-family: Inter, sans-serif; color: #1E1428">
+<div style="flex: 1 1 240px; min-width: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h1 style="margin: 0; font: 400 24px/1.1 Anton, sans-serif; text-transform: uppercase; color: #1E1428; white-space: nowrap">{{title}}</h1>
+<span style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .06em; color: #6A5A74; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">{{kicker}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span title="India Standard Time" style="font: 500 13px/1 'JetBrains Mono', monospace; padding: 8px 10px; background: #F5EAF7; border-radius: 10px">{{clock}} <span style="color: #6A5A74; font-size: 10px">IST</span></span>
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{stBg}}; color: {{stFg}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{statusText}}</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><span title="{{c.tip}}" style="padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}; white-space: nowrap">{{c.t}}</span></sc-for>
+<a href="Connections.dc.html" title="Dhan is logged out. Live bots on Dhan can’t place orders." style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; min-height: 28px; box-sizing: border-box; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FDE7E4; color: #9B1C13; text-decoration: none; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>Log in to Dhan</a>
+<sc-if value="{{hasGuide}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="View" style="display: inline-flex; background: #F5EAF7; border-radius: 999px; padding: 2px; gap: 2px">
+<button onClick="{{pickGuided}}" aria-pressed="{{gOn}}" title="Essentials only, with tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; cursor: pointer; background: {{gBg}}; color: {{gFg}}">Simple</button>
+<button onClick="{{pickPro}}" aria-pressed="{{pOn}}" title="Every tile, no tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; cursor: pointer; background: {{pBg}}; color: {{pFg}}">Detailed</button>
+</div>
+</sc-if>
+<button aria-label="Account menu · Abhilash MV" title="Abhilash MV" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: #B80FB5; color: #FFFFFF; font: 600 13px Inter, sans-serif; cursor: pointer">AM</button>
+</div>
+</header>
+</template>
+<script type="text/plain" id="dc-js-TopBar">
+class Component extends DCLogic {
+  state = { now: Date.now() };
+  componentDidMount() { this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const d = new Date(this.state.now);
+    const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60000);
+    const mins = ist.getHours() * 60 + ist.getMinutes(), dow = ist.getDay();
+    const p = (n) => String(n).padStart(2, '0');
+    let statusText = 'Market open', stBg = '#E3F7EC', stFg = '#14653A';
+    if (dow === 0 || dow === 6) { statusText = 'Closed · weekend'; stBg = '#F5EAF7'; stFg = '#5B1A8C'; }
+    else if (mins < 540) { statusText = 'Pre-market'; stBg = '#E1F1F9'; stFg = '#0B5A80'; }
+    else if (mins < 555) { statusText = 'Pre-open session'; stBg = '#FFF1D6'; stFg = '#6B4A00'; }
+    else if (mins >= 930) { statusText = 'Market closed'; stBg = '#F5EAF7'; stFg = '#5B1A8C'; }
+    const g = this.props.guided ?? true;
+    const on = typeof this.props.onGuide === 'function';
+    const DEF = [
+      { t: 'India VIX 13.42 ▼2.1%', tip: 'India VIX measures expected volatility. Lower means calmer markets.', bg: '#F5EAF7', fg: '#5B1A8C' },
+      { t: 'Expiry day · NIFTY', tip: 'NIFTY weekly options expire today. Option prices lose value faster through the day.', bg: '#FFF1D6', fg: '#6B4A00' },
+      { t: 'Bias: Bullish', tip: 'Today’s market bias from the pre-market summary', bg: '#E3F7EC', fg: '#14653A' }
+    ];
+    return {
+      chips: (Array.isArray(this.props.chips) ? this.props.chips : DEF).filter((x, i, arr) => !g || i === arr.length - 1),
+      title: this.props.title ?? 'Market day', kicker: this.props.kicker ?? 'Dashboard · landing',
+      clock: p(ist.getHours()) + ':' + p(ist.getMinutes()) + ':' + p(ist.getSeconds()),
+      statusText, stBg, stFg, hasGuide: on,
+      gOn: g ? 'true' : 'false', pOn: g ? 'false' : 'true',
+      gBg: g ? '#FFFFFF' : 'transparent', gFg: g ? '#A30DA0' : '#54465E', pBg: g ? 'transparent' : '#FFFFFF', pFg: g ? '#54465E' : '#A30DA0',
+      pickGuided: () => on && this.props.onGuide(true), pickPro: () => on && this.props.onGuide(false)
+    };
+  }
+}
+</script>
+<script>window.DC_PAGES={"Main": "index.html", "Terminal": "terminal.html", "Diary": "diary.html", "Connections": "connections.html", "Infra": "infra.html", "SignalTrap": "signal-trap.html", "ToolSetup": "tool-setup.html", "DotBuilder": "dot-builder.html", "ConfigureAgent": "configure-agent.html", "MonitorAgents": "monitor-agents.html", "Backtest": "backtest.html", "BacktestLogs": "backtest-logs.html", "Community": "community.html", "GettingStarted": "getting-started.html", "Profile": "profile.html", "AiProvider": "ai-provider.html"};</script>
+<script src="assets/vendor/preact.umd.js"></script>
+<script src="assets/vendor/hooks.umd.js"></script>
+<script src="assets/vendor/compat.umd.js"></script>
+<script src="assets/dc-preact.js"></script>
+</body>
+</html>

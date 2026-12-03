@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse · Manage profile</title>
+<link rel="icon" type="image/png" href="assets/kasse-k-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#FBF8FC}
+a{color:#A30DA0}a:hover{color:#B80FB5}
+button{font-family:Inter,sans-serif;cursor:pointer}button:disabled{cursor:not-allowed}
+.tile{background:#fff;border:1px solid #EADFEE;border-radius:22px;padding:20px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px}
+.th{order:-2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.help{order:-1;margin:0;font-size:13px;line-height:1.5;color:#3A1258;background:#F5EAF7;border-radius:12px;padding:8px 12px}
+.kk{font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#6A5A74;text-transform:uppercase}
+.tt{font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase;color:#1E1428;margin:4px 0 0;letter-spacing:.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.4 Inter,sans-serif;white-space:nowrap}
+.pos{background:#E3F7EC;color:#14653A}.neg{background:#FDE7E4;color:#9B1C13}.neu{background:#F5EAF7;color:#5B1A8C}.amb{background:#FFF1D6;color:#6B4A00}.blu{background:#E1F1F9;color:#0B5A80}
+.up{color:#14653A}.dn{color:#9B1C13}.fl{color:#54465E}
+.ts{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;margin-top:auto;padding-top:4px}
+.hd{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;text-transform:uppercase}
+.rw{display:grid;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid #F5EAF7;font-size:13px;color:#1E1428}
+.n{font-variant-numeric:tabular-nums;text-align:right}
+.seg{display:inline-flex;background:#F5EAF7;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.sb{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#54465E;min-height:32px}.sb.on{background:#fff;color:#A30DA0;box-shadow:0 1px 3px rgba(30,20,40,.12)}
+.bp{border:0;background:#B80FB5;color:#fff;border-radius:14px;padding:0 18px;min-height:44px;font-weight:600;font-size:14px}.bp:disabled{background:#D9CCDF;color:#54465E}
+.bs{border:1px solid #EADFEE;background:#fff;color:#1E1428;border-radius:14px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px}
+.in{min-height:44px;border:1px solid #DCCDE3;border-radius:12px;padding:0 12px;font:500 14px Inter,sans-serif;color:#1E1428;background:#fff;box-sizing:border-box;width:100%}
+.gd>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;min-height:44px}.gd>summary::-webkit-details-marker{display:none}.gd .chev{transition:transform .15s}.gd[open] .chev{transform:rotate(90deg)}.gd[open]>summary{margin-bottom:12px}
+.box{background:#FBF8FC;border-radius:16px;padding:14px}
+.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media (max-width:900px){.tile{grid-column:span 12 !important}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root" data-main="Profile"></div>
+<template id="dc-tpl-Profile">
+
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8FC; font-family: Inter, sans-serif; color: #1E1428">
+<div style="flex: 1 1 232px; display: flex"><dc-import name="Sidebar" active="profile" sub="{{sub}}" on-sub="{{pickSub}}" hint-size="100%,1100px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 20px 28px 32px; display: flex; flex-direction: column; gap: 18px">
+<dc-import name="TopBar" title="Manage profile" kicker="Profile, subscriptions and signed documents" guided="{{guided}}" on-guide="{{setGuide}}" hint-size="100%,58px"></dc-import>
+<div class="seg" role="tablist" aria-label="Manage profile" style="align-self: flex-start">
+<sc-for list="{{tabs}}" as="w" hint-placeholder-count="3"><button role="tab" aria-selected="{{w.sel}}" class="sb {{w.cls}}" onClick="{{w.pick}}" style="min-height: 44px; padding: 8px 16px; font-size: 14px">{{w.l}}<sc-if value="{{w.hasBadge}}" hint-placeholder-val="{{ false }}"> <span class="chip amb" style="font-size: 10px; padding: 1px 7px">{{w.badge}}</span></sc-if></button></sc-for>
+</div>
+
+<sc-if value="{{tMe}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="tile" style="flex: 2 1 460px">
+<div class="th"><div><div class="kk">Manage profile</div><h2 class="tt">My profile</h2></div><sc-if value="{{meSaved}}" hint-placeholder-val="{{ false }}"><span class="chip pos">Saved</span></sc-if></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="pf-name" class="hd">Full name</label><input id="pf-name" class="in" value="{{pName}}" onChange="{{onPName}}" autocomplete="name"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="pf-mail" class="hd">Email</label><input id="pf-mail" class="in" type="email" value="{{pMail}}" onChange="{{onPMail}}" placeholder="you@example.com" autocomplete="email"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="pf-country" class="hd">Country you live in</label><select id="pf-country" class="in" value="{{pCountry}}" onChange="{{onPCountry}}"><option>United Arab Emirates</option><option>India</option><option>United States</option><option>Other</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="pf-tz" class="hd">Your time zone</label><select id="pf-tz" class="in"><option>Dubai · GST (UTC+4)</option><option>India · IST (UTC+5:30)</option><option>New York · ET</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="pf-cur" class="hd">Show totals in</label><select id="pf-cur" class="in"><option>₹ INR</option><option>$ USD</option><option>AED</option></select></div>
+</div>
+<div class="hd">Your trading experience</div>
+<div role="radiogroup" aria-label="Experience" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<sc-for list="{{exps}}" as="o" hint-placeholder-count="3"><label style="border: 2px solid {{o.bd}}; border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="radio" name="exp" checked="{{o.on}}" onChange="{{o.pick}}" style="width: 18px; height: 18px; accent-color: #B80FB5; margin: 2px 0 0"><span><b style="font-size: 14px">{{o.n}}</b><br><span style="font-size: 12px; color: #54465E">{{o.d}}</span></span></label></sc-for>
+</div>
+<div class="hd">Markets you trade</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{mkts}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" class="chip {{m.cls}}" style="border: 0; min-height: 34px">{{m.mark}} {{m.l}}</button></sc-for></div>
+<button class="bp" onClick="{{saveMe}}" style="align-self: flex-start">Save profile</button>
+</section>
+<section class="tile" style="flex: 1 1 280px">
+<div class="th"><div><div class="kk">Security</div><h2 class="tt">Sign-in</h2></div></div>
+<div class="rw" style="grid-template-columns: 1fr auto"><span>Two-step sign-in</span><span class="chip pos">On</span></div>
+<div class="rw" style="grid-template-columns: 1fr auto"><span>Last sign-in</span><span style="font-size: 12px; color: #54465E">Today · Dubai</span></div>
+<div class="rw" style="grid-template-columns: 1fr auto"><span>Active sessions</span><span style="font-size: 12px; color: #54465E">2 devices</span></div>
+<button class="bs">Manage sessions</button>
+<button class="bs">Export my data</button>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tSubs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="tile" style="flex: 1 1 320px; border-top: 6px solid #B80FB5">
+<div class="th"><div><div class="kk">Your Kasse plan · sample</div><h2 class="tt">[Plan name]</h2></div><span class="chip pos">Active</span></div>
+<div style="font-size: 14px">Renews <b>[renewal date]</b> · [price] per month</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{limits}}" as="u" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #54465E">{{u.k}}</span><b>{{u.v}}</b></div><div style="height: 8px; background: #F5EAF7; border-radius: 4px; margin-top: 4px"><div style="width: {{u.p}}%; height: 8px; background: {{u.c}}; border-radius: 4px"></div></div></div></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="bp">Change plan</button><button class="bs">Billing history</button></div>
+</section>
+<section class="tile" style="flex: 2 1 460px">
+<div class="th"><div><div class="kk">Advises → Trade</div><h2 class="tt">Trade Advise subscriptions</h2></div></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Advisors you follow. Each one feeds a Trade Advise agent. Cancelling stops new advises; open positions stay yours.</p></sc-if>
+<sc-for list="{{advs}}" as="a" hint-placeholder-count="3">
+<div style="border: 1px solid #EADFEE; border-left: 5px solid #5B1A8C; border-radius: 14px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<div style="flex: 1 1 220px"><b style="font-size: 14px">{{a.n}}</b><br><span style="font-size: 12px; color: #6A5A74">{{a.d}}</span></div>
+<span class="chip {{a.cls}}">{{a.st}}</span>
+<button class="bs" onClick="{{a.toggle}}" style="min-height: 36px; font-size: 13px">{{a.btn}}</button>
+</div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{tDocs}}" hint-placeholder-val="{{ false }}">
+<section class="tile">
+<div class="th"><div><div class="kk">Manage profile · digitally signed</div><h2 class="tt">Documents and declarations</h2></div><span class="chip {{dSumCls}}">{{dSum}}</span></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">These explain how Kasse uses your data and the risks of trading. Required ones must be signed before agents can trade live. Each signature is saved with a time stamp and a certificate you can download.</p></sc-if>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="6">
+<article style="border: 1px solid {{d.bd}}; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; flex: none; background: #F5EAF7; color: #5B1A8C; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"></path></svg></span>
+<div style="flex: 1 1 220px; min-width: 0"><div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><b style="font-size: 15px">{{d.n}}</b><span class="chip {{d.reqCls}}" style="font-size: 10px; padding: 1px 7px">{{d.reqTxt}}</span></div><span style="font-size: 12px; color: #6A5A74">{{d.sub}} · {{d.ver}}</span></div>
+<span class="chip {{d.scls}}">{{d.st}}</span>
+<button class="bs" onClick="{{d.toggleRead}}" aria-expanded="{{d.readExp}}" style="min-height: 38px; font-size: 13px">{{d.readTxt}}</button>
+<sc-if value="{{d.canSign}}" hint-placeholder-val="{{ false }}"><button class="bp" onClick="{{d.openSign}}" style="min-height: 38px; font-size: 13px">{{d.signTxt}}</button></sc-if>
+<sc-if value="{{d.isSigned}}" hint-placeholder-val="{{ true }}"><button class="bs" style="min-height: 38px; font-size: 13px">Download signed PDF</button></sc-if>
+</div>
+<sc-if value="{{d.reading}}" hint-placeholder-val="{{ false }}"><div class="box" style="font-size: 13px; line-height: 1.55"><div class="hd">Key points</div><ul style="margin: 6px 0 0; padding-left: 18px"><sc-for list="{{d.points}}" as="p" hint-placeholder-count="3"><li>{{p}}</li></sc-for></ul><a href="#" style="font-size: 12px; font-weight: 600">Read the full document →</a></div></sc-if>
+<sc-if value="{{d.isSigned}}" hint-placeholder-val="{{ true }}"><div style="font: 500 11px/1.5 'JetBrains Mono', monospace; color: #14653A">✓ Digitally signed {{d.when}} · {{d.method}} · certificate {{d.cert}}</div></sc-if>
+<sc-if value="{{d.signing}}" hint-placeholder-val="{{ false }}">
+<div style="border: 2px solid #B80FB5; background: #FFF7FF; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 14px">Sign the {{d.n}}</b>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; min-height: 40px"><input type="checkbox" checked="{{sAgree}}" onChange="{{toggleAgree}}" style="width: 20px; height: 20px; accent-color: #B80FB5; margin: 0">I have read the {{d.n}} and I agree to it.</label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="sig-{{d.id}}" class="hd">Type your full name as your signature</label><input id="sig-{{d.id}}" class="in" value="{{sName}}" onChange="{{onSName}}" autocomplete="name"></div>
+<button class="bs" onClick="{{sendOtp}}" disabled="{{otpBlocked}}">{{otpBtn}}</button>
+</div>
+<sc-if value="{{otpSent}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; max-width: 260px"><label for="otp-{{d.id}}" class="hd">6-digit code from your email</label><input id="otp-{{d.id}}" class="in" inputmode="numeric" maxLength="6" value="{{otp}}" onChange="{{onOtp}}" autocomplete="one-time-code" style="font: 600 18px 'JetBrains Mono', monospace; letter-spacing: .3em"><span style="font-size: 11px; color: #6A5A74">Mock: any 6 digits work here.</span></div></sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="bp" onClick="{{confirmSign}}" disabled="{{signBlocked}}">Sign digitally</button><button class="bs" onClick="{{cancelSign}}">Cancel</button></div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+<details><summary style="cursor: pointer; font-weight: 600; font-size: 14px; color: #A30DA0; min-height: 32px">Signing history</summary>
+<div style="margin-top: 8px"><sc-for list="{{docHist}}" as="h" hint-placeholder-count="4"><div class="rw" style="grid-template-columns: 170px 1fr"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #6A5A74">{{h.t}}</span><span>{{h.m}}</span></div></sc-for></div>
+</details>
+</section>
+
+</sc-if>
+
+<footer style="border-top: 1px solid #EADFEE; padding-top: 14px; font-size: 12px; line-height: 1.6; color: #6A5A74">Kasse is a technology platform, not a broker or financial intermediary. Outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss. All names and figures on this page are sample data for illustration.</footer>
+</main>
+</div>
+</template>
+<script type="text/plain" id="dc-js-Profile">
+const DOCS = [
+  ['privacy', 'Privacy policy', 'How Kasse collects, uses and protects your data', 'v3.2 · 1 Nov 2026', true, 'signed', '05 Jun 2026, 14:12 GST', ['Kasse stores your profile, strategies and trade logs to run the service.', 'Your broker password is never seen or stored. Sessions are encrypted.', 'You can export or delete your data at any time.']],
+  ['terms', 'Terms of use', 'The agreement for using Kasse', 'v4.0 · 1 Nov 2026', true, 'signed', '05 Jun 2026, 14:12 GST', ['Kasse is a technology platform, not a broker or adviser.', 'You are responsible for the agents you run and the orders they place.', 'Fair use limits apply to agents, channels and API calls.']],
+  ['data', 'Broker data consent', 'Lets Kasse read orders and positions from your brokers', 'v1.3 · 8 May 2026', true, 'signed', '08 May 2026, 09:40 GST', ['Read access to orders, positions and holdings in connected brokers.', 'Order access only for agents you switch on.', 'You can withdraw consent by removing a broker.']],
+  ['risk', 'Risk disclosure', 'The risks of trading, including derivatives', 'v2.1 · updated 20 Nov 2026', true, 'update', '05 Jun 2026, 14:13 GST', ['Most individual traders in equity derivatives lose money.', 'Past results, back tests and paper trades do not guarantee future returns.', 'Updated: new section on expiry-day option risk.']],
+  ['algo', 'Algo trading declaration', 'Your declaration for running automated agents', 'v1.0 · 1 Nov 2026', true, 'needs', '', ['You control your agents and can stop them at any time.', 'You will paper trade a new agent before running it live.', 'Your broker may require a registered static IP for API orders.']],
+  ['ai', 'AI processing consent', 'Lets Kasse Bot send strategy text to your AI provider', 'v1.0 · 1 Nov 2026', false, 'needs', '', ['Only used when you ask Kasse Bot something.', 'Sent to the AI provider of the key you choose, under their terms.', 'No trade orders are placed by AI without your review.']]
+];
+const docsVals = (self, s) => {
+  const st = (d) => (s.docs[d[0]] && s.docs[d[0]].st) || d[5];
+  const reqLeft = DOCS.filter((d) => d[4] && st(d) !== 'signed').length;
+  const p2 = (n) => String(n).padStart(2, '0');
+  const now = new Date(Date.now() + (240 + new Date().getTimezoneOffset()) * 60000);
+  const stamp = p2(now.getDate()) + ' Dec 2026, ' + p2(now.getHours()) + ':' + p2(now.getMinutes()) + ' GST';
+  const cur = DOCS.find((d) => d[0] === s.signFor);
+  const signBlocked = !s.sAgree || s.sName.trim().length < 3 || !/^\d{6}$/.test(s.otp);
+  return {
+    dSum: reqLeft ? reqLeft + ' required to sign' : 'All required documents signed', dSumCls: reqLeft ? 'amb' : 'pos', docsLeft: reqLeft,
+    docs: DOCS.map((d) => {
+      const x = st(d); const signed = x === 'signed'; const rec = s.docs[d[0]] || {};
+      return { id: d[0], n: d[1], sub: d[2], ver: d[3], reqTxt: d[4] ? 'Required' : 'Optional', reqCls: d[4] ? 'neg' : 'neu',
+        st: signed ? 'Signed' : x === 'update' ? 'Updated · sign again' : 'Not signed', scls: signed ? 'pos' : d[4] ? 'amb' : 'neu', bd: signed ? '#C9EBD6' : d[4] ? '#E5C98F' : '#EADFEE',
+        reading: s.readDoc === d[0], readExp: s.readDoc === d[0] ? 'true' : 'false', readTxt: s.readDoc === d[0] ? 'Hide' : 'Read', points: d[7],
+        toggleRead: () => self.setState({ readDoc: s.readDoc === d[0] ? null : d[0] }),
+        canSign: !signed && s.signFor !== d[0], signTxt: x === 'update' ? 'Sign again' : 'Sign', isSigned: signed,
+        when: rec.when || d[6], method: rec.when ? 'email code' : 'email code', cert: 'KAS-' + d[0].toUpperCase() + '-' + (rec.when ? '2612' : '2606'),
+        signing: s.signFor === d[0], openSign: () => self.setState({ signFor: d[0], readDoc: d[0], sAgree: false, otpSent: false, otp: '' }) };
+    }),
+    sAgree: s.sAgree, toggleAgree: () => self.setState({ sAgree: !s.sAgree }),
+    sName: s.sName, onSName: (e) => self.setState({ sName: e.target.value }),
+    otpSent: s.otpSent, otpBlocked: !s.sAgree || s.sName.trim().length < 3, otpBtn: s.otpSent ? 'Send a new code' : 'Send code to my email',
+    sendOtp: () => self.setState({ otpSent: true, otp: '' }), otp: s.otp, onOtp: (e) => self.setState({ otp: e.target.value.replace(/\D/g, '').slice(0, 6) }),
+    signBlocked, cancelSign: () => self.setState({ signFor: null }),
+    confirmSign: () => { if (signBlocked || !cur) return; self.setState({ docs: { ...s.docs, [cur[0]]: { st: 'signed', when: stamp } }, signFor: null, otpSent: false, otp: '', hist: [[stamp, 'Signed ' + cur[1] + ' ' + cur[3].split(' · ')[0] + ' as “' + s.sName.trim() + '”']].concat(s.hist) }); },
+    docHist: s.hist.concat([['20 Nov 2026', 'Risk disclosure updated to v2.1 · signature needed'], ['08 May 2026, 09:40', 'Signed Broker data consent v1.3'], ['05 Jun 2026, 14:13', 'Signed Risk disclosure v2.0'], ['05 Jun 2026, 14:12', 'Signed Privacy policy v3.2 and Terms of use v4.0']]).map(([t, m]) => ({ t, m }))
+  };
+};
+const DOCS_STATE = { docs: {}, readDoc: null, signFor: null, sAgree: false, sName: 'Abhilash MV', otpSent: false, otp: '', hist: [] };
+
+class Component extends DCLogic {
+  state = { guided: true, tab: 'me', pName: 'Abhilash MV', pMail: '', pCountry: 'United Arab Emirates', exp: 'some', mk: { in: true, us: true, ae: true }, meSaved: false, adv: {}, ...DOCS_STATE };
+  renderVals() {
+    const s = this.state;
+    const dv = docsVals(this, s);
+    return {
+      guided: s.guided, setGuide: (v) => this.setState({ guided: v }),
+      sub: s.tab, pickSub: (k) => this.setState({ tab: k }),
+      tabs: [['me', 'My profile', ''], ['subs', 'My subscriptions', ''], ['docs', 'Documents & declarations', dv.docsLeft ? dv.docsLeft + ' to sign' : '']].map(([k, l, b]) => ({ l, badge: b, hasBadge: !!b, cls: s.tab === k ? 'on' : '', sel: s.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) })),
+      tMe: s.tab === 'me', tSubs: s.tab === 'subs', tDocs: s.tab === 'docs',
+      pName: s.pName, onPName: (e) => this.setState({ pName: e.target.value, meSaved: false }), pMail: s.pMail, onPMail: (e) => this.setState({ pMail: e.target.value, meSaved: false }),
+      pCountry: s.pCountry, onPCountry: (e) => this.setState({ pCountry: e.target.value, meSaved: false }),
+      exps: [['new', 'New to trading', 'Simple view, tips on, paper first'], ['some', 'Some experience', 'Simple view, fewer tips'], ['pro', 'Experienced', 'Detailed view, no tips']].map(([k, n, d]) => ({ n, d, on: s.exp === k, bd: s.exp === k ? '#B80FB5' : '#EADFEE', pick: () => this.setState({ exp: k, guided: k !== 'pro', meSaved: false }) })),
+      mkts: [['in', 'India'], ['us', 'United States'], ['ae', 'UAE']].map(([k, l]) => ({ l, on: s.mk[k] ? 'true' : 'false', cls: s.mk[k] ? 'pos' : 'neu', mark: s.mk[k] ? '✓' : '+', pick: () => this.setState({ mk: { ...s.mk, [k]: !s.mk[k] }, meSaved: false }) })),
+      meSaved: s.meSaved, saveMe: () => this.setState({ meSaved: true }),
+      limits: [['Agents', '7 of 10', 70, '#B80FB5'], ['Markets', '3 of 3', 100, '#C98A00'], ['Telegram channels', '5 of 5', 100, '#C98A00']].map(([k, v, p, c]) => ({ k, v, p, c })),
+      advs: [['bnf', '[Advisor] BANKNIFTY calls', 'SEBI-registered · index options · ₹999 / month · renews 15 Dec'], ['eqa', '[Advisor] equity swing calls', 'SEBI-registered · cash equity · renews 2 Jan'], ['ust', '[Advisor] US tech swing calls', '[Registered advisor] · US equities · renews 20 Dec']].map(([k, n, d]) => { const off = !!s.adv[k]; return { n, d, st: off ? 'Cancelled · ends at renewal' : 'Active', cls: off ? 'amb' : 'pos', btn: off ? 'Undo cancel' : 'Cancel', toggle: () => this.setState({ adv: { ...s.adv, [k]: !off } }) }; }),
+      ...dv
+    };
+  }
+}
+
+</script>
+<template id="dc-tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100%; box-sizing: border-box; background: #140A1E; color: #D9CCDF; padding: 20px 14px; display: flex; flex-direction: column; gap: 16px; font-family: Inter, sans-serif">
+<a href="Main.dc.html" aria-label="Kasse home · Market day" style="display: block; padding: 4px 8px 4px"><img src="assets/kasse-logo-reverse.png" alt="Kasse" style="width: 128px; height: auto; display: block"></a>
+<a href="GettingStarted.dc.html" aria-current="{{gsCur}}" aria-label="Getting started, 6 of 10 steps done. Next: sign 2 documents" style="display: flex; gap: 12px; align-items: center; text-decoration: none; border-radius: 16px; padding: 12px; background: {{gsBg}}; border: 1px solid {{gsBd}}">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#F27BEF" stroke-width="5" stroke-linecap="round" stroke-dasharray="67.9 113.1" transform="rotate(-90 22 22)"></circle><text x="22" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">60%</text></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; text-transform: uppercase">Getting started</span>
+<b style="font-size: 14px; color: #FFFFFF">6 of 10 steps done</b>
+<span style="font-size: 12px; color: #D9CCDF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Next: sign 2 documents →</span>
+</span>
+</a>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="5">
+<nav aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 2px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; padding: 0 10px 6px; text-transform: uppercase">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 10px; min-height: 42px; box-sizing: border-box; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: {{it.fw}}; color: {{it.fg}}; background: {{it.bg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg><span style="flex: 1">{{it.label}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{it.bBg}}; color: {{it.bFg}}; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap">{{it.badge}}</span></sc-if></a>
+<sc-if value="{{it.showSubs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px 19px; border-left: 1px solid rgba(255,255,255,.16); padding-left: 10px">
+<sc-for list="{{it.subs}}" as="sb" hint-placeholder-count="3">
+<sc-if value="{{sb.btn}}" hint-placeholder-val="{{ false }}"><button onClick="{{sb.pick}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; padding: 8px 12px; min-height: 36px; border-radius: 10px; font: {{sb.fw}} 13px Inter, sans-serif; color: {{sb.fg}}; background: {{sb.bg}}; cursor: pointer"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</button></sc-if>
+<sc-if value="{{sb.link}}" hint-placeholder-val="{{ true }}"><a href="{{sb.href}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 36px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: {{sb.fw}}; color: {{sb.fg}}; background: {{sb.bg}}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</a></sc-if>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</nav>
+</sc-for>
+<div style="margin-top: auto; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 14px; font-size: 12px; line-height: 1.5">
+<div style="font: 400 18px/1.1 Anton, sans-serif; color: #FFFFFF; text-transform: uppercase">Plan your trade.<br>Trade your plan.</div>
+<div style="margin-top: 6px">New here? Start with paper mode. Nothing touches your money until you switch an agent to live.</div>
+<a href="GettingStarted.dc.html" style="display: inline-block; margin-top: 8px; color: #F27BEF; font-weight: 600; text-decoration: none">Getting started guide →</a>
+</div>
+</aside>
+</template>
+<script type="text/plain" id="dc-js-Sidebar">
+const IC = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  chat: 'M4 5h16v11H9l-5 4z',
+  term: 'M3 5h18v14H3zM7 10l3 2-3 2M12 15h5',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  cog: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  chart: 'M4 19h16M6 16l4-5 3 3 5-7',
+  doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+  db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+  tool: 'M14.5 6.5a4 4 0 005 5L13 18l-2 2-4-4 2-2 6.5-6.5zM5 19l2-2',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  book: 'M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2zM6 19a2 2 0 012-2h11M10 7h6M10 11h4',
+  spark: 'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'
+};
+const NAV = [
+  ['Dashboard', [['market', 'Market day', 'home', 'Main.dc.html', [['analysis', 'Analysis'], ['plan', 'Trading plan']]], ['community', 'Community', 'chat', 'Community.dc.html']]],
+  ['Trade', [['term', 'Trading terminal', 'term', 'Terminal.dc.html', [['dash', 'Dashboard'], ['all', 'All'], ['sig', 'Signals → Trade', '#F27BEF'], ['adv', 'Advises → Trade', '#C9A2EE'], ['idea', 'Idea → Trade', '#3FB8EE']]], ['diary', 'Trading diary', 'book', 'Diary.dc.html', [['cal', 'Calendar'], ['day', 'Day entry'], ['ins', 'Insights']], '4 to write', 'neu']]],
+  ['Kasse Dots', [['dots', 'Strategies & Dots', 'grid', 'DotBuilder.dc.html', [['mine', 'My strategies'], ['build', '1 · Build'], ['validate', '2 · Validate'], ['debug', '3 · Debug'], ['bt', '4 · Back test'], ['publish', '5 · Publish']]], ['agent', 'Configure agent', 'cog', 'ConfigureAgent.dc.html'], ['monitor', 'Monitor agents', 'pulse', 'MonitorAgents.dc.html']]],
+  ['Testing', [['bt', 'Back testing', 'chart', 'Backtest.dc.html'], ['btlogs', 'Back testing logs', 'doc', 'BacktestLogs.dc.html']]],
+  ['Setup', [['conn', 'Connection setup', 'db', 'Connections.dc.html', null, '1 expired'], ['infra', 'Infra setup', 'server', 'Infra.dc.html'], ['trap', 'Signal Trap setup', 'bolt', 'SignalTrap.dc.html', [['tg', 'Telegram setup'], ['pat', 'Signal patterns'], ['hook', 'Webhook setup']]], ['tool', 'Tool setup', 'tool', 'ToolSetup.dc.html', [['sheet', 'Google Sheet']]], ['ai', 'AI provider', 'spark', 'AiProvider.dc.html']]],
+  ['Manage profile', [['profile', 'My profile', 'user', 'Profile.dc.html', [['me', 'My profile'], ['subs', 'My subscriptions'], ['docs', 'Documents & declarations']], '2 to sign']]]
+];
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'market';
+    const sub = this.props.sub ?? '';
+    const onSub = this.props.onSub;
+    return {
+      gsCur: active === 'start' ? 'page' : 'false', gsBg: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.06)', gsBd: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.16)',
+      nav: NAV.map(([title, items]) => ({
+        title,
+        items: items.map(([key, label, ic, href, subs, badge, btone]) => {
+          const on = key === active;
+          return {
+            label, href, icon: IC[ic], cur: on ? 'page' : 'false',
+            fw: on ? '700' : '500', fg: on ? '#FFFFFF' : '#D9CCDF',
+            bg: on ? (subs ? 'rgba(255,255,255,.08)' : '#B80FB5') : 'transparent',
+            hasBadge: !!badge, badge: badge || '', bBg: btone === 'neu' ? '#3A1258' : '#FDE7E4', bFg: btone === 'neu' ? '#F27BEF' : '#9B1C13',
+            showSubs: on && !!subs,
+            subs: (subs || []).map(([k, l, dot], i) => {
+              const so = sub ? sub === k : i === 0;
+              return { label: l, dot: dot || 'transparent', cur: so ? 'page' : 'false', fw: so ? '700' : '500', fg: so ? '#FFFFFF' : '#D9CCDF', bg: so ? '#B80FB5' : 'transparent',
+                btn: typeof onSub === 'function', link: typeof onSub !== 'function', href, pick: () => onSub && onSub(k) };
+            })
+          };
+        })
+      }))
+    };
+  }
+}
+</script>
+<template id="dc-tpl-TopBar">
+
+<header style="width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 18px; padding: 8px 10px 8px 18px; font-family: Inter, sans-serif; color: #1E1428">
+<div style="flex: 1 1 240px; min-width: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h1 style="margin: 0; font: 400 24px/1.1 Anton, sans-serif; text-transform: uppercase; color: #1E1428; white-space: nowrap">{{title}}</h1>
+<span style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .06em; color: #6A5A74; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">{{kicker}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span title="India Standard Time" style="font: 500 13px/1 'JetBrains Mono', monospace; padding: 8px 10px; background: #F5EAF7; border-radius: 10px">{{clock}} <span style="color: #6A5A74; font-size: 10px">IST</span></span>
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{stBg}}; color: {{stFg}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{statusText}}</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><span title="{{c.tip}}" style="padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}; white-space: nowrap">{{c.t}}</span></sc-for>
+<a href="Connections.dc.html" title="Dhan is logged out. Live bots on Dhan can’t place orders." style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; min-height: 28px; box-sizing: border-box; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FDE7E4; color: #9B1C13; text-decoration: none; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>Log in to Dhan</a>
+<sc-if value="{{hasGuide}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="View" style="display: inline-flex; background: #F5EAF7; border-radius: 999px; padding: 2px; gap: 2px">
+<button onClick="{{pickGuided}}" aria-pressed="{{gOn}}" title="Essentials only, with tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; cursor: pointer; background: {{gBg}}; color: {{gFg}}">Simple</button>
+<button onClick="{{pickPro}}" aria-pressed="{{pOn}}" title="Every tile, no tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; cursor: pointer; background: {{pBg}}; color: {{pFg}}">Detailed</button>
+</div>
+</sc-if>
+<button aria-label="Account menu · Abhilash MV" title="Abhilash MV" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: #B80FB5; color: #FFFFFF; font: 600 13px Inter, sans-serif; cursor: pointer">AM</button>
+</div>
+</header>
+</template>
+<script type="text/plain" id="dc-js-TopBar">
+class Component extends DCLogic {
+  state = { now: Date.now() };
+  componentDidMount() { this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const d = new Date(this.state.now);
+    const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60000);
+    const mins = ist.getHours() * 60 + ist.getMinutes(), dow = ist.getDay();
+    const p = (n) => String(n).padStart(2, '0');
+    let statusText = 'Market open', stBg = '#E3F7EC', stFg = '#14653A';
+    if (dow === 0 || dow === 6) { statusText = 'Closed · weekend'; stBg = '#F5EAF7'; stFg = '#5B1A8C'; }
+    else if (mins < 540) { statusText = 'Pre-market'; stBg = '#E1F1F9'; stFg = '#0B5A80'; }
+    else if (mins < 555) { statusText = 'Pre-open session'; stBg = '#FFF1D6'; stFg = '#6B4A00'; }
+    else if (mins >= 930) { statusText = 'Market closed'; stBg = '#F5EAF7'; stFg = '#5B1A8C'; }
+    const g = this.props.guided ?? true;
+    const on = typeof this.props.onGuide === 'function';
+    const DEF = [
+      { t: 'India VIX 13.42 ▼2.1%', tip: 'India VIX measures expected volatility. Lower means calmer markets.', bg: '#F5EAF7', fg: '#5B1A8C' },
+      { t: 'Expiry day · NIFTY', tip: 'NIFTY weekly options expire today. Option prices lose value faster through the day.', bg: '#FFF1D6', fg: '#6B4A00' },
+      { t: 'Bias: Bullish', tip: 'Today’s market bias from the pre-market summary', bg: '#E3F7EC', fg: '#14653A' }
+    ];
+    return {
+      chips: (Array.isArray(this.props.chips) ? this.props.chips : DEF).filter((x, i, arr) => !g || i === arr.length - 1),
+      title: this.props.title ?? 'Market day', kicker: this.props.kicker ?? 'Dashboard · landing',
+      clock: p(ist.getHours()) + ':' + p(ist.getMinutes()) + ':' + p(ist.getSeconds()),
+      statusText, stBg, stFg, hasGuide: on,
+      gOn: g ? 'true' : 'false', pOn: g ? 'false' : 'true',
+      gBg: g ? '#FFFFFF' : 'transparent', gFg: g ? '#A30DA0' : '#54465E', pBg: g ? 'transparent' : '#FFFFFF', pFg: g ? '#54465E' : '#A30DA0',
+      pickGuided: () => on && this.props.onGuide(true), pickPro: () => on && this.props.onGuide(false)
+    };
+  }
+}
+</script>
+<script>window.DC_PAGES={"Main": "index.html", "Terminal": "terminal.html", "Diary": "diary.html", "Connections": "connections.html", "Infra": "infra.html", "SignalTrap": "signal-trap.html", "ToolSetup": "tool-setup.html", "DotBuilder": "dot-builder.html", "ConfigureAgent": "configure-agent.html", "MonitorAgents": "monitor-agents.html", "Backtest": "backtest.html", "BacktestLogs": "backtest-logs.html", "Community": "community.html", "GettingStarted": "getting-started.html", "Profile": "profile.html", "AiProvider": "ai-provider.html"};</script>
+<script src="assets/vendor/preact.umd.js"></script>
+<script src="assets/vendor/hooks.umd.js"></script>
+<script src="assets/vendor/compat.umd.js"></script>
+<script src="assets/dc-preact.js"></script>
+</body>
+</html>

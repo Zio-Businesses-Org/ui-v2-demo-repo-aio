@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI Projects</title>
 <meta name="description" content="Every UI project and every page in this repository, in one place.">
-<link rel="icon" type="image/png" href="kasse-landing/assets/kasse-k-mark.png">
+<link rel="icon" type="image/png" href="kasse/landing/assets/kasse-k-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -103,7 +103,7 @@ footer code{color:#F7B6F5}
   <div class="glow g2" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="top">
-      <a class="brand" href="./"><img src="kasse-landing/assets/kasse-k-mark.png" alt="">UI Projects</a>
+      <a class="brand" href="./"><img src="kasse/landing/assets/kasse-k-mark.png" alt="">UI Projects</a>
       <a class="gh" href="https://github.com/Zio-Businesses-Org/ui-v2-demo-repo-aio">View on GitHub</a>
     </nav>
     <div class="hero">
@@ -113,9 +113,9 @@ footer code{color:#F7B6F5}
         <p class="lead">All of our UI projects in one place. Open a project, jump to any page, or go straight to a section.</p>
       </div>
       <div class="stats" id="stats" aria-label="Summary">
-        <div class="stat"><b id="s-proj">2</b><span>Projects</span></div>
-        <div class="stat"><b id="s-pages">14</b><span>Pages</span></div>
-        <div class="stat"><b id="s-links">58</b><span>Links</span></div>
+        <div class="stat"><b id="s-proj">3</b><span>Projects</span></div>
+        <div class="stat"><b id="s-pages">30</b><span>Pages</span></div>
+        <div class="stat"><b id="s-links">69</b><span>Links</span></div>
       </div>
       <label class="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -126,18 +126,19 @@ footer code{color:#F7B6F5}
 </header>
 <div class="jump" aria-label="Projects"><div class="wrap" id="jump"></div></div>
 <main><div class="wrap" id="projects">
-<noscript><p>Projects: <a href="kasse-landing/">Kasse Landing Page</a> · <a href="kasse-brand/">Kasse Brand Guidelines</a></p></noscript>
+<noscript><p>Projects: <a href="kasse/landing/">Kasse Landing Page</a> · <a href="kasse/dashboard/">Kasse Dashboard</a> · <a href="kasse/brand/">Kasse Brand Guidelines</a></p></noscript>
 </div><p class="empty wrap" id="empty">No pages match that search.</p></main>
 <footer><div class="wrap">
   <span>UI Projects · Zio Businesses · Served from <code>main</code> with GitHub Pages.</span>
   <span>Add a project: a new folder with <code>index.html</code> and <code>thumbnail.png</code>, plus an entry in <code>projects.json</code>.</span>
 </div></footer>
 <script>
+const sid=f=>String(f).replace(/[^a-z0-9]+/gi,"-");
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 fetch('projects.json').then(r=>r.json()).then(list=>{
   let pages=0,links=0;
-  document.getElementById('jump').innerHTML=list.map(p=>`<a href="#${esc(p.folder)}"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.title)}</a>`).join('');
+  document.getElementById('jump').innerHTML=list.map(p=>`<a href="#${sid(p.folder)}"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.title)}</a>`).join('');
   document.getElementById('projects').innerHTML=list.map(p=>{
     const base=p.folder+'/';links++;
     const rows=(p.pages||[]).map((pg,i)=>{
@@ -147,7 +148,7 @@ fetch('projects.json').then(r=>r.json()).then(list=>{
       return `<li class="page" data-k="${esc(key)}"><a class="page-main" href="${esc(base+pg.file)}"><span class="num mono">${String(i+1).padStart(2,'0')}</span><span class="pt"><b>${esc(pg.title)}</b><span>${esc(pg.desc)}</span><code class="mono">/${esc(base+pg.file)}</code></span>${arrow}</a>${secs?`<div class="secs">${secs}</div>`:''}</li>`;
     }).join('');
     const n=(p.pages||[]).length;
-    return `<section class="project" id="${esc(p.folder)}" style="--pc:${esc(p.color)}"><div class="p-grid">
+    return `<section class="project" id="${sid(p.folder)}" style="--pc:${esc(p.color)}"><div class="p-grid">
       <div class="p-side"><div class="kicker"><span class="dot" style="background:${esc(p.color)}"></span>${esc(p.tag)} · ${n} page${n===1?'':'s'}</div>
         <h2 class="h">${esc(p.title)}</h2><p class="p-desc">${esc(p.description)}</p>
         <a class="thumb" href="${esc(base)}" aria-label="Open ${esc(p.title)}"><img src="${esc(base)}thumbnail.png" alt="" loading="lazy"></a>

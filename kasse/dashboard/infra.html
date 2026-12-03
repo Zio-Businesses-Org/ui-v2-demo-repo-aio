@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasse · Infra setup</title>
+<link rel="icon" type="image/png" href="assets/kasse-k-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#FBF8FC}
+a{color:#A30DA0}a:hover{color:#B80FB5}
+button{font-family:Inter,sans-serif;cursor:pointer}button:disabled{cursor:not-allowed}
+.tile{background:#fff;border:1px solid #EADFEE;border-radius:22px;padding:20px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:14px}
+.th{order:-2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.help{order:-1;margin:0;font-size:13px;line-height:1.5;color:#3A1258;background:#F5EAF7;border-radius:12px;padding:8px 12px}
+.kk{font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#6A5A74;text-transform:uppercase}
+.tt{font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase;color:#1E1428;margin:4px 0 0;letter-spacing:.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.4 Inter,sans-serif;white-space:nowrap}
+.pos{background:#E3F7EC;color:#14653A}.neg{background:#FDE7E4;color:#9B1C13}.neu{background:#F5EAF7;color:#5B1A8C}.amb{background:#FFF1D6;color:#6B4A00}.blu{background:#E1F1F9;color:#0B5A80}
+.up{color:#14653A}.dn{color:#9B1C13}.fl{color:#54465E}
+.ts{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;margin-top:auto;padding-top:4px}
+.hd{font:500 11px/1.4 'JetBrains Mono',monospace;color:#6A5A74;text-transform:uppercase}
+.rw{display:grid;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid #F5EAF7;font-size:13px;color:#1E1428}
+.n{font-variant-numeric:tabular-nums;text-align:right}
+.seg{display:inline-flex;background:#F5EAF7;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.sb{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#54465E;min-height:32px}.sb.on{background:#fff;color:#A30DA0;box-shadow:0 1px 3px rgba(30,20,40,.12)}
+.bp{border:0;background:#B80FB5;color:#fff;border-radius:14px;padding:0 18px;min-height:44px;font-weight:600;font-size:14px}.bp:disabled{background:#D9CCDF;color:#54465E}
+.bs{border:1px solid #EADFEE;background:#fff;color:#1E1428;border-radius:14px;padding:0 16px;min-height:44px;font-weight:600;font-size:14px}
+.in{min-height:44px;border:1px solid #DCCDE3;border-radius:12px;padding:0 12px;font:500 14px Inter,sans-serif;color:#1E1428;background:#fff;box-sizing:border-box;width:100%}
+.gd>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;min-height:44px}.gd>summary::-webkit-details-marker{display:none}.gd .chev{transition:transform .15s}.gd[open] .chev{transform:rotate(90deg)}.gd[open]>summary{margin-bottom:12px}
+.box{background:#FBF8FC;border-radius:16px;padding:14px}
+.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media (max-width:900px){.tile{grid-column:span 12 !important}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root" data-main="Infra"></div>
+<template id="dc-tpl-Infra">
+
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #FBF8FC; font-family: Inter, sans-serif; color: #1E1428">
+<div style="flex: 1 1 232px; display: flex"><dc-import name="Sidebar" active="infra" hint-size="100%,1100px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 20px 28px 32px; display: flex; flex-direction: column; gap: 18px">
+<dc-import name="TopBar" title="Infra setup" kicker="Setup · where your agents run" guided="{{guided}}" on-guide="{{setGuide}}" hint-size="100%,58px"></dc-import>
+<section class="tile">
+<div class="th"><div><div class="kk">Step 1 · choose a runtime</div><h2 class="tt">Where should your agents run?</h2></div><span class="chip pos">Current: {{rtName}}</span></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">An agent is a small program that watches the market and places orders. It needs a computer that stays on during market hours. Most people pick Kasse Cloud.</p></sc-if>
+<div role="radiogroup" aria-label="Runtime" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{rts}}" as="r" hint-placeholder-count="3">
+<label style="border: 2px solid {{r.bd}}; background: {{r.bg}}; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; cursor: pointer">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="runtime" checked="{{r.on}}" onChange="{{r.pick}}" style="width: 20px; height: 20px; accent-color: #B80FB5; margin: 0"><b style="font-size: 16px">{{r.name}}</b></span><span class="chip {{r.tcls}}">{{r.tag}}</span></span>
+<span style="font-size: 13px; color: #54465E; line-height: 1.5">{{r.desc}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{r.pts}}" as="pt" hint-placeholder-count="3"><span class="chip neu" style="font-size: 11px; padding: 2px 8px">{{pt}}</span></sc-for></span>
+</label>
+</sc-for>
+</div>
+<sc-if value="{{isBuz}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #140A1E; color: #D9CCDF; border-radius: 18px; padding: 16px 18px">
+<div><div style="font: 500 11px 'JetBrains Mono', monospace; color: #F27BEF; letter-spacing: .08em">KASSE BUZ · DESKTOP</div><div style="font-size: 14px; margin-top: 4px">Not installed on this computer. Keep the PC awake and online from 09:00 to 15:35 IST on trading days.</div></div>
+<button class="bp" style="background: #FFFFFF; color: #140A1E">Download Kasse Buz for Windows</button>
+</div>
+</sc-if>
+<sc-if value="{{isOwn}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFF8EA; border: 1px dashed #E5C98F; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.55; color: #6B4A00">Advanced. You run the Kasse agent on your own server and handle uptime, updates and security. Register your server’s static IP with each broker yourself.</div>
+</sc-if>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px">
+<section class="tile" style="grid-column: span 8">
+<div class="th"><div><div class="kk">Kasse Cloud · Mumbai</div><h2 class="tt">Runtime health</h2></div><span class="chip pos"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: currentColor"></span>Healthy</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{health}}" as="h" hint-placeholder-count="6"><div class="box"><div class="hd">{{h.k}}</div><div style="font: 400 24px/1.2 Anton, sans-serif">{{h.v}}</div><div style="font-size: 12px; color: #54465E">{{h.sub}}</div></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{usage}}" as="u" hint-placeholder-count="2"><div><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #54465E">{{u.k}}</span><b>{{u.v}}%</b></div><div style="height: 8px; background: #F5EAF7; border-radius: 4px; margin-top: 6px"><div style="width: {{u.v}}%; height: 8px; background: #0B6C99; border-radius: 4px"></div></div></div></sc-for>
+</div>
+<div class="hd">Recent events</div>
+<sc-for list="{{events}}" as="e" hint-placeholder-count="4"><div class="rw" style="grid-template-columns: 130px 1fr"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #A30DA0">{{e.t}}</span><span>{{e.m}}</span></div></sc-for>
+</section>
+
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px; min-width: 0" class="tile-col">
+<section class="tile">
+<div class="th"><div><div class="kk">Broker requirement</div><h2 class="tt">Static IP</h2></div></div>
+<sc-if value="{{guided}}" hint-placeholder-val="{{ true }}"><p class="help">Brokers accept API orders only from an IP address you register with them. Copy this one into each broker’s API settings.</p></sc-if>
+<div style="display: flex; gap: 8px; align-items: center"><code style="flex: 1; font: 500 16px 'JetBrains Mono', monospace; background: #FBF8FC; border: 1px dashed #DCCDE3; border-radius: 12px; padding: 12px">203.0.113.24</code><button class="bs" onClick="{{copyIp}}">{{copyText}}</button></div>
+<div style="font-size: 13px; display: flex; flex-direction: column"><div class="rw" style="grid-template-columns: 1fr auto"><span>Dhan</span><span class="chip pos">Registered</span></div><div class="rw" style="grid-template-columns: 1fr auto"><span>Zerodha</span><span class="chip pos">Registered</span></div></div>
+</section>
+<section class="tile">
+<div class="th"><div><div class="kk">Trading days only</div><h2 class="tt">Schedule</h2></div></div>
+<sc-for list="{{sched}}" as="x" hint-placeholder-count="4">
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid #F5EAF7"><input type="checkbox" checked="{{x.on}}" onChange="{{x.toggle}}" style="width: 20px; height: 20px; accent-color: #B80FB5; margin: 0"><span><b>{{x.t}}</b><br><span style="font-size: 12px; color: #54465E">{{x.d}}</span></span></label>
+</sc-for>
+</section>
+</div>
+</div>
+
+<footer style="border-top: 1px solid #EADFEE; padding-top: 14px; font-size: 12px; line-height: 1.6; color: #6A5A74">Kasse is a technology platform, not a broker or financial intermediary. Outputs are trade advises, not investment advice or a guarantee of returns. Trading involves risk of loss. All names and figures on this page are sample data for illustration.</footer>
+</main>
+</div>
+</template>
+<script type="text/plain" id="dc-js-Infra">
+const RTS = [
+  ['cloud', 'Kasse Cloud', 'Recommended', 'pos', 'Runs in our Mumbai data centre, close to the exchanges. Keeps working when your computer is off.', ['Always on', 'Static IP included', 'Auto updates']],
+  ['buz', 'Kasse Buz', 'Desktop', 'blu', 'Runs on your own Windows PC. Good for testing, but the PC must stay on and online all day.', ['Your hardware', 'No cloud fee', 'PC must stay on']],
+  ['own', 'Your own server', 'Advanced', 'amb', 'Run the agent on a server you manage, such as a cloud VPS. For technical users.', ['Full control', 'You manage uptime', 'Own static IP']]
+];
+const SCHED = [
+  ['start', 'Start agents at 08:55 IST', 'Gives agents time to connect before the 09:00 pre-open.'],
+  ['stop', 'Stop agents at 15:35 IST', 'After the close. Intraday positions should already be squared off.'],
+  ['hol', 'Skip NSE and BSE holidays', 'Uses the exchange holiday calendar, including special sessions.'],
+  ['alert', 'Alert me if an agent stops unexpectedly', 'Push and Telegram, within 30 seconds.']
+];
+class Component extends DCLogic {
+  state = { guided: true, rt: 'cloud', copied: false, sched: { start: true, stop: true, hol: true, alert: true } };
+  renderVals() {
+    const s = this.state;
+    return {
+      guided: s.guided, setGuide: (v) => this.setState({ guided: v }),
+      rtName: RTS.find((r) => r[0] === s.rt)[1], isBuz: s.rt === 'buz', isOwn: s.rt === 'own',
+      rts: RTS.map(([k, name, tag, tcls, desc, pts]) => ({ name, tag, tcls, desc, pts, on: s.rt === k, bd: s.rt === k ? '#B80FB5' : '#EADFEE', bg: s.rt === k ? '#FFF7FF' : '#FFFFFF', pick: () => this.setState({ rt: k }) })),
+      health: [
+        { k: 'Region', v: 'Mumbai', sub: 'Same city as NSE and BSE' },
+        { k: 'Latency to broker', v: '42 ms', sub: 'Lower is faster' },
+        { k: 'Uptime · 30 days', v: '99.96%', sub: 'Market hours only' },
+        { k: 'Agents hosted', v: '5', sub: '2 live · 3 paper' },
+        { k: 'Started today', v: '08:55', sub: 'Automatic start' },
+        { k: 'Errors today', v: '1', sub: 'Dhan login expired' }
+      ],
+      usage: [{ k: 'CPU', v: 18 }, { k: 'Memory', v: 34 }],
+      events: [
+        { t: 'Today 11:41', m: 'Plan guard blocked 1 order from Structural Pivot Strategy V2' },
+        { t: 'Today 09:01', m: 'Chartink breakout signals could not log in to Dhan · waiting for you' },
+        { t: 'Today 08:55', m: 'Started 5 agents' },
+        { t: '30 Nov 15:35', m: 'Stopped 5 agents after the close' }
+      ],
+      copyText: s.copied ? 'Copied' : 'Copy', copyIp: () => { try { navigator.clipboard.writeText('203.0.113.24'); } catch (e) {} this.setState({ copied: true }); },
+      sched: SCHED.map(([k, t, d]) => ({ t, d, on: !!s.sched[k], toggle: () => this.setState({ sched: { ...s.sched, [k]: !s.sched[k] } }) }))
+    };
+  }
+}
+
+</script>
+<template id="dc-tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100%; box-sizing: border-box; background: #140A1E; color: #D9CCDF; padding: 20px 14px; display: flex; flex-direction: column; gap: 16px; font-family: Inter, sans-serif">
+<a href="Main.dc.html" aria-label="Kasse home · Market day" style="display: block; padding: 4px 8px 4px"><img src="assets/kasse-logo-reverse.png" alt="Kasse" style="width: 128px; height: auto; display: block"></a>
+<a href="GettingStarted.dc.html" aria-current="{{gsCur}}" aria-label="Getting started, 6 of 10 steps done. Next: sign 2 documents" style="display: flex; gap: 12px; align-items: center; text-decoration: none; border-radius: 16px; padding: 12px; background: {{gsBg}}; border: 1px solid {{gsBd}}">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#F27BEF" stroke-width="5" stroke-linecap="round" stroke-dasharray="67.9 113.1" transform="rotate(-90 22 22)"></circle><text x="22" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">60%</text></svg>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; text-transform: uppercase">Getting started</span>
+<b style="font-size: 14px; color: #FFFFFF">6 of 10 steps done</b>
+<span style="font-size: 12px; color: #D9CCDF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Next: sign 2 documents →</span>
+</span>
+</a>
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="5">
+<nav aria-label="{{g.title}}" style="display: flex; flex-direction: column; gap: 2px">
+<div style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: #F27BEF; padding: 0 10px 6px; text-transform: uppercase">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a href="{{it.href}}" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 12px; padding: 10px; min-height: 42px; box-sizing: border-box; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: {{it.fw}}; color: {{it.fg}}; background: {{it.bg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg><span style="flex: 1">{{it.label}}</span><sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="background: {{it.bBg}}; color: {{it.bFg}}; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap">{{it.badge}}</span></sc-if></a>
+<sc-if value="{{it.showSubs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px 19px; border-left: 1px solid rgba(255,255,255,.16); padding-left: 10px">
+<sc-for list="{{it.subs}}" as="sb" hint-placeholder-count="3">
+<sc-if value="{{sb.btn}}" hint-placeholder-val="{{ false }}"><button onClick="{{sb.pick}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; padding: 8px 12px; min-height: 36px; border-radius: 10px; font: {{sb.fw}} 13px Inter, sans-serif; color: {{sb.fg}}; background: {{sb.bg}}; cursor: pointer"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</button></sc-if>
+<sc-if value="{{sb.link}}" hint-placeholder-val="{{ true }}"><a href="{{sb.href}}" aria-current="{{sb.cur}}" style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 36px; box-sizing: border-box; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: {{sb.fw}}; color: {{sb.fg}}; background: {{sb.bg}}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; flex: none; background: {{sb.dot}}"></span>{{sb.label}}</a></sc-if>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</nav>
+</sc-for>
+<div style="margin-top: auto; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; padding: 14px; font-size: 12px; line-height: 1.5">
+<div style="font: 400 18px/1.1 Anton, sans-serif; color: #FFFFFF; text-transform: uppercase">Plan your trade.<br>Trade your plan.</div>
+<div style="margin-top: 6px">New here? Start with paper mode. Nothing touches your money until you switch an agent to live.</div>
+<a href="GettingStarted.dc.html" style="display: inline-block; margin-top: 8px; color: #F27BEF; font-weight: 600; text-decoration: none">Getting started guide →</a>
+</div>
+</aside>
+</template>
+<script type="text/plain" id="dc-js-Sidebar">
+const IC = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  chat: 'M4 5h16v11H9l-5 4z',
+  term: 'M3 5h18v14H3zM7 10l3 2-3 2M12 15h5',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  cog: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  chart: 'M4 19h16M6 16l4-5 3 3 5-7',
+  doc: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7',
+  db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+  tool: 'M14.5 6.5a4 4 0 005 5L13 18l-2 2-4-4 2-2 6.5-6.5zM5 19l2-2',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  book: 'M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2zM6 19a2 2 0 012-2h11M10 7h6M10 11h4',
+  spark: 'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'
+};
+const NAV = [
+  ['Dashboard', [['market', 'Market day', 'home', 'Main.dc.html', [['analysis', 'Analysis'], ['plan', 'Trading plan']]], ['community', 'Community', 'chat', 'Community.dc.html']]],
+  ['Trade', [['term', 'Trading terminal', 'term', 'Terminal.dc.html', [['dash', 'Dashboard'], ['all', 'All'], ['sig', 'Signals → Trade', '#F27BEF'], ['adv', 'Advises → Trade', '#C9A2EE'], ['idea', 'Idea → Trade', '#3FB8EE']]], ['diary', 'Trading diary', 'book', 'Diary.dc.html', [['cal', 'Calendar'], ['day', 'Day entry'], ['ins', 'Insights']], '4 to write', 'neu']]],
+  ['Kasse Dots', [['dots', 'Strategies & Dots', 'grid', 'DotBuilder.dc.html', [['mine', 'My strategies'], ['build', '1 · Build'], ['validate', '2 · Validate'], ['debug', '3 · Debug'], ['bt', '4 · Back test'], ['publish', '5 · Publish']]], ['agent', 'Configure agent', 'cog', 'ConfigureAgent.dc.html'], ['monitor', 'Monitor agents', 'pulse', 'MonitorAgents.dc.html']]],
+  ['Testing', [['bt', 'Back testing', 'chart', 'Backtest.dc.html'], ['btlogs', 'Back testing logs', 'doc', 'BacktestLogs.dc.html']]],
+  ['Setup', [['conn', 'Connection setup', 'db', 'Connections.dc.html', null, '1 expired'], ['infra', 'Infra setup', 'server', 'Infra.dc.html'], ['trap', 'Signal Trap setup', 'bolt', 'SignalTrap.dc.html', [['tg', 'Telegram setup'], ['pat', 'Signal patterns'], ['hook', 'Webhook setup']]], ['tool', 'Tool setup', 'tool', 'ToolSetup.dc.html', [['sheet', 'Google Sheet']]], ['ai', 'AI provider', 'spark', 'AiProvider.dc.html']]],
+  ['Manage profile', [['profile', 'My profile', 'user', 'Profile.dc.html', [['me', 'My profile'], ['subs', 'My subscriptions'], ['docs', 'Documents & declarations']], '2 to sign']]]
+];
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'market';
+    const sub = this.props.sub ?? '';
+    const onSub = this.props.onSub;
+    return {
+      gsCur: active === 'start' ? 'page' : 'false', gsBg: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.06)', gsBd: active === 'start' ? '#B80FB5' : 'rgba(255,255,255,.16)',
+      nav: NAV.map(([title, items]) => ({
+        title,
+        items: items.map(([key, label, ic, href, subs, badge, btone]) => {
+          const on = key === active;
+          return {
+            label, href, icon: IC[ic], cur: on ? 'page' : 'false',
+            fw: on ? '700' : '500', fg: on ? '#FFFFFF' : '#D9CCDF',
+            bg: on ? (subs ? 'rgba(255,255,255,.08)' : '#B80FB5') : 'transparent',
+            hasBadge: !!badge, badge: badge || '', bBg: btone === 'neu' ? '#3A1258' : '#FDE7E4', bFg: btone === 'neu' ? '#F27BEF' : '#9B1C13',
+            showSubs: on && !!subs,
+            subs: (subs || []).map(([k, l, dot], i) => {
+              const so = sub ? sub === k : i === 0;
+              return { label: l, dot: dot || 'transparent', cur: so ? 'page' : 'false', fw: so ? '700' : '500', fg: so ? '#FFFFFF' : '#D9CCDF', bg: so ? '#B80FB5' : 'transparent',
+                btn: typeof onSub === 'function', link: typeof onSub !== 'function', href, pick: () => onSub && onSub(k) };
+            })
+          };
+        })
+      }))
+    };
+  }
+}
+</script>
+<template id="dc-tpl-TopBar">
+
+<header style="width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #FFFFFF; border: 1px solid #EADFEE; border-radius: 18px; padding: 8px 10px 8px 18px; font-family: Inter, sans-serif; color: #1E1428">
+<div style="flex: 1 1 240px; min-width: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<h1 style="margin: 0; font: 400 24px/1.1 Anton, sans-serif; text-transform: uppercase; color: #1E1428; white-space: nowrap">{{title}}</h1>
+<span style="font: 500 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .06em; color: #6A5A74; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0">{{kicker}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span title="India Standard Time" style="font: 500 13px/1 'JetBrains Mono', monospace; padding: 8px 10px; background: #F5EAF7; border-radius: 10px">{{clock}} <span style="color: #6A5A74; font-size: 10px">IST</span></span>
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{stBg}}; color: {{stFg}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>{{statusText}}</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><span title="{{c.tip}}" style="padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{c.bg}}; color: {{c.fg}}; white-space: nowrap">{{c.t}}</span></sc-for>
+<a href="Connections.dc.html" title="Dhan is logged out. Live bots on Dhan can’t place orders." style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; min-height: 28px; box-sizing: border-box; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FDE7E4; color: #9B1C13; text-decoration: none; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>Log in to Dhan</a>
+<sc-if value="{{hasGuide}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="View" style="display: inline-flex; background: #F5EAF7; border-radius: 999px; padding: 2px; gap: 2px">
+<button onClick="{{pickGuided}}" aria-pressed="{{gOn}}" title="Essentials only, with tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; cursor: pointer; background: {{gBg}}; color: {{gFg}}">Simple</button>
+<button onClick="{{pickPro}}" aria-pressed="{{pOn}}" title="Every tile, no tips" style="border: 0; border-radius: 999px; padding: 5px 10px; min-height: 30px; font: 600 12px Inter, sans-serif; cursor: pointer; background: {{pBg}}; color: {{pFg}}">Detailed</button>
+</div>
+</sc-if>
+<button aria-label="Account menu · Abhilash MV" title="Abhilash MV" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: #B80FB5; color: #FFFFFF; font: 600 13px Inter, sans-serif; cursor: pointer">AM</button>
+</div>
+</header>
+</template>
+<script type="text/plain" id="dc-js-TopBar">
+class Component extends DCLogic {
+  state = { now: Date.now() };
+  componentDidMount() { this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const d = new Date(this.state.now);
+    const ist = new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 60000);
+    const mins = ist.getHours() * 60 + ist.getMinutes(), dow = ist.getDay();
+    const p = (n) => String(n).padStart(2, '0');
+    let statusText = 'Market open', stBg = '#E3F7EC', stFg = '#14653A';
+    if (dow === 0 || dow === 6) { statusText = 'Closed · weekend'; stBg = '#F5EAF7'; stFg = '#5B1A8C'; }
+    else if (mins < 540) { statusText = 'Pre-market'; stBg = '#E1F1F9'; stFg = '#0B5A80'; }
+    else if (mins < 555) { statusText = 'Pre-open session'; stBg = '#FFF1D6'; stFg = '#6B4A00'; }
+    else if (mins >= 930) { statusText = 'Market closed'; stBg = '#F5EAF7'; stFg = '#5B1A8C'; }
+    const g = this.props.guided ?? true;
+    const on = typeof this.props.onGuide === 'function';
+    const DEF = [
+      { t: 'India VIX 13.42 ▼2.1%', tip: 'India VIX measures expected volatility. Lower means calmer markets.', bg: '#F5EAF7', fg: '#5B1A8C' },
+      { t: 'Expiry day · NIFTY', tip: 'NIFTY weekly options expire today. Option prices lose value faster through the day.', bg: '#FFF1D6', fg: '#6B4A00' },
+      { t: 'Bias: Bullish', tip: 'Today’s market bias from the pre-market summary', bg: '#E3F7EC', fg: '#14653A' }
+    ];
+    return {
+      chips: (Array.isArray(this.props.chips) ? this.props.chips : DEF).filter((x, i, arr) => !g || i === arr.length - 1),
+      title: this.props.title ?? 'Market day', kicker: this.props.kicker ?? 'Dashboard · landing',
+      clock: p(ist.getHours()) + ':' + p(ist.getMinutes()) + ':' + p(ist.getSeconds()),
+      statusText, stBg, stFg, hasGuide: on,
+      gOn: g ? 'true' : 'false', pOn: g ? 'false' : 'true',
+      gBg: g ? '#FFFFFF' : 'transparent', gFg: g ? '#A30DA0' : '#54465E', pBg: g ? 'transparent' : '#FFFFFF', pFg: g ? '#54465E' : '#A30DA0',
+      pickGuided: () => on && this.props.onGuide(true), pickPro: () => on && this.props.onGuide(false)
+    };
+  }
+}
+</script>
+<script>window.DC_PAGES={"Main": "index.html", "Terminal": "terminal.html", "Diary": "diary.html", "Connections": "connections.html", "Infra": "infra.html", "SignalTrap": "signal-trap.html", "ToolSetup": "tool-setup.html", "DotBuilder": "dot-builder.html", "ConfigureAgent": "configure-agent.html", "MonitorAgents": "monitor-agents.html", "Backtest": "backtest.html", "BacktestLogs": "backtest-logs.html", "Community": "community.html", "GettingStarted": "getting-started.html", "Profile": "profile.html", "AiProvider": "ai-provider.html"};</script>
+<script src="assets/vendor/preact.umd.js"></script>
+<script src="assets/vendor/hooks.umd.js"></script>
+<script src="assets/vendor/compat.umd.js"></script>
+<script src="assets/dc-preact.js"></script>
+</body>
+</html>
