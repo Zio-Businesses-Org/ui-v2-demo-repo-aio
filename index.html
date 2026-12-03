@@ -98,6 +98,13 @@ h2.t span{color:var(--violet)}
 .pill.o{color:var(--purple);background:#fff;border:1.5px solid var(--lav2)}
 .pill.o:hover{border-color:var(--purple);background:#f5f3ff}
 .mosaic{grid-template-columns:1fr}
+.direct{margin:0 0 16px;padding:12px 14px;border-radius:14px;background:#faf8ff;border:1px dashed var(--lav2)}
+.dl{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.drow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.durl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--purple);font-weight:500}
+.copy{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--lav2);background:#fff;color:var(--purple);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--purple)}
+.chips{margin-bottom:16px !important}
 footer{background:#1e1b4b;color:#c4b5fd;font-size:14px;line-height:1.6}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;justify-content:space-between;padding-top:32px;padding-bottom:36px}
 footer .brand{color:#fff}
@@ -128,9 +135,9 @@ footer code{color:#fff}
       <p class="ey">Jump straight in</p>
       <h2>Pick a project</h2>
       <p class="s">Each opens its own page with every artifact inside.</p>
-      <a class="q" href="kasse/"><img src="kasse/landing/assets/kasse-k-mark.png" alt=""><span><strong>Kasse</strong><small>2 UIs · The AI-powered trade ecosystem.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="q" href="tag-ai/"><img src="tag-ai/hey-tag/assets/hey-tag-mascot.png" alt=""><span><strong>TAG AI</strong><small>1 UI · Hey TAG: one voice, an army of agents.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="q" href="zio-website/"><img src="zio-website/../assets/zio-logo.png" alt=""><span><strong>Zio Website</strong><small>1 UI · Enabling businesses, anytime, anywhere.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="q" href="kasse/?from=index"><img src="kasse/landing/assets/kasse-k-mark.png" alt=""><span><strong>Kasse</strong><small>2 UIs · The AI-powered trade ecosystem.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="q" href="tag-ai/?from=index"><img src="tag-ai/hey-tag/assets/hey-tag-mascot.png" alt=""><span><strong>TAG AI</strong><small>1 UI · Hey TAG: one voice, an army of agents.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="q" href="zio-website/?from=index"><img src="zio-website/../assets/zio-logo.png" alt=""><span><strong>Zio Website</strong><small>1 UI · Enabling businesses, anytime, anywhere.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </header>
@@ -150,39 +157,42 @@ footer code{color:#fff}
     </div>
     <div class="cards">
 <article class="card" id="p-kasse">
-  <a class="mosaic" href="kasse/landing/" aria-label="View Kasse UI"><img src="kasse/landing/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="kasse/landing/assets/kasse-k-mark.png" alt=""></span></a>
+  <a class="mosaic" href="kasse/landing/?from=index" aria-label="View Kasse UI"><img src="kasse/landing/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="kasse/landing/assets/kasse-k-mark.png" alt=""></span></a>
   <div class="body">
     <p class="kicker">01 · Project</p>
     <h3>Kasse</h3>
     <p class="tagline">The AI-powered trade ecosystem.</p>
     <p class="desc">The Kasse marketing website and the Kasse trading app dashboard.</p>
     <dl class="nums"><div><dt>UIs</dt><dd>2</dd></div><div><dt>Pages</dt><dd>29</dd></div><div><dt>Links</dt><dd>51</dd></div></dl>
-    <div class="chips"><a href="kasse/landing/" style="--c:#B80FB5"><span class="dot"></span>Kasse Landing Page</a><a href="kasse/dashboard/" style="--c:#0B6C99"><span class="dot"></span>Kasse Dashboard</a></div>
-    <div class="acts"><a class="pill p" href="kasse/landing/">View UI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill o" href="kasse/">More Details</a></div>
+    <div class="chips"><a href="kasse/landing/?from=index" style="--c:#B80FB5"><span class="dot"></span>Kasse Landing Page</a><a href="kasse/dashboard/?from=index" style="--c:#0B6C99"><span class="dot"></span>Kasse Dashboard</a></div>
+    <div class="direct"><span class="dl">Direct link to Kasse Landing Page</span><div class="drow"><a class="durl" href="kasse/landing/" data-rel="kasse/landing/">/kasse/landing/</a><button type="button" class="copy" data-rel="kasse/landing/" aria-label="Copy direct link to Kasse Landing Page">Copy</button></div></div>
+    <div class="acts"><a class="pill p" href="kasse/landing/?from=index">View UI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill o" href="kasse/?from=index">More Details</a></div>
   </div>
 </article>
 <article class="card" id="p-tag-ai">
-  <a class="mosaic" href="tag-ai/hey-tag/" aria-label="View TAG AI UI"><img src="tag-ai/hey-tag/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="tag-ai/hey-tag/assets/hey-tag-mascot.png" alt=""></span></a>
+  <a class="mosaic" href="tag-ai/hey-tag/?from=index" aria-label="View TAG AI UI"><img src="tag-ai/hey-tag/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="tag-ai/hey-tag/assets/hey-tag-mascot.png" alt=""></span></a>
   <div class="body">
     <p class="kicker">02 · Project</p>
     <h3>TAG AI</h3>
     <p class="tagline">Hey TAG: one voice, an army of agents.</p>
     <p class="desc">The Hey TAG product UI: public site, agent marketplace, sign-in and the signed-in user panel.</p>
     <dl class="nums"><div><dt>UIs</dt><dd>1</dd></div><div><dt>Pages</dt><dd>8</dd></div><div><dt>Links</dt><dd>14</dd></div></dl>
-    <div class="chips"><a href="tag-ai/hey-tag/" style="--c:#B312E6"><span class="dot"></span>Hey TAG UI</a></div>
-    <div class="acts"><a class="pill p" href="tag-ai/hey-tag/">View UI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill o" href="tag-ai/">More Details</a></div>
+    <div class="chips"><a href="tag-ai/hey-tag/?from=index" style="--c:#B312E6"><span class="dot"></span>Hey TAG UI</a></div>
+    <div class="direct"><span class="dl">Direct link to Hey TAG UI</span><div class="drow"><a class="durl" href="tag-ai/hey-tag/" data-rel="tag-ai/hey-tag/">/tag-ai/hey-tag/</a><button type="button" class="copy" data-rel="tag-ai/hey-tag/" aria-label="Copy direct link to Hey TAG UI">Copy</button></div></div>
+    <div class="acts"><a class="pill p" href="tag-ai/hey-tag/?from=index">View UI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill o" href="tag-ai/?from=index">More Details</a></div>
   </div>
 </article>
 <article class="card" id="p-zio-website">
-  <a class="mosaic" href="zio-website/mockup/" aria-label="View Zio Website UI"><img src="zio-website/mockup/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="zio-website/../assets/zio-logo.png" alt=""></span></a>
+  <a class="mosaic" href="zio-website/mockup/?from=index" aria-label="View Zio Website UI"><img src="zio-website/mockup/thumbnail.png" alt="" loading="lazy"><span class="badge"><img src="zio-website/../assets/zio-logo.png" alt=""></span></a>
   <div class="body">
     <p class="kicker">03 · Project</p>
     <h3>Zio Website</h3>
     <p class="tagline">Enabling businesses, anytime, anywhere.</p>
     <p class="desc">The Zio Businesses company website: home, about us, careers and demo videos, with the corporate brochure.</p>
     <dl class="nums"><div><dt>UIs</dt><dd>1</dd></div><div><dt>Pages</dt><dd>5</dd></div><div><dt>Links</dt><dd>13</dd></div></dl>
-    <div class="chips"><a href="zio-website/mockup/" style="--c:#0B6FB8"><span class="dot"></span>Zio Businesses Website</a></div>
-    <div class="acts"><a class="pill p" href="zio-website/mockup/">View UI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill o" href="zio-website/">More Details</a></div>
+    <div class="chips"><a href="zio-website/mockup/?from=index" style="--c:#0B6FB8"><span class="dot"></span>Zio Businesses Website</a></div>
+    <div class="direct"><span class="dl">Direct link to Zio Businesses Website</span><div class="drow"><a class="durl" href="zio-website/mockup/" data-rel="zio-website/mockup/">/zio-website/mockup/</a><button type="button" class="copy" data-rel="zio-website/mockup/" aria-label="Copy direct link to Zio Businesses Website">Copy</button></div></div>
+    <div class="acts"><a class="pill p" href="zio-website/mockup/?from=index">View UI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill o" href="zio-website/?from=index">More Details</a></div>
   </div>
 </article>
     </div>
@@ -192,5 +202,13 @@ footer code{color:#fff}
   <a class="brand" href="./"><img src="assets/zio-logo.png" alt="">Zio Businesses</a>
   <span>UI Projects, served from <code>main</code> with GitHub Pages. Each project is one folder with its own <code>index.html</code>.</span>
 </div></footer>
+<script>
+(function(){
+  document.querySelectorAll('.durl').forEach(function(a){var u=new URL(a.dataset.rel,location.href).href;a.textContent=u.replace(/^https?:\/\//,'');a.title=u;});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var u=new URL(b.dataset.rel,location.href).href;
+    var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}});});
+})();
+</script>
 </body>
 </html>
