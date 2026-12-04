@@ -117,7 +117,7 @@ footer code{color:#fff}
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/zio-logo.png" alt="">Zio Businesses</a>
     <div class="links"><a href="#p-kasse">Kasse</a><a href="#p-tag-ai">TAG AI</a><a href="#p-zio-website">Zio Website</a></div>
-    <a class="pill p" href="https://github.com/Zio-Businesses-Org/ui-v2-demo-repo-aio">View on GitHub</a>
+    <a class="pill p" href="#projects">Browse projects</a>
   </div>
 </nav>
 <header class="hero">
@@ -200,11 +200,11 @@ footer code{color:#fff}
 </main>
 <footer><div class="wrap">
   <a class="brand" href="./"><img src="assets/zio-logo.png" alt="">Zio Businesses</a>
-  <span>UI Projects, served from <code>main</code> with GitHub Pages. Each project is one folder with its own <code>index.html</code>.</span>
+  <span>© Zio Businesses · UI Projects</span>
 </div></footer>
 <script>
 (function(){
-  document.querySelectorAll('.durl').forEach(function(a){var u=new URL(a.dataset.rel,location.href).href;a.textContent=u.replace(/^https?:\/\//,'');a.title=u;});
+  document.querySelectorAll('.durl').forEach(function(a){var u=new URL(a.dataset.rel,location.href).href;a.textContent='/'+a.dataset.rel;a.title=u;});
   document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var u=new URL(b.dataset.rel,location.href).href;
     var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)})}else{prompt('Copy this link',u)}});});
